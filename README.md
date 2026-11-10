@@ -20,10 +20,10 @@ Then open http://localhost:8765.
 
 ## Deploy
 
-Hosted on Cloudflare Pages:
+Hosted on Cloudflare Workers as static assets (config in `wrangler.jsonc`):
 
 ```bash
-npx wrangler pages deploy public --project-name dock-brawl
+npx wrangler deploy
 ```
 
 ## Notes
