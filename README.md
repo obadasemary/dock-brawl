@@ -1,5 +1,7 @@
 # Dock Brawl
 
+**Play it:** https://dock-brawl.obadasemary.workers.dev
+
 The Claude and ChatGPT dock icons come alive and fight as stick figures, best of three rounds, in a mock macOS dock.
 
 - 7 moves (jab, cross, uppercut, front kick, roundhouse, sweep, flying kick), a dash, and a special each: Claude's Constitutional Burst and ChatGPT's Token Barrage.
