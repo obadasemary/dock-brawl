@@ -1,0 +1,445 @@
+{
+ "accessed": "2026-11-10",
+ "notes": "hle = Humanity's Last Exam without tools; hleT = with tools (as each vendor reports it). They are kept apart because they are not comparable. Arena: https://lmarena.ai/leaderboard/text redirects to https://arena.ai/leaderboard/chat/text; snapshot dated Nov 9, 2026 (9,105,428 votes, 421 models), default view. Arena scores are thirdParty:false because LMArena is the primary source for that metric. MAIN FINDING: by Nov 2026 vendors have largely stopped reporting GPQA Diamond, SWE-bench Verified and AIME 2025; launch tables use newer evals (Terminal-Bench 4.0, DeepSWE v1.1, FrontierCode, FrontierSWE, OSWorld 2.x, AutomationBench, GDPval-AA). AIME 2025 was not found for any roster model (null everywhere). SWE-bench Verified only found for MiniMax-M3. Anthropic, OpenAI (except Astra), Google, xAI, Meta and Mistral launch pages report no GPQA/HLE-no-tools; Google's Gemini 4 Argon/Carbon eval PDFs (storage.googleapis.com/deepmind-media/gemini/gemini_4_*_model_evaluation.pdf) have their results tables only as images and their methodology text mentions no GPQA/HLE/SWE-V/AIME. HLE: no-tools figure used when the vendor publishes one (DeepSeek, Qwen, Kimi); otherwise the vendor's with-tools figure (Anthropic, OpenAI, Z.ai) — the quote says WITH TOOLS / NO TOOLS. Not directly comparable across models. Per-effort splits: no vendor publishes per-effort numbers for these five benchmarks in page text. Anthropic (Opus 5.5, Fable 5.2) and OpenAI show low/med/high/xhigh/max only as cost-vs-score charts for other benchmarks; GLM-5.3 (low/high/max) and DeepSeek-V4.1-Flash (effort 1-100) document effort levels but report only max. Effort labels are the setting the vendor states for its numbers; Opus 5.5 has a separate 'high' entry only because LMArena lists Opus 5.5 (High). Arena lists only one variant for each roster model. Third-party fills: Opus 5.5 GPQA 93.9 comes from Moonshot's Kimi K3.1 Pro card; Gemini 3.8 Flash GPQA 95.3 comes from OpenAI's GPT-6 Astra page. Conflicts: Kimi card gives GLM-5.3 GPQA 91.7 but DeepSeek's card gives 88.1, so GLM-5.3 GPQA left null. Claude Fable 5.1 HLE w/ tools: Anthropic 65.6% vs OpenAI's table 65.0%. Kimi card reports Opus 5.5 HLE no tools 59.8 and GPT-6 Astra GPQA 96.1 (OpenAI says 96.0). Not on LMArena yet: Claude Fable 5.2 (released 2026-11-09; predecessor Claude Fable 5.1 (Max) is 1503, Fable 5 (High) 1504). Gemini 4 Argon (High) 1522 is on arena but was left out of the roster in favour of the newer Gemini 4 Carbon. Release dates: Fable 5.2 Nov 9 2026 and Opus 5.5 Sep 22 2026 (anthropic.com/news); GPT-6 Astra Sep 3 2026 and GPT-6.1 Sol Sep 29 2026 (dates shown on openai.com pages); Gemini 4 Carbon blog Oct 28 2026 (limited rollout); Gemini 3.8 Flash blog Sep 02 2026; Grok 4.7 x.ai Sep 21 2026; Qwen3.8-Max blog 2026/08/03; Mistral Large 4 Oct 6 2026 (public preview); Muse Wonder Oct 12 2026. Null release dates: DeepSeek-V4.1-Flash (arena name says 20260910; DeepSeek has since posted a 1017 update), Kimi K3.1 Pro, GLM-5.3 (HF card only shows 'Updated Aug 27'), MiniMax-M3. Naming: xAI now brands itself SpaceXSI (arena lists 'SpaceXAI'); vendor kept as 'xai'. Meta's flagship is Muse Wonder (Llama is no longer the line). Epoch AI benchmark pages render charts only and couldn't be extracted; swebench.com was not consulted.",
+ "models": [
+  {
+   "id": "claude-fable-5-2",
+   "name": "Claude Fable 5.2",
+   "vendor": "anthropic",
+   "released": "2026-11-09",
+   "efforts": [
+    {
+     "effort": "max",
+     "scores": {
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "aime": null,
+      "arena": null,
+      "hleT": {
+       "v": 74.2,
+       "src": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+       "date": "2026-11-10",
+       "quote": "Humanity's Last Exam (with tools) | Fable 5.2 74.2% — 'All scores show each model's highest-available effort unless otherwise noted.' WITH TOOLS",
+       "thirdParty": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "claude-opus-5-5",
+   "name": "Claude Opus 5.5",
+   "vendor": "anthropic",
+   "released": "2026-09-22",
+   "efforts": [
+    {
+     "effort": "max",
+     "scores": {
+      "gpqa": {
+       "v": 93.9,
+       "src": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+       "date": "2026-11-10",
+       "quote": "Moonshot Kimi K3.1 Pro card: 'GPQA-Diamond 94.2 93.7 96.1 93.9 92.2 91.7', column 'Claude Opus 5.5 (max, w/ fallback)' = 93.9",
+       "thirdParty": true
+      },
+      "swe": null,
+      "hle": null,
+      "aime": null,
+      "arena": null,
+      "hleT": {
+       "v": 67.7,
+       "src": "https://www.anthropic.com/claude-opus-5-5",
+       "date": "2026-11-10",
+       "quote": "Humanity's Last Exam | Opus 5.5 '67.7% with tools' — 'all Claude Opus 5.5 results use adaptive thinking at max effort'. WITH TOOLS",
+       "thirdParty": false
+      }
+     }
+    },
+    {
+     "effort": "high",
+     "scores": {
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "aime": null,
+      "arena": {
+       "v": 1506,
+       "src": "https://arena.ai/leaderboard/chat/text",
+       "date": "2026-11-10",
+       "quote": "Text Arena Overall, Nov 9, 2026: 'Claude Opus 5.5 (High)' 1506 ±6 (default view)",
+       "thirdParty": false
+      },
+      "hleT": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpt-6-astra",
+   "name": "GPT-6 Astra",
+   "vendor": "openai",
+   "released": "2026-09-03",
+   "efforts": [
+    {
+     "effort": "max",
+     "scores": {
+      "gpqa": {
+       "v": 96.0,
+       "src": "https://openai.com/index/gpt-6-astra/",
+       "date": "2026-11-10",
+       "quote": "Academic table: 'GPQA Diamond 96.0%' (GPT-6 Astra column); 'Evaluation scores are the maximum at any effort.'",
+       "thirdParty": false
+      },
+      "swe": null,
+      "hle": null,
+      "aime": null,
+      "arena": {
+       "v": 1474,
+       "src": "https://arena.ai/leaderboard/chat/text",
+       "date": "2026-11-10",
+       "quote": "Text Arena Overall, Nov 9, 2026: 'GPT-6 Astra (Max)' 1474 ±6 (default view)",
+       "thirdParty": false
+      },
+      "hleT": {
+       "v": 57.2,
+       "src": "https://openai.com/index/gpt-6-astra/",
+       "date": "2026-11-10",
+       "quote": "Academic table: 'Humanity's Last Exam (w/ tools) 57.2%' (GPT-6 Astra column); maximum at any effort. WITH TOOLS",
+       "thirdParty": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gpt-6-1-sol",
+   "name": "GPT-6.1 Sol",
+   "vendor": "openai",
+   "released": "2026-09-29",
+   "efforts": [
+    {
+     "effort": "max",
+     "scores": {
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "aime": null,
+      "arena": {
+       "v": 1482,
+       "src": "https://arena.ai/leaderboard/chat/text",
+       "date": "2026-11-10",
+       "quote": "Text Arena Overall, Nov 9, 2026: 'GPT-6.1 Sol (Max)' 1482 ±6 (default view)",
+       "thirdParty": false
+      },
+      "hleT": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "gemini-4-carbon",
+   "name": "Gemini 4 Carbon",
+   "vendor": "google",
+   "released": "2026-10-28",
+   "efforts": [
+    {
+     "effort": "high",
+     "scores": {
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "aime": null,
+      "arena": {
+       "v": 1526,
+       "src": "https://arena.ai/leaderboard/chat/text",
+       "date": "2026-11-10",
+       "quote": "Text Arena Overall, Nov 9, 2026: 'Gemini 4 Carbon (High)' 1526 ±10 (default view)",
+       "thirdParty": false
+      },
+      "hleT": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "gemini-3-8-flash",
+   "name": "Gemini 3.8 Flash",
+   "vendor": "google",
+   "released": "2026-09-02",
+   "efforts": [
+    {
+     "effort": "high",
+     "scores": {
+      "gpqa": {
+       "v": 95.3,
+       "src": "https://openai.com/index/gpt-6-astra/",
+       "date": "2026-11-10",
+       "quote": "OpenAI GPT-6 Astra page, Academic table: 'GPQA Diamond 96.0% 94.6% 93.7% 92.6% 93.7% 95.3%', last column 'Gemini 3.8 Flash' = 95.3% (competitor figure 'taken from publicly available reports'; effort not stated)",
+       "thirdParty": true
+      },
+      "swe": null,
+      "hle": null,
+      "aime": null,
+      "arena": {
+       "v": 1497,
+       "src": "https://arena.ai/leaderboard/chat/text",
+       "date": "2026-11-10",
+       "quote": "Text Arena Overall, Nov 9, 2026: 'Gemini 3.8 Flash (High)' 1497 ±4 (default view)",
+       "thirdParty": false
+      },
+      "hleT": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "grok-4-7",
+   "name": "Grok 4.7",
+   "vendor": "xai",
+   "released": "2026-09-21",
+   "efforts": [
+    {
+     "effort": "xhigh",
+     "scores": {
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "aime": null,
+      "arena": {
+       "v": 1442,
+       "src": "https://arena.ai/leaderboard/chat/text",
+       "date": "2026-11-10",
+       "quote": "Text Arena Overall, Nov 9, 2026: 'Grok 4.7 (xHigh)' 1442 ±5 (default view)",
+       "thirdParty": false
+      },
+      "hleT": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "deepseek-v4-1-flash",
+   "name": "DeepSeek-V4.1-Flash",
+   "vendor": "deepseek",
+   "released": null,
+   "efforts": [
+    {
+     "effort": "max",
+     "scores": {
+      "gpqa": {
+       "v": 90.9,
+       "src": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+       "date": "2026-11-10",
+       "quote": "'Comparison with frontier models (Max reasoning effort)': 'GPQA Diamond (Pass@1) ... 90.9' (DS-V4.1-Flash column); 'All instruct results below use the maximum effort setting (reasoning_effort=100)'",
+       "thirdParty": false
+      },
+      "swe": null,
+      "hle": {
+       "v": 36.8,
+       "src": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+       "date": "2026-11-10",
+       "quote": "'HLE (Pass@1) ... 36.8 (39.1†)' (DS-V4.1-Flash column; † = text-only subset). NO TOOLS; card also lists 'HLE w/ tools (Pass@1)' 63.9",
+       "thirdParty": false
+      },
+      "aime": null,
+      "arena": {
+       "v": 1475,
+       "src": "https://arena.ai/leaderboard/chat/text",
+       "date": "2026-11-10",
+       "quote": "Text Arena Overall, Nov 9, 2026: 'DeepSeek-V4.1-Flash-20260910 (Max)' 1475 ±6 (default view)",
+       "thirdParty": false
+      },
+      "hleT": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "qwen3-8-max",
+   "name": "Qwen3.8-Max",
+   "vendor": "qwen",
+   "released": "2026-08-03",
+   "efforts": [
+    {
+     "effort": "default",
+     "scores": {
+      "gpqa": {
+       "v": 92.6,
+       "src": "https://qwen.ai/blog?id=qwen3.8",
+       "date": "2026-11-10",
+       "quote": "Table cols 'Opus4.8 | Fable5 | GPT5.6 Sol (max) | Qwen3.7-Max | Qwen3.8-Max': 'GPQA Diamond 92.0 92.6 94.1 92.4 92.6' -> Qwen3.8-Max 92.6",
+       "thirdParty": false
+      },
+      "swe": null,
+      "hle": {
+       "v": 43.6,
+       "src": "https://qwen.ai/blog?id=qwen3.8",
+       "date": "2026-11-10",
+       "quote": "Same table: 'HLE 45.7 53.3 47.2 41.4 43.6' -> Qwen3.8-Max 43.6. NO TOOLS; 'HLE w/ tools' row gives 56.2",
+       "thirdParty": false
+      },
+      "aime": null,
+      "arena": {
+       "v": 1484,
+       "src": "https://arena.ai/leaderboard/chat/text",
+       "date": "2026-11-10",
+       "quote": "Text Arena Overall, Nov 9, 2026: 'Qwen3.8-Max' 1484 ±5 (default view)",
+       "thirdParty": false
+      },
+      "hleT": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "kimi-k3-1-pro",
+   "name": "Kimi K3.1 Pro",
+   "vendor": "moonshot",
+   "released": null,
+   "efforts": [
+    {
+     "effort": "max",
+     "scores": {
+      "gpqa": {
+       "v": 94.2,
+       "src": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+       "date": "2026-11-10",
+       "quote": "'GPQA-Diamond 94.2' (Kimi K3.1 Pro (max) column); 'all Kimi K3.1 Pro results use reasoning effort max'",
+       "thirdParty": false
+      },
+      "swe": null,
+      "hle": {
+       "v": 51.1,
+       "src": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+       "date": "2026-11-10",
+       "quote": "'HLE-Full 51.1' (Kimi K3.1 Pro (max) column). NO TOOLS; 'HLE-Full w/ tools' row gives 70.0",
+       "thirdParty": false
+      },
+      "aime": null,
+      "arena": {
+       "v": 1483,
+       "src": "https://arena.ai/leaderboard/chat/text",
+       "date": "2026-11-10",
+       "quote": "Text Arena Overall, Nov 9, 2026: 'Kimi K3.1 Pro (Max)' 1483 ±11 (default view)",
+       "thirdParty": false
+      },
+      "hleT": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "glm-5-3",
+   "name": "GLM-5.3",
+   "vendor": "zai",
+   "released": null,
+   "efforts": [
+    {
+     "effort": "max",
+     "scores": {
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "aime": null,
+      "arena": {
+       "v": 1483,
+       "src": "https://arena.ai/leaderboard/chat/text",
+       "date": "2026-11-10",
+       "quote": "Text Arena Overall, Nov 9, 2026: 'GLM-5.3 (Max)' 1483 ±5 (default view)",
+       "thirdParty": false
+      },
+      "hleT": {
+       "v": 62.5,
+       "src": "https://huggingface.co/zai-org/GLM-5.3",
+       "date": "2026-11-10",
+       "quote": "'HLE w/ Tools 62.5' (GLM-5.3 column); card: reasoning_effort 'defaults to max ... For benchmark and leaderboard reproduction, keep the default max.' WITH TOOLS",
+       "thirdParty": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mistral-large-4",
+   "name": "Mistral Large 4",
+   "vendor": "mistral",
+   "released": "2026-10-06",
+   "efforts": [
+    {
+     "effort": "default",
+     "scores": {
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "aime": null,
+      "arena": {
+       "v": 1423,
+       "src": "https://arena.ai/leaderboard/chat/text",
+       "date": "2026-11-10",
+       "quote": "Text Arena Overall, Nov 9, 2026: 'Mistral Large 4' 1423 ±9 (default view)",
+       "thirdParty": false
+      },
+      "hleT": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "muse-wonder",
+   "name": "Muse Wonder",
+   "vendor": "meta",
+   "released": "2026-10-12",
+   "efforts": [
+    {
+     "effort": "max",
+     "scores": {
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "aime": null,
+      "arena": {
+       "v": 1511,
+       "src": "https://arena.ai/leaderboard/chat/text",
+       "date": "2026-11-10",
+       "quote": "Text Arena Overall, Nov 9, 2026: 'Muse Wonder (Max)' 1511 ±6 (default view)",
+       "thirdParty": false
+      },
+      "hleT": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "minimax-m3",
+   "name": "MiniMax-M3",
+   "vendor": "minimax",
+   "released": null,
+   "efforts": [
+    {
+     "effort": "default",
+     "scores": {
+      "gpqa": null,
+      "swe": {
+       "v": 80.5,
+       "src": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+       "date": "2026-11-10",
+       "quote": "Model repo 'Evaluation results' panel: 'SWE-bench/SWE-bench_Verified · Swe Bench Resolved ... 80.5' (also first row 'SWE-Bench Verified 80.5' of the card's benchmark image)",
+       "thirdParty": false
+      },
+      "hle": null,
+      "aime": null,
+      "arena": {
+       "v": 1436,
+       "src": "https://arena.ai/leaderboard/chat/text",
+       "date": "2026-11-10",
+       "quote": "Text Arena Overall, Nov 9, 2026: 'MiniMax-M3' 1436 ±4 (default view)",
+       "thirdParty": false
+      },
+      "hleT": null
+     }
+    }
+   ]
+  }
+ ]
+}
