@@ -4,7 +4,7 @@
 
 AI model dock icons come alive and fight as stick figures, best of three rounds, in a mock macOS dock.
 
-- Pick two fighters from 14 current models (Anthropic, OpenAI, Google, xAI, DeepSeek, Qwen, Moonshot, Mistral, Z.ai, Meta, MiniMax), each at the reasoning effort its published scores were measured at.
+- Pick two fighters from 23 current models and 70 model + reasoning-effort variants (Anthropic, OpenAI, Google, xAI, DeepSeek, Qwen, Moonshot, Mistral, Z.ai, Meta, MiniMax, Tencent), listed strongest first in Artificial Analysis's Intelligence Index order.
 - Two modes. **Fair fight** gives both sides the same HP and damage. **Benchmark mode** derives each fighter's stats from published benchmark scores, so stronger models really are stronger, though upsets still happen.
 - 7 moves (jab, cross, uppercut, front kick, roundhouse, sweep, flying kick), a dash, and a special each (a burst or a barrage, depending on the vendor).
 - Block, duck and jump defence, punishes, combos, juggles and knockdowns.
@@ -16,9 +16,9 @@ It is a single static page, `public/index.html`, plus its data file `public/rost
 
 ## Benchmark data
 
-`public/roster.json` lists every score with its source URL, access date and the quoted figure. A score that isn't published is `null` and shows as "not published" in the game. Sources are LMArena (text leaderboard) and the vendors' model cards and launch pages. A few figures come from a competitor's comparison table; those are marked `thirdParty`. HLE with tools (`hleT`) is kept separate from HLE without tools (`hle`).
+`public/roster.json` lists every score with its source URL, access date and the quoted figure. A score that isn't published is `null` and shows as "not published" in the game. Sources are the Artificial Analysis leaderboard (Intelligence Index `aai`, its own GPQA and HLE runs, and all per-effort variants), LMArena (text leaderboard), and the vendors' model cards and launch pages. Artificial Analysis figures and figures taken from a competitor's comparison table are marked `thirdParty`. HLE comes in three kinds, kept separate because they aren't comparable: the vendor's without tools (`hle`), the vendor's with tools (`hleT`), and Artificial Analysis's run (`aaHle`). `aaOrder` is the Artificial Analysis ranking.
 
-`statsFor()` in `index.html` maps scores to stats: HP from overall power, damage from SWE-bench Verified, defence from GPQA Diamond, aggression from LMArena, special-meter gain from HLE. Wherever a benchmark is missing, overall power is used instead. The `BENCH` table holds each benchmark's scaling range and weight.
+`statsFor()` in `index.html` maps scores to stats. Overall power is mostly the Artificial Analysis Intelligence Index, which counts three times. HP comes from overall power, damage from SWE-bench Verified, defence from GPQA Diamond, aggression from LMArena, special-meter gain from HLE. Wherever a benchmark is missing, overall power is used instead. The `BENCH` table holds each benchmark's scaling range and weight.
 
 For headless simulations, open the page and run `duel('gemini-4-carbon@high', 'mistral-large-4@default', 'bench', 200)` in the console.
 

@@ -140,6 +140,10 @@ const VENDOR={
   minimax:{label:'MiniMax',bg:'#E73562',fg:'#fff',path:SI.minimax,m:.6,col:'#FFD0DC',colB:'#A82346',glow:'rgba(231,53,98,.9)',hue:'#FF6F92',special:'tokens',sp:'MINIMAX MAXIMUM!',vic:'G',lines:'generic'},
 };
 for(const v of Object.values(VENDOR))if(typeof v.path==='string')v.path=new Path2D(v.path);
+function vendorOf(k){
+  if(!VENDOR[k]){const t=String(k||'?'),lbl=t.charAt(0).toUpperCase()+t.slice(1);VENDOR[k]={label:lbl,bg:'#3A3A4A',fg:'#fff',text:lbl.slice(0,2),col:'#E2E2EA',colB:'#6E6E80',glow:'rgba(160,160,255,.8)',hue:'#A0A0FF',special:t.length%2?'burst':'tokens',sp:'BENCHMARK BLITZ!',vic:'G',lines:'generic'};}
+  return VENDOR[k];
+}
 function drawHead(h,x,y,s,g=ctx){
   g.beginPath();g.roundRect(x,y,s,s,s*.23);g.fillStyle=h.bg;g.fill();
   if(h.ring){g.strokeStyle=h.ring;g.lineWidth=s*.07;g.beginPath();g.roundRect(x+s*.035,y+s*.035,s*.93,s*.93,s*.2);g.stroke();}
@@ -254,23 +258,23 @@ const STYLES=[{name:'Defensive',skill:.58,aggr:.57},{name:'Aggressive',skill:.45
  * Each benchmark is scaled to 0..1 over [lo,hi] and clamped. power = weighted mean of the benchmarks the
  * fighter has (missing ones are skipped, never guessed). Each stat prefers one benchmark and falls back to power:
  *   HP <- power, damage <- SWE-bench Verified, defence (block/dodge chance) <- GPQA Diamond,
- *   aggression <- LMArena text score, special-meter gain <- Humanity's Last Exam (no-tools, else with-tools).
- * LMArena counts double in power because it is the one score nearly every fighter has.
+ *   aggression <- LMArena text score, special-meter gain <- Humanity's Last Exam (vendor no-tools, else AA's run, else with-tools).
+ * The Artificial Analysis Intelligence Index weighs 3x in power: it is the one score nearly every fighter/effort has.
  * Speed comes from the reasoning effort: more effort hits harder (via its higher scores) but thinks slower.
  */
-const BENCH={arena:{lo:1400,hi:1530,w:2,name:'LMArena text'},gpqa:{lo:88,hi:97,w:1,name:'GPQA Diamond'},swe:{lo:60,hi:85,w:1,name:'SWE-bench Verified'},hle:{lo:30,hi:55,w:1,name:"Humanity's Last Exam"},hleT:{lo:50,hi:78,w:1,name:"Humanity's Last Exam (tools)"},aime:{lo:70,hi:100,w:1,name:'AIME 2025'}};
-const EFFORT_SPD={minimal:.9,none:.9,low:.95,medium:1,default:1,high:1.04,thinking:1.04,xhigh:1.07,max:1.1};
+const BENCH={aai:{lo:10,hi:65,w:3,name:'Artificial Analysis Intelligence Index'},arena:{lo:1400,hi:1530,w:1,name:'LMArena text'},gpqa:{lo:88,hi:97,w:1,name:'GPQA Diamond'},swe:{lo:60,hi:85,w:1,name:'SWE-bench Verified'},hle:{lo:30,hi:55,w:1,name:"Humanity's Last Exam"},hleT:{lo:50,hi:78,w:1,name:"Humanity's Last Exam (tools)"},aaHle:{lo:5,hi:75,w:1,name:"Humanity's Last Exam (AA run)"},aime:{lo:70,hi:100,w:1,name:'AIME 2025'}};
+const EFFORT_SPD={'non-reasoning':.95,minimal:.96,none:.96,low:.98,medium:1,default:1,high:1.02,thinking:1.02,xhigh:1.03,max:1.04};
 function statsFor(scores,effort){
   const n={};let sw=0,sv=0;
   for(const k in BENCH){const s=scores&&scores[k];if(!s||s.v==null)continue;const b=BENCH[k];n[k]=clamp((s.v-b.lo)/(b.hi-b.lo),0,1);sw+=b.w;sv+=b.w*n[k];}
   if(!sw)return null;
   const p=sv/sw,sub=k=>n[k]!=null?n[k]:p;
-  return{power:p,maxHp:Math.round(92+16*p),dmgM:.92+.16*sub('swe'),skill:.44+.14*sub('gpqa'),aggr:.58+.18*sub('arena'),meterM:.9+.2*(n.hle!=null?n.hle:sub('hleT')),spd:EFFORT_SPD[effort]||1};
+  return{power:p,maxHp:Math.round(92+16*p),dmgM:.92+.16*sub('swe'),skill:.44+.14*sub('gpqa'),aggr:.58+.18*sub('arena'),meterM:.9+.2*(n.hle!=null?n.hle:n.aaHle!=null?n.aaHle:sub('hleT')),spd:EFFORT_SPD[effort]||1};
 }
 const NEUTRAL={maxHp:100,dmgM:1,meterM:1,spd:1};
 let MODE='fair',PICK=[null,null],ROSTER=null;
 function setFighter(f,pk){
-  const m=pk.model,v=VENDOR[m.vendor]||VENDOR.xai,mirror=f.i===1&&PICK[0]&&PICK[0].model.vendor===m.vendor;
+  const m=pk.model,v=vendorOf(m.vendor),mirror=f.i===1&&PICK[0]&&PICK[0].model.vendor===m.vendor;
   Object.assign(f,{vendor:m.vendor,name:m.name,effort:pk.e.effort,col:v.col,colB:v.colB,glow:v.glow,hue:v.hue,special:v.special,spName:v.sp,vic:v.vic,lines:v.lines,
     head:{bg:v.bg,fg:v.fg,path:v.path,text:v.text,m:v.m,ring:mirror?'#ffd60a':null}});
   if(mirror){f.col=shade(v.col.length===7?v.col:'#cccccc');f.colB=shade(v.colB.length===7?v.colB:'#666666');}
@@ -801,33 +805,38 @@ function loop(now){requestAnimationFrame(loop);const rdt=Math.min(.05,(now-last)
 let selSlot=0,afterReturn='intro',ENTRIES=[];
 const selEl=$('sel'),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function headCanvas(vendor,size,ring){
-  const v=VENDOR[vendor]||VENDOR.xai,c=document.createElement('canvas'),d=devicePixelRatio||1;
+  const v=vendorOf(vendor),c=document.createElement('canvas'),d=devicePixelRatio||1;
   c.width=c.height=size*d;c.style.width=c.style.height=size+'px';const g=c.getContext('2d');g.scale(d,d);
   drawHead({bg:v.bg,fg:v.fg,path:v.path,text:v.text,m:v.m,ring},0,0,size,g);return c;
 }
 const effLbl=e=>e.effort==='default'?'standard':e.effort;
 function statRows(st){
   if(MODE==='fair')return[['HP','100',.5],['Damage','×1.00',.5],['Defence','random',.5],['Aggression','random',.5],['Speed','×1.00',.5],['Meter','×1.00',.5]];
-  return[['HP',st.maxHp,(st.maxHp-92)/16],['Damage','×'+st.dmgM.toFixed(2),(st.dmgM-.92)/.16],['Defence',Math.round(st.skill*100)+'%',(st.skill-.44)/.14],['Aggression',Math.round(st.aggr*100)+'%',(st.aggr-.58)/.18],['Speed',(1/st.spd).toFixed(2)+'×',clamp((1.15-st.spd)/.25,0,1)],['Meter','×'+st.meterM.toFixed(2),(st.meterM-.9)/.2]];
+  return[['HP',st.maxHp,(st.maxHp-92)/16],['Damage','×'+st.dmgM.toFixed(2),(st.dmgM-.92)/.16],['Defence',Math.round(st.skill*100)+'%',(st.skill-.44)/.14],['Aggression',Math.round(st.aggr*100)+'%',(st.aggr-.58)/.18],['Speed',(1/st.spd).toFixed(2)+'×',clamp((1.06-st.spd)/.12,0,1)],['Meter','×'+st.meterM.toFixed(2),(st.meterM-.9)/.2]];
 }
 function renderPick(i){
   const el=$('pk'+i),pk=PICK[i];el.classList.toggle('act',selSlot===i);el.innerHTML='';
   if(!pk){el.innerHTML=`<div class="lbl">Player ${i+1}</div><div class="nmx">Pick a fighter below</div>`;return;}
   const who=document.createElement('div');who.className='who';who.append(headCanvas(pk.model.vendor,44));
-  who.insertAdjacentHTML('beforeend',`<div style="min-width:0"><div class="lbl">Player ${i+1} · ${esc((VENDOR[pk.model.vendor]||{}).label||pk.model.vendor)}</div><div class="nmx">${esc(pk.model.name)}</div><div class="lbl" style="opacity:.8">effort: ${esc(effLbl(pk.e))}</div></div>`);
+  who.insertAdjacentHTML('beforeend',`<div style="min-width:0"><div class="lbl">Player ${i+1} · ${esc(vendorOf(pk.model.vendor).label)}</div><div class="nmx">${esc(pk.model.name)}</div><div class="lbl" style="opacity:.8">effort: ${esc(effLbl(pk.e))}</div></div>`);
   el.append(who);
   el.insertAdjacentHTML('beforeend',`<div class="bars">${statRows(pk.stats).map(([n,v,w])=>`<span>${n}</span><i><b style="width:${Math.round(clamp(w,0,1)*100)}%"></b></i><span>${v}</span>`).join('')}</div>`);
-  const src=Object.keys(BENCH).map(k=>{const s=pk.e.scores[k];return s&&s.v!=null?`${BENCH[k].name}: <b>${s.v}${k==='arena'?'':'%'}</b> <a href="${esc(s.src)}" target="_blank" rel="noopener">source</a> (${esc(s.date)}${s.thirdParty?', third-party':''})`:`<span class="na">${BENCH[k].name}: not published</span>`;});
+  const src=Object.keys(BENCH).map(k=>{const s=pk.e.scores[k];return s&&s.v!=null?`${BENCH[k].name}: <b>${s.v}${(k==='arena'||k==='aai')?'':'%'}</b> <a href="${esc(s.src)}" target="_blank" rel="noopener">source</a> (${esc(s.date)}${s.thirdParty?', third-party':''})`:`<span class="na">${BENCH[k].name}: not published</span>`;});
   el.insertAdjacentHTML('beforeend',`<div class="src">${src.join('<br>')}</div>`);
 }
 function renderGrid(){
   const g=$('grid');g.innerHTML='';
-  for(const m of ROSTER.models){
+  const ord=ROSTER.aaOrder||[],rk=k=>{const i=ord.indexOf(k);return i<0?1e9:i;},LAD=['non-reasoning','none','minimal','low','medium','default','high','thinking','xhigh','max'];
+  const best=m=>Math.min(...m.efforts.map(e=>rk(m.id+'@'+e.effort))),pw=m=>Math.max(0,...ENTRIES.filter(x=>x.model===m).map(x=>x.stats.power));
+  const models=[...ROSTER.models].sort((a,b)=>best(a)-best(b)||pw(b)-pw(a));
+  const aaR=e=>e.scores.aai&&e.scores.aai.rank;
+  for(const m of models){
+    const r=Math.min(...m.efforts.map(e=>aaR(e)||1e9));
     const c=document.createElement('div');c.className='card';const top=document.createElement('div');top.className='top';
-    top.append(headCanvas(m.vendor,34));top.insertAdjacentHTML('beforeend',`<div>${esc(m.name)}<small>${esc((VENDOR[m.vendor]||{}).label||m.vendor)}${m.released?' · '+esc(m.released):''}</small></div>`);
+    top.append(headCanvas(m.vendor,34));top.insertAdjacentHTML('beforeend',`<div>${esc(m.name)}<small>${esc(vendorOf(m.vendor).label)}${r<1e9?' · AA #'+r:''}</small></div>`);
     const ef=document.createElement('div');ef.className='eff';
-    for(const e of m.efforts){
-      const en=ENTRIES.find(x=>x.model===m&&x.e===e),b=document.createElement('button');b.textContent=effLbl(e);
+    for(const e of [...m.efforts].sort((a,b)=>LAD.indexOf(a.effort)-LAD.indexOf(b.effort))){
+      const en=ENTRIES.find(x=>x.model===m&&x.e===e),b=document.createElement('button'),ri=aaR(e);b.textContent=effLbl(e);if(ri)b.title='Artificial Analysis rank #'+ri;
       if(!en){b.disabled=true;b.style.opacity=.4;b.title='No published scores';}
       else{b.onclick=()=>{PICK[selSlot]=en;selSlot=1-selSlot;openSel();};PICK.forEach((p,i)=>{if(p===en)b.classList.add('p'+i);});}
       ef.append(b);
@@ -841,7 +850,7 @@ function openSel(){
   $('modeNote').textContent=MODE==='fair'?'Same HP and damage for both. Each match randomly makes one side Defensive and the other Aggressive.':'Stats come from published benchmark scores, so stronger models really are stronger. Upsets still happen.';
   renderPick(0);renderPick(1);renderGrid();$('go').disabled=!(PICK[0]&&PICK[1]);
 }
-function vendorsNote(){const ls=[...new Set(PICK.filter(Boolean).map(p=>(VENDOR[p.model.vendor]||{}).label||p.model.vendor))];$('note').textContent=`Fan parody. Not affiliated with ${ls.join(' or ')}. Logos are trademarks of their owners.`;}
+function vendorsNote(){const ls=[...new Set(PICK.filter(Boolean).map(p=>vendorOf(p.model.vendor).label))];$('note').textContent=`Fan parody. Not affiliated with ${ls.join(' or ')}. Logos are trademarks of their owners.`;}
 function applyPicks(){setFighter(F[0],PICK[0]);setFighter(F[1],PICK[1]);vendorsNote();}
 document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{MODE=b.dataset.m;try{localStorage.setItem('dbMode',MODE);}catch(e){}openSel();});
 [0,1].forEach(i=>$('pk'+i).onclick=e=>{if(e.target.closest('a'))return;selSlot=i;openSel();});
