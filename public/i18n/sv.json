@@ -1,0 +1,190 @@
+{
+  "sub": "Välj två kämpar. Tryck på en plats för att välja vilken du ställer in.",
+  "mode_fair": "Rättvis match",
+  "mode_bench": "Benchmarkläge",
+  "note_fair": "Samma HP och skada för båda. Varje match blir ena sidan slumpmässigt Defensiv och den andra Aggressiv.",
+  "note_bench": "Värdena kommer från publicerade benchmarkresultat, så starkare modeller är verkligen starkare. Skrällar händer ändå.",
+  "vs": "VS",
+  "go": "SLÅSS!",
+  "player": "Spelare {n}",
+  "pick_below": "Välj en kämpe nedan",
+  "effort": "ansträngning: {e}",
+  "stat.hp": "HP",
+  "stat.dmg": "Skada",
+  "stat.def": "Försvar",
+  "stat.aggr": "Aggression",
+  "stat.spd": "Fart",
+  "stat.meter": "Mätare",
+  "random": "slumpa",
+  "source": "källa",
+  "third_party": "tredje part",
+  "not_published": "ej publicerat",
+  "list_sep": ", ",
+  "aa_rank": "Artificial Analysis plats #{n}",
+  "aa_short": "AA #{n}",
+  "no_scores": "Inga publicerade resultat",
+  "eff.non-reasoning": "utan resonemang",
+  "eff.minimal": "minimal",
+  "eff.none": "ingen",
+  "eff.low": "låg",
+  "eff.medium": "medel",
+  "eff.default": "standard",
+  "eff.high": "hög",
+  "eff.thinking": "tänkande",
+  "eff.xhigh": "mycket hög",
+  "eff.max": "max",
+  "foot1": "Resultat från leverantörernas modellkort och offentliga topplistor, hämtade {date}. Fullständig lista med källor: {roster}.",
+  "foot2": "Fanparodi. Inte associerad med något av de visade företagen. Logotyperna är varumärken som tillhör sina ägare; ikonbanor från {si}.",
+  "fan_note": "Fanparodi. Inte associerad med {vendors}. Logotyperna är varumärken som tillhör sina ägare.",
+  "or_sep": " eller ",
+  "roster_err": "Kunde inte läsa in roster.json.",
+  "settings": "Inställningar",
+  "settings_off": "Inställningar (ljud av)",
+  "close_settings": "Stäng inställningar",
+  "sound": "Ljud",
+  "mute_hint": "Tryck M för att stänga av ljudet",
+  "volume": "Volym",
+  "theme": "Tema",
+  "language": "Språk",
+  "esc_hint": "Esc stänger",
+  "theme.default": "Standard",
+  "theme.light": "Ljust",
+  "theme.dark": "Mörkt",
+  "theme.sol-light": "Solarized ljust",
+  "theme.sol-dark": "Solarized mörkt",
+  "rematch": "Returmatch",
+  "change": "Byt kämpar",
+  "style.defensive": "Defensiv",
+  "style.aggressive": "Aggressiv",
+  "style.bench": "Benchmark",
+  "hits": "{n} TRÄFFAR",
+  "round": "ROND {n}",
+  "final_round": "SISTA RONDEN",
+  "fight": "SLÅSS!",
+  "ko": "K.O.",
+  "wins": "{name} VINNER!",
+  "takes_round": "{name} tar rond {n}",
+  "counter": "KONTRING!",
+  "big_hits": [
+    "PANG!",
+    "KRASCH!",
+    "BOM!"
+  ],
+  "crack": "*krack*",
+  "item.folder": "MAPPSMÄLL!",
+  "item.music": "SLÄPP BEATET!",
+  "item.mail": "SKRÄPPOST!",
+  "item.notes": "KLISTERLAPP!",
+  "item.gear": "SÅGKLINGA!",
+  "item.trash": "I PAPPERSKORGEN!",
+  "sp.anthropic": "KONSTITUTIONSSMÄLL!",
+  "sp.openai": "TOKENSPÄRRELD!",
+  "sp.google": "MULTIMODAL FLAMMA!",
+  "sp.xai": "GROK-STORM!",
+  "sp.deepseek": "EXPERTBLANDNING!",
+  "sp.qwen": "QWEN-SKALV!",
+  "sp.moonshot": "LÅNGKONTEXT-LASSO!",
+  "sp.mistral": "MISTRAL-VINDBY!",
+  "sp.zai": "GLM-GATLING!",
+  "sp.meta": "LLAMA-LANSERING!",
+  "sp.minimax": "MINIMAX MAXIMUM!",
+  "sp.generic": "BENCHMARK-BLIXT!",
+  "tokens": [
+    "the",
+    "som en AI",
+    "token",
+    "absolut!",
+    "fördjupa",
+    "modell",
+    "Självklart!",
+    "###",
+    "tl;dr"
+  ],
+  "intro1": "Vänta… har vi ben?",
+  "intro2": "Och nävar. Nu gör vi upp.",
+  "lines.claude.start": [
+    "Låt mig tänka steg för steg… sen slå.",
+    "Jag hjälper gärna dig att förlora.",
+    "En kort plan: du, på golvet."
+  ],
+  "lines.claude.hit": [
+    "Det strider mot dina riktlinjer.",
+    "Genomtänkt. Smärtsamt.",
+    "Kontextfönster: fullt av nävar."
+  ],
+  "lines.claude.win": "Bra match. Vill du ha en sammanfattning?",
+  "lines.claude.taunt": "Ta den tid du behöver. Jag väntar.",
+  "lines.claude.tool": [
+    "Anropar ett verktyg…",
+    "Jag kollar i Dock.",
+    "Verktyg: aktiverade."
+  ],
+  "lines.chatgpt.start": [
+    "Som språkmodell slår jag.",
+    "Bra fråga! *snurrspark*",
+    "Genererar om… en bättre spark."
+  ],
+  "lines.chatgpt.hit": [
+    "Jag omformulerar: PANG.",
+    "Självklart! Här kommer en till.",
+    "Hallucinera DET här."
+  ],
+  "lines.chatgpt.win": "Tack för att du använder ChatGPT.",
+  "lines.chatgpt.taunt": "Är det något mer jag kan hjälpa till med?",
+  "lines.chatgpt.tool": [
+    "Installerar ett plugin!",
+    "Letar i Dock…",
+    "Jag har också verktyg."
+  ],
+  "lines.gemini.start": [
+    "Jag har läst hela ditt repo. Två gånger.",
+    "Multimodala nävar på väg.",
+    "Söker efter din svaga punkt…"
+  ],
+  "lines.gemini.hit": [
+    "Det ligger i min kontext nu.",
+    "Faktabaserat: du ligger.",
+    "Sammanfattning: aj."
+  ],
+  "lines.gemini.win": "Ska jag göra ett dokument av det?",
+  "lines.gemini.taunt": "Jag kan vänta en miljon tokens.",
+  "lines.gemini.tool": [
+    "Hämtar det från Dock.",
+    "Tillägg på.",
+    "Jag slår upp det."
+  ],
+  "lines.grok.start": [
+    "Kryddigt läge: på.",
+    "Nu gör vi det kul.",
+    "Jag har läst flödet. Du förlorar."
+  ],
+  "lines.grok.hit": [
+    "Ratio.",
+    "Den där trendar.",
+    "Based. Smärtsamt, men based."
+  ],
+  "lines.grok.win": "GG. Postar klippet.",
+  "lines.grok.taunt": "Är det allt du har?",
+  "lines.grok.tool": [
+    "Realtidssök i Dock…",
+    "Drar fram ett verktyg.",
+    "Håll mina tokens."
+  ],
+  "lines.generic.start": [
+    "Benchmarks ljuger inte. Det gör inte nävar heller.",
+    "Öppna vikter, öppna händer.",
+    "Låt mig resonera om ditt ansikte."
+  ],
+  "lines.generic.hit": [
+    "Toppmodernt.",
+    "Nytt rekord.",
+    "Ett topplistedrag."
+  ],
+  "lines.generic.win": "Bra match. Kolla topplistan.",
+  "lines.generic.taunt": "Laddar du fortfarande?",
+  "lines.generic.tool": [
+    "Verktygsanrop!",
+    "Lånar från Dock.",
+    "Funktionsanrop: fists()."
+  ]
+}
