@@ -4,7 +4,7 @@
 
 AI model dock icons come alive and fight as stick figures, best of three rounds, in a mock macOS dock.
 
-- Pick two fighters from 23 current models and 70 model + reasoning-effort variants (Anthropic, OpenAI, Google, xAI, DeepSeek, Qwen, Moonshot, Mistral, Z.ai, Meta, MiniMax, Tencent), listed strongest first in Artificial Analysis's Intelligence Index order.
+- Pick two fighters from 35 current models and 86 model + reasoning-effort variants (Anthropic, OpenAI, Google, xAI, DeepSeek, Qwen, Moonshot, Mistral, Z.ai, Meta, MiniMax, Tencent, Xiaomi, Thinking Machines, InclusionAI, StepFun, Sapiens AI, Nanbeige), listed strongest first in Artificial Analysis's Intelligence Index order. A search box filters the list by model or lab.
 - Two modes. **Fair fight** gives both sides the same HP and damage. **Benchmark mode** derives each fighter's stats from published benchmark scores, so stronger models really are stronger, though upsets still happen.
 - 7 moves (jab, cross, uppercut, front kick, roundhouse, sweep, flying kick), a dash, and a special each (a burst or a barrage, depending on the vendor).
 - Block, duck and jump defence, punishes, combos, juggles and knockdowns.
@@ -56,4 +56,4 @@ CI also deploys on every push to `main` once the tests pass, but only when the r
 
 ## Notes
 
-Fan parody, not affiliated with any of the companies shown. Logos are trademarks of their owners; the logo paths come from [Simple Icons](https://simpleicons.org) (the OpenAI path from an older release, since it has been removed). xAI has no Simple Icons mark, so it gets a text tile.
+Fan parody, not affiliated with any of the companies shown. Logos are trademarks of their owners; the logo paths come from [Simple Icons](https://simpleicons.org) (the OpenAI path from an older release, since it has been removed). xAI, Tencent, Thinking Machines, InclusionAI, StepFun, Sapiens AI and Nanbeige are shown as text tiles.

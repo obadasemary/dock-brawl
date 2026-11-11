@@ -1,6 +1,6 @@
 {
  "accessed": "2026-11-10",
- "notes": "aai = Artificial Analysis Intelligence Index; aaHle = HLE as run by Artificial Analysis (2,158 text-only questions; tools not stated); both third-party, from https://artificialanalysis.ai/leaderboards/models. aaOrder is AA's ranking (strongest first). Per-effort variants come from AA; vendors publish no per-effort scores for these benchmarks. Kimi K3.1 Pro's unlabelled AA entry is merged into its max entry (the vendor's default). GPQA from AA is used only where the vendor gives none. hle = Humanity's Last Exam without tools; hleT = with tools (as each vendor reports it). They are kept apart because they are not comparable. Arena: https://lmarena.ai/leaderboard/text redirects to https://arena.ai/leaderboard/chat/text; snapshot dated Nov 9, 2026 (9,105,428 votes, 421 models), default view. Arena scores are thirdParty:false because LMArena is the primary source for that metric. MAIN FINDING: by Nov 2026 vendors have largely stopped reporting GPQA Diamond, SWE-bench Verified and AIME 2025; launch tables use newer evals (Terminal-Bench 4.0, DeepSWE v1.1, FrontierCode, FrontierSWE, OSWorld 2.x, AutomationBench, GDPval-AA). AIME 2025 was not found for any roster model (null everywhere). SWE-bench Verified only found for MiniMax-M3. Anthropic, OpenAI (except Astra), Google, xAI, Meta and Mistral launch pages report no GPQA/HLE-no-tools; Google's Gemini 4 Argon/Carbon eval PDFs (storage.googleapis.com/deepmind-media/gemini/gemini_4_*_model_evaluation.pdf) have their results tables only as images and their methodology text mentions no GPQA/HLE/SWE-V/AIME. HLE: no-tools figure used when the vendor publishes one (DeepSeek, Qwen, Kimi); otherwise the vendor's with-tools figure (Anthropic, OpenAI, Z.ai) — the quote says WITH TOOLS / NO TOOLS. Not directly comparable across models. Per-effort splits: no vendor publishes per-effort numbers for these five benchmarks in page text. Anthropic (Opus 5.5, Fable 5.2) and OpenAI show low/med/high/xhigh/max only as cost-vs-score charts for other benchmarks; GLM-5.3 (low/high/max) and DeepSeek-V4.1-Flash (effort 1-100) document effort levels but report only max. Effort labels are the setting the vendor states for its numbers; Opus 5.5 has a separate 'high' entry only because LMArena lists Opus 5.5 (High). Arena lists only one variant for each roster model. Third-party fills: Opus 5.5 GPQA 93.9 comes from Moonshot's Kimi K3.1 Pro card; Gemini 3.8 Flash GPQA 95.3 comes from OpenAI's GPT-6 Astra page. Conflicts: Kimi card gives GLM-5.3 GPQA 91.7 but DeepSeek's card gives 88.1, so GLM-5.3 GPQA left null. Claude Fable 5.1 HLE w/ tools: Anthropic 65.6% vs OpenAI's table 65.0%. Kimi card reports Opus 5.5 HLE no tools 59.8 and GPT-6 Astra GPQA 96.1 (OpenAI says 96.0). Not on LMArena yet: Claude Fable 5.2 (released 2026-11-09; predecessor Claude Fable 5.1 (Max) is 1503, Fable 5 (High) 1504). Gemini 4 Argon (High) 1522 is on arena but was left out of the roster in favour of the newer Gemini 4 Carbon. Release dates: Fable 5.2 Nov 9 2026 and Opus 5.5 Sep 22 2026 (anthropic.com/news); GPT-6 Astra Sep 3 2026 and GPT-6.1 Sol Sep 29 2026 (dates shown on openai.com pages); Gemini 4 Carbon blog Oct 28 2026 (limited rollout); Gemini 3.8 Flash blog Sep 02 2026; Grok 4.7 x.ai Sep 21 2026; Qwen3.8-Max blog 2026/08/03; Mistral Large 4 Oct 6 2026 (public preview); Muse Wonder Oct 12 2026. Null release dates: DeepSeek-V4.1-Flash (arena name says 20260910; DeepSeek has since posted a 1017 update), Kimi K3.1 Pro, GLM-5.3 (HF card only shows 'Updated Aug 27'), MiniMax-M3. Naming: xAI now brands itself SpaceXSI (arena lists 'SpaceXAI'); vendor kept as 'xai'. Meta's flagship is Muse Wonder (Llama is no longer the line). Epoch AI benchmark pages render charts only and couldn't be extracted; swebench.com was not consulted. | Effort research: Per-effort scores come from Artificial Analysis (thirdParty:true): https://artificialanalysis.ai/leaderboards/models (Status: Current, 104 models with an Intelligence Index). For 'aai', 'v' is the integer AA displays in the table and 'vRaw' the full-precision page-data value (use it for ordering). 'aai' = AA Intelligence Index v5.0.1, with 'rank' = position in AA's ranking sorted by the unrounded value (same order as the leaderboard table). GPQA/HLE per variant are AA's own runs, read from the page data (initialModels[].scores 'gpqa-diamond' and 'humanitys-last-exam'); spot checks against AA evaluation headlines match (GPQA page: 'GPT-6 Astra (Xhigh) ... 96.3%'; HLE page: 'Claude Fable 5.2 (Max, Default Fallback) ... 74.3%'). AA HLE = 2,158 text-only questions; AA's methodology does not say whether tools are used for HLE (only its separate HLE-Diamond eval says 'without tools'), so treat it as AA's own setting. It is NOT the vendor 'with tools' figure and differs from vendor no-tools numbers (e.g. AA Opus 5.5 max 61.4 vs Kimi card 59.8). AA ran GPQA only on some models (GPT-6 Astra, Qwen3.8 Max, GLM-5.3, Gemini 3.8 Flash, MiniMax-M3); GPQA was removed from the Index in v4.2. AA has no SWE-bench Verified. AA has aime-2025 only for older models (none in this set). AA GPQA for Astra max is 96.1 (vendor 96.0) and for Gemini 3.8 Flash high 95.3 (matches roster). aaOrder: AA ranks 1-48 (cutoff after the roster's Gemini 3.8 Flash at 47 and Sonnet 5.5 medium at 48), then every lower-ranked variant of models already in the set (ranks 50-92), in AA order; non-family models between 49 and 104 (Inkling 2 Small, MiMo, Ling, Step 5, etc.) are left out. claude-fable-5-1 is not in aaOrder (AA marks it deprecated). Arena: only new/extra variants are added here (Gemini 4 Argon (High), Claude Sonnet 5.5 (xHigh), GPT-6 Luna (Max), Claude Haiku 5.5 (High), Claude Fable 5.1 (Max)); arena still lists only one variant per roster model, so no new arena effort variants for roster models; roster arena values are unchanged and not repeated. inRoster:true marks effort entries matching an existing roster effort entry. Vendor pages still give no per-effort GPQA/SWE/HLE numbers in text; documentedEfforts comes from vendor API docs where checked.",
+ "notes": "aai = Artificial Analysis Intelligence Index; aaHle = HLE as run by Artificial Analysis (2,158 text-only questions; tools not stated); both third-party, from https://artificialanalysis.ai/leaderboards/models. aaOrder is AA's ranking (strongest first). Per-effort variants come from AA; vendors publish no per-effort scores for these benchmarks. Kimi K3.1 Pro's unlabelled AA entry is merged into its max entry (the vendor's default). GPQA from AA is used only where the vendor gives none. hle = Humanity's Last Exam without tools; hleT = with tools (as each vendor reports it). They are kept apart because they are not comparable. Arena: https://lmarena.ai/leaderboard/text redirects to https://arena.ai/leaderboard/chat/text; snapshot dated Nov 9, 2026 (9,105,428 votes, 421 models), default view. Arena scores are thirdParty:false because LMArena is the primary source for that metric. MAIN FINDING: by Nov 2026 vendors have largely stopped reporting GPQA Diamond, SWE-bench Verified and AIME 2025; launch tables use newer evals (Terminal-Bench 4.0, DeepSWE v1.1, FrontierCode, FrontierSWE, OSWorld 2.x, AutomationBench, GDPval-AA). AIME 2025 was not found for any roster model (null everywhere). SWE-bench Verified only found for MiniMax-M3. Anthropic, OpenAI (except Astra), Google, xAI, Meta and Mistral launch pages report no GPQA/HLE-no-tools; Google's Gemini 4 Argon/Carbon eval PDFs (storage.googleapis.com/deepmind-media/gemini/gemini_4_*_model_evaluation.pdf) have their results tables only as images and their methodology text mentions no GPQA/HLE/SWE-V/AIME. HLE: no-tools figure used when the vendor publishes one (DeepSeek, Qwen, Kimi); otherwise the vendor's with-tools figure (Anthropic, OpenAI, Z.ai) — the quote says WITH TOOLS / NO TOOLS. Not directly comparable across models. Per-effort splits: no vendor publishes per-effort numbers for these five benchmarks in page text. Anthropic (Opus 5.5, Fable 5.2) and OpenAI show low/med/high/xhigh/max only as cost-vs-score charts for other benchmarks; GLM-5.3 (low/high/max) and DeepSeek-V4.1-Flash (effort 1-100) document effort levels but report only max. Effort labels are the setting the vendor states for its numbers; Opus 5.5 has a separate 'high' entry only because LMArena lists Opus 5.5 (High). Arena lists only one variant for each roster model. Third-party fills: Opus 5.5 GPQA 93.9 comes from Moonshot's Kimi K3.1 Pro card; Gemini 3.8 Flash GPQA 95.3 comes from OpenAI's GPT-6 Astra page. Conflicts: Kimi card gives GLM-5.3 GPQA 91.7 but DeepSeek's card gives 88.1, so GLM-5.3 GPQA left null. Claude Fable 5.1 HLE w/ tools: Anthropic 65.6% vs OpenAI's table 65.0%. Kimi card reports Opus 5.5 HLE no tools 59.8 and GPT-6 Astra GPQA 96.1 (OpenAI says 96.0). Not on LMArena yet: Claude Fable 5.2 (released 2026-11-09; predecessor Claude Fable 5.1 (Max) is 1503, Fable 5 (High) 1504). Gemini 4 Argon (High) 1522 is on arena but was left out of the roster in favour of the newer Gemini 4 Carbon. Release dates: Fable 5.2 Nov 9 2026 and Opus 5.5 Sep 22 2026 (anthropic.com/news); GPT-6 Astra Sep 3 2026 and GPT-6.1 Sol Sep 29 2026 (dates shown on openai.com pages); Gemini 4 Carbon blog Oct 28 2026 (limited rollout); Gemini 3.8 Flash blog Sep 02 2026; Grok 4.7 x.ai Sep 21 2026; Qwen3.8-Max blog 2026/08/03; Mistral Large 4 Oct 6 2026 (public preview); Muse Wonder Oct 12 2026. Null release dates: DeepSeek-V4.1-Flash (arena name says 20260910; DeepSeek has since posted a 1017 update), Kimi K3.1 Pro, GLM-5.3 (HF card only shows 'Updated Aug 27'), MiniMax-M3. Naming: xAI now brands itself SpaceXSI (arena lists 'SpaceXAI'); vendor kept as 'xai'. Meta's flagship is Muse Wonder (Llama is no longer the line). Epoch AI benchmark pages render charts only and couldn't be extracted; swebench.com was not consulted. | Effort research: Per-effort scores come from Artificial Analysis (thirdParty:true): https://artificialanalysis.ai/leaderboards/models (Status: Current, 104 models with an Intelligence Index). For 'aai', 'v' is the integer AA displays in the table and 'vRaw' the full-precision page-data value (use it for ordering). 'aai' = AA Intelligence Index v5.0.1, with 'rank' = position in AA's ranking sorted by the unrounded value (same order as the leaderboard table). GPQA/HLE per variant are AA's own runs, read from the page data (initialModels[].scores 'gpqa-diamond' and 'humanitys-last-exam'); spot checks against AA evaluation headlines match (GPQA page: 'GPT-6 Astra (Xhigh) ... 96.3%'; HLE page: 'Claude Fable 5.2 (Max, Default Fallback) ... 74.3%'). AA HLE = 2,158 text-only questions; AA's methodology does not say whether tools are used for HLE (only its separate HLE-Diamond eval says 'without tools'), so treat it as AA's own setting. It is NOT the vendor 'with tools' figure and differs from vendor no-tools numbers (e.g. AA Opus 5.5 max 61.4 vs Kimi card 59.8). AA ran GPQA only on some models (GPT-6 Astra, Qwen3.8 Max, GLM-5.3, Gemini 3.8 Flash, MiniMax-M3); GPQA was removed from the Index in v4.2. AA has no SWE-bench Verified. AA has aime-2025 only for older models (none in this set). AA GPQA for Astra max is 96.1 (vendor 96.0) and for Gemini 3.8 Flash high 95.3 (matches roster). aaOrder: AA ranks 1-48 (cutoff after the roster's Gemini 3.8 Flash at 47 and Sonnet 5.5 medium at 48), then every lower-ranked variant of models already in the set (ranks 50-92), in AA order; non-family models ranked 49-104 were left out at first and are being added in batches, most important first (AA rank, then how widely used). claude-fable-5-1 is not in aaOrder (AA marks it deprecated). Arena: only new/extra variants are added here (Gemini 4 Argon (High), Claude Sonnet 5.5 (xHigh), GPT-6 Luna (Max), Claude Haiku 5.5 (High), Claude Fable 5.1 (Max)); arena still lists only one variant per roster model, so no new arena effort variants for roster models; roster arena values are unchanged and not repeated. inRoster:true marks effort entries matching an existing roster effort entry. Vendor pages still give no per-effort GPQA/SWE/HLE numbers in text; documentedEfforts comes from vendor API docs where checked. | Batch 1 (2026-11-11): AA ranks 49-90 non-family models (Inkling 2 Small, MiMo-V2.6-Pro, Ling 3.1 Flash 1019, MiniMax-M3.1-Flash, Step 5 Preview, GLM-5.3-Flash, MiMo-V2.6-Flash, Muse Spark Open, Agnes 2.5 Pro Theta, DeepSeek-V4-Pro, Nanbeige4.3-33B, Qwen3.8 27B), read from the same leaderboard page data (initialModels[]: intelligenceIndex, 'gpqa-diamond', 'humanitys-last-exam') on 2026-11-11; AA ranks were unchanged from the 2026-11-10 snapshot. Effort labels are AA's ('Xhigh' -> xhigh etc.; an unlabelled AA entry -> default). IDs drop AA's date suffix (DeepSeek V4 Pro 0813 -> deepseek-v4-pro) except Ling 3.1 Flash 1019, because AA also lists an older 'Ling 3.1 Flash'. Arena scores only where LMArena lists the same model and variant (Nov 9, 2026 snapshot); DeepSeek-V4-Pro (arena lists only 'High, 20260813', AA has Max and Non-reasoning) and Qwen3.8-27B (arena entry has no effort label, AA has four) get none. No vendor-card GPQA/SWE-bench/HLE/AIME figures were added for this batch.",
  "models": [
   {
    "id": "claude-fable-5-1",
@@ -2314,6 +2314,600 @@
      }
     }
    ]
+  },
+  {
+   "id": "inkling-2-small",
+   "name": "Inkling 2 Small",
+   "vendor": "thinkingmachines",
+   "released": null,
+   "efforts": [
+    {
+     "effort": "default",
+     "scores": {
+      "aai": {
+       "v": 31,
+       "vRaw": 30.6286781498958,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard row 'Inkling 2 Small' Artificial Analysis Intelligence Index 31 (rank 49 of 104 ranked, Status: Current); vRaw is the page data value, full precision: \"name\":\"Inkling 2 Small\",\"intelligenceIndex\":30.6286781498958",
+       "thirdParty": true,
+       "rank": 49
+      },
+      "arena": {
+       "v": 1412,
+       "src": "https://arena.ai/leaderboard/chat/text",
+       "date": "2026-11-11",
+       "quote": "Text Arena Overall, Nov 9, 2026: 'Inkling 2 Small' 1412 ±12 (2,668 votes, default view)",
+       "thirdParty": false
+      },
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": {
+       "v": 44.1,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"Inkling 2 Small\": \"humanitys-last-exam\":0.44114921223355; v rounded to 1 dp as AA's evaluation pages display it; same values back the Humanity's Last Exam (AA: 2,158 text-only questions; tools not mentioned in AA methodology) chart at https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+       "thirdParty": true
+      },
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "mimo-v2-6-pro",
+   "name": "MiMo-V2.6-Pro",
+   "vendor": "xiaomi",
+   "released": null,
+   "efforts": [
+    {
+     "effort": "default",
+     "scores": {
+      "aai": {
+       "v": 30,
+       "vRaw": 29.8897833093321,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard row 'MiMo-V2.6-Pro' Artificial Analysis Intelligence Index 30 (rank 52 of 104 ranked, Status: Current); vRaw is the page data value, full precision: \"name\":\"MiMo-V2.6-Pro\",\"intelligenceIndex\":29.8897833093321",
+       "thirdParty": true,
+       "rank": 52
+      },
+      "arena": {
+       "v": 1480,
+       "src": "https://arena.ai/leaderboard/chat/text",
+       "date": "2026-11-11",
+       "quote": "Text Arena Overall, Nov 9, 2026: 'MiMo-V2.6-Pro' 1480 ±9 (4,066 votes, default view)",
+       "thirdParty": false
+      },
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": {
+       "v": 49.4,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"MiMo-V2.6-Pro\": \"humanitys-last-exam\":0.493512511584801; v rounded to 1 dp as AA's evaluation pages display it; same values back the Humanity's Last Exam (AA: 2,158 text-only questions; tools not mentioned in AA methodology) chart at https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+       "thirdParty": true
+      },
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "ling-3-1-flash-1019",
+   "name": "Ling 3.1 Flash 1019",
+   "vendor": "inclusionai",
+   "released": null,
+   "efforts": [
+    {
+     "effort": "default",
+     "scores": {
+      "aai": {
+       "v": 30,
+       "vRaw": 29.570119369837,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard row 'Ling 3.1 Flash 1019' Artificial Analysis Intelligence Index 30 (rank 54 of 104 ranked, Status: Current); vRaw is the page data value, full precision: \"name\":\"Ling 3.1 Flash 1019\",\"intelligenceIndex\":29.570119369837",
+       "thirdParty": true,
+       "rank": 54
+      },
+      "arena": null,
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": {
+       "v": 43.5,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"Ling 3.1 Flash 1019\": \"humanitys-last-exam\":0.43466172381835; v rounded to 1 dp as AA's evaluation pages display it; same values back the Humanity's Last Exam (AA: 2,158 text-only questions; tools not mentioned in AA methodology) chart at https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+       "thirdParty": true
+      },
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "minimax-m3-1-flash",
+   "name": "MiniMax-M3.1-Flash",
+   "vendor": "minimax",
+   "released": null,
+   "efforts": [
+    {
+     "effort": "default",
+     "scores": {
+      "aai": {
+       "v": 29,
+       "vRaw": 29.0595214290458,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard row 'MiniMax-M3.1-Flash' Artificial Analysis Intelligence Index 29 (rank 56 of 104 ranked, Status: Current); vRaw is the page data value, full precision: \"name\":\"MiniMax-M3.1-Flash\",\"intelligenceIndex\":29.0595214290458",
+       "thirdParty": true,
+       "rank": 56
+      },
+      "arena": null,
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": {
+       "v": 48.0,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"MiniMax-M3.1-Flash\": \"humanitys-last-exam\":0.479610750695088; v rounded to 1 dp as AA's evaluation pages display it; same values back the Humanity's Last Exam (AA: 2,158 text-only questions; tools not mentioned in AA methodology) chart at https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+       "thirdParty": true
+      },
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "step-5-preview",
+   "name": "Step 5 Preview",
+   "vendor": "stepfun",
+   "released": null,
+   "efforts": [
+    {
+     "effort": "default",
+     "scores": {
+      "aai": {
+       "v": 29,
+       "vRaw": 28.5283090216016,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard row 'Step 5 Preview' Artificial Analysis Intelligence Index 29 (rank 58 of 104 ranked, Status: Current); vRaw is the page data value, full precision: \"name\":\"Step 5 Preview\",\"intelligenceIndex\":28.5283090216016",
+       "thirdParty": true,
+       "rank": 58
+      },
+      "arena": {
+       "v": 1448,
+       "src": "https://arena.ai/leaderboard/chat/text",
+       "date": "2026-11-11",
+       "quote": "Text Arena Overall, Nov 9, 2026: 'Step 5 Preview' 1448 ±6 (12,362 votes, default view)",
+       "thirdParty": false
+      },
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": {
+       "v": 46.5,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"Step 5 Preview\": \"humanitys-last-exam\":0.464782205746061; v rounded to 1 dp as AA's evaluation pages display it; same values back the Humanity's Last Exam (AA: 2,158 text-only questions; tools not mentioned in AA methodology) chart at https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+       "thirdParty": true
+      },
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "glm-5-3-flash",
+   "name": "GLM-5.3-Flash",
+   "vendor": "zai",
+   "released": null,
+   "efforts": [
+    {
+     "effort": "default",
+     "scores": {
+      "aai": {
+       "v": 28,
+       "vRaw": 27.803889160883,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard row 'GLM-5.3-Flash' Artificial Analysis Intelligence Index 28 (rank 60 of 104 ranked, Status: Current); vRaw is the page data value, full precision: \"name\":\"GLM-5.3-Flash\",\"intelligenceIndex\":27.803889160883",
+       "thirdParty": true,
+       "rank": 60
+      },
+      "arena": {
+       "v": 1474,
+       "src": "https://arena.ai/leaderboard/chat/text",
+       "date": "2026-11-11",
+       "quote": "Text Arena Overall, Nov 9, 2026: 'GLM-5.3-Flash' 1474 ±4 (50,189 votes, default view)",
+       "thirdParty": false
+      },
+      "gpqa": {
+       "v": 91.2,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"GLM-5.3-Flash\": \"gpqa-diamond\":0.912121212121212; v rounded to 1 dp as AA's evaluation pages display it; same values back the GPQA Diamond chart at https://artificialanalysis.ai/evaluations/gpqa-diamond",
+       "thirdParty": true
+      },
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": {
+       "v": 39.9,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"GLM-5.3-Flash\": \"humanitys-last-exam\":0.398517145505097; v rounded to 1 dp as AA's evaluation pages display it; same values back the Humanity's Last Exam (AA: 2,158 text-only questions; tools not mentioned in AA methodology) chart at https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+       "thirdParty": true
+      },
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "mimo-v2-6-flash",
+   "name": "MiMo-V2.6-Flash",
+   "vendor": "xiaomi",
+   "released": null,
+   "efforts": [
+    {
+     "effort": "default",
+     "scores": {
+      "aai": {
+       "v": 27,
+       "vRaw": 26.7276981444568,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard row 'MiMo-V2.6-Flash' Artificial Analysis Intelligence Index 27 (rank 61 of 104 ranked, Status: Current); vRaw is the page data value, full precision: \"name\":\"MiMo-V2.6-Flash\",\"intelligenceIndex\":26.7276981444568",
+       "thirdParty": true,
+       "rank": 61
+      },
+      "arena": {
+       "v": 1448,
+       "src": "https://arena.ai/leaderboard/chat/text",
+       "date": "2026-11-11",
+       "quote": "Text Arena Overall, Nov 9, 2026: 'MiMo-V2.6-Flash' 1448 ±5 (22,354 votes, default view)",
+       "thirdParty": false
+      },
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": {
+       "v": 35.1,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"MiMo-V2.6-Flash\": \"humanitys-last-exam\":0.350787766450417; v rounded to 1 dp as AA's evaluation pages display it; same values back the Humanity's Last Exam (AA: 2,158 text-only questions; tools not mentioned in AA methodology) chart at https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+       "thirdParty": true
+      },
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "muse-spark-open",
+   "name": "Muse Spark Open",
+   "vendor": "meta",
+   "released": null,
+   "efforts": [
+    {
+     "effort": "xhigh",
+     "scores": {
+      "aai": {
+       "v": 25,
+       "vRaw": 24.8815868992913,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard row 'Muse Spark Open (Xhigh)' Artificial Analysis Intelligence Index 25 (rank 64 of 104 ranked, Status: Current); vRaw is the page data value, full precision: \"name\":\"Muse Spark Open (Xhigh)\",\"intelligenceIndex\":24.8815868992913",
+       "thirdParty": true,
+       "rank": 64
+      },
+      "arena": null,
+      "gpqa": {
+       "v": 89.0,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"Muse Spark Open (Xhigh)\": \"gpqa-diamond\":0.88989898989899; v rounded to 1 dp as AA's evaluation pages display it; same values back the GPQA Diamond chart at https://artificialanalysis.ai/evaluations/gpqa-diamond",
+       "thirdParty": true
+      },
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": {
+       "v": 43.9,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"Muse Spark Open (Xhigh)\": \"humanitys-last-exam\":0.438832252085264; v rounded to 1 dp as AA's evaluation pages display it; same values back the Humanity's Last Exam (AA: 2,158 text-only questions; tools not mentioned in AA methodology) chart at https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+       "thirdParty": true
+      },
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "agnes-2-5-pro-theta",
+   "name": "Agnes 2.5 Pro Theta",
+   "vendor": "sapiens",
+   "released": null,
+   "efforts": [
+    {
+     "effort": "default",
+     "scores": {
+      "aai": {
+       "v": 24,
+       "vRaw": 24.029012523359,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard row 'Agnes 2.5 Pro Theta' Artificial Analysis Intelligence Index 24 (rank 66 of 104 ranked, Status: Current); vRaw is the page data value, full precision: \"name\":\"Agnes 2.5 Pro Theta\",\"intelligenceIndex\":24.029012523359",
+       "thirdParty": true,
+       "rank": 66
+      },
+      "arena": null,
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": {
+       "v": 37.2,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"Agnes 2.5 Pro Theta\": \"humanitys-last-exam\":0.371640407784986; v rounded to 1 dp as AA's evaluation pages display it; same values back the Humanity's Last Exam (AA: 2,158 text-only questions; tools not mentioned in AA methodology) chart at https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+       "thirdParty": true
+      },
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "deepseek-v4-pro",
+   "name": "DeepSeek-V4-Pro",
+   "vendor": "deepseek",
+   "released": null,
+   "efforts": [
+    {
+     "effort": "max",
+     "scores": {
+      "aai": {
+       "v": 23,
+       "vRaw": 23.0632981493003,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard row 'DeepSeek V4 Pro 0813 (Max)' Artificial Analysis Intelligence Index 23 (rank 70 of 104 ranked, Status: Current); vRaw is the page data value, full precision: \"name\":\"DeepSeek V4 Pro 0813 (Max)\",\"intelligenceIndex\":23.0632981493003",
+       "thirdParty": true,
+       "rank": 70
+      },
+      "arena": null,
+      "gpqa": {
+       "v": 92.8,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"DeepSeek V4 Pro 0813 (Max)\": \"gpqa-diamond\":0.928282828282828; v rounded to 1 dp as AA's evaluation pages display it; same values back the GPQA Diamond chart at https://artificialanalysis.ai/evaluations/gpqa-diamond",
+       "thirdParty": true
+      },
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": {
+       "v": 41.0,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"DeepSeek V4 Pro 0813 (Max)\": \"humanitys-last-exam\":0.410101946246525; v rounded to 1 dp as AA's evaluation pages display it; same values back the Humanity's Last Exam (AA: 2,158 text-only questions; tools not mentioned in AA methodology) chart at https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+       "thirdParty": true
+      },
+      "aime": null
+     }
+    },
+    {
+     "effort": "non-reasoning",
+     "scores": {
+      "aai": {
+       "v": 13,
+       "vRaw": 12.5675939779921,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard row 'DeepSeek V4 Pro 0813 (Non-reasoning)' Artificial Analysis Intelligence Index 13 (rank 86 of 104 ranked, Status: Current); vRaw is the page data value, full precision: \"name\":\"DeepSeek V4 Pro 0813 (Non-reasoning)\",\"intelligenceIndex\":12.5675939779921",
+       "thirdParty": true,
+       "rank": 86
+      },
+      "arena": null,
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": {
+       "v": 10.6,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"DeepSeek V4 Pro 0813 (Non-reasoning)\": \"humanitys-last-exam\":0.105653382761817; v rounded to 1 dp as AA's evaluation pages display it; same values back the Humanity's Last Exam (AA: 2,158 text-only questions; tools not mentioned in AA methodology) chart at https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+       "thirdParty": true
+      },
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "nanbeige4-3-33b",
+   "name": "Nanbeige4.3-33B",
+   "vendor": "nanbeige",
+   "released": null,
+   "efforts": [
+    {
+     "effort": "default",
+     "scores": {
+      "aai": {
+       "v": 20,
+       "vRaw": 20.4071119588083,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard row 'Nanbeige4.3-33B' Artificial Analysis Intelligence Index 20 (rank 73 of 104 ranked, Status: Current); vRaw is the page data value, full precision: \"name\":\"Nanbeige4.3-33B\",\"intelligenceIndex\":20.4071119588083",
+       "thirdParty": true,
+       "rank": 73
+      },
+      "arena": null,
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": null,
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "qwen3-8-27b",
+   "name": "Qwen3.8 27B",
+   "vendor": "qwen",
+   "released": null,
+   "efforts": [
+    {
+     "effort": "xhigh",
+     "scores": {
+      "aai": {
+       "v": 20,
+       "vRaw": 20.1068756031705,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard row 'Qwen3.8 27B (Xhigh)' Artificial Analysis Intelligence Index 20 (rank 74 of 104 ranked, Status: Current); vRaw is the page data value, full precision: \"name\":\"Qwen3.8 27B (Xhigh)\",\"intelligenceIndex\":20.1068756031705",
+       "thirdParty": true,
+       "rank": 74
+      },
+      "arena": null,
+      "gpqa": {
+       "v": 90.5,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"Qwen3.8 27B (Xhigh)\": \"gpqa-diamond\":0.905050505050505; v rounded to 1 dp as AA's evaluation pages display it; same values back the GPQA Diamond chart at https://artificialanalysis.ai/evaluations/gpqa-diamond",
+       "thirdParty": true
+      },
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": {
+       "v": 33.9,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"Qwen3.8 27B (Xhigh)\": \"humanitys-last-exam\":0.33920296570899; v rounded to 1 dp as AA's evaluation pages display it; same values back the Humanity's Last Exam (AA: 2,158 text-only questions; tools not mentioned in AA methodology) chart at https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+       "thirdParty": true
+      },
+      "aime": null
+     }
+    },
+    {
+     "effort": "medium",
+     "scores": {
+      "aai": {
+       "v": 17,
+       "vRaw": 17.4831648632067,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard row 'Qwen3.8 27B (Medium)' Artificial Analysis Intelligence Index 17 (rank 81 of 104 ranked, Status: Current); vRaw is the page data value, full precision: \"name\":\"Qwen3.8 27B (Medium)\",\"intelligenceIndex\":17.4831648632067",
+       "thirdParty": true,
+       "rank": 81
+      },
+      "arena": null,
+      "gpqa": {
+       "v": 84.5,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"Qwen3.8 27B (Medium)\": \"gpqa-diamond\":0.845454545454545; v rounded to 1 dp as AA's evaluation pages display it; same values back the GPQA Diamond chart at https://artificialanalysis.ai/evaluations/gpqa-diamond",
+       "thirdParty": true
+      },
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": {
+       "v": 14.1,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"Qwen3.8 27B (Medium)\": \"humanitys-last-exam\":0.140871177015755; v rounded to 1 dp as AA's evaluation pages display it; same values back the Humanity's Last Exam (AA: 2,158 text-only questions; tools not mentioned in AA methodology) chart at https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+       "thirdParty": true
+      },
+      "aime": null
+     }
+    },
+    {
+     "effort": "low",
+     "scores": {
+      "aai": {
+       "v": 16,
+       "vRaw": 15.6850612405479,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard row 'Qwen3.8 27B (Low)' Artificial Analysis Intelligence Index 16 (rank 82 of 104 ranked, Status: Current); vRaw is the page data value, full precision: \"name\":\"Qwen3.8 27B (Low)\",\"intelligenceIndex\":15.6850612405479",
+       "thirdParty": true,
+       "rank": 82
+      },
+      "arena": null,
+      "gpqa": {
+       "v": 84.5,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"Qwen3.8 27B (Low)\": \"gpqa-diamond\":0.845454545454545; v rounded to 1 dp as AA's evaluation pages display it; same values back the GPQA Diamond chart at https://artificialanalysis.ai/evaluations/gpqa-diamond",
+       "thirdParty": true
+      },
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": {
+       "v": 14.0,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"Qwen3.8 27B (Low)\": \"humanitys-last-exam\":0.140407784986098; v rounded to 1 dp as AA's evaluation pages display it; same values back the Humanity's Last Exam (AA: 2,158 text-only questions; tools not mentioned in AA methodology) chart at https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+       "thirdParty": true
+      },
+      "aime": null
+     }
+    },
+    {
+     "effort": "non-reasoning",
+     "scores": {
+      "aai": {
+       "v": 10,
+       "vRaw": 10.0316676028892,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard row 'Qwen3.8 27B (Non-reasoning)' Artificial Analysis Intelligence Index 10 (rank 90 of 104 ranked, Status: Current); vRaw is the page data value, full precision: \"name\":\"Qwen3.8 27B (Non-reasoning)\",\"intelligenceIndex\":10.0316676028892",
+       "thirdParty": true,
+       "rank": 90
+      },
+      "arena": null,
+      "gpqa": {
+       "v": 81.8,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"Qwen3.8 27B (Non-reasoning)\": \"gpqa-diamond\":0.818181818181818; v rounded to 1 dp as AA's evaluation pages display it; same values back the GPQA Diamond chart at https://artificialanalysis.ai/evaluations/gpqa-diamond",
+       "thirdParty": true
+      },
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": {
+       "v": 12.1,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-11-11",
+       "quote": "Leaderboard page data (full precision) for \"Qwen3.8 27B (Non-reasoning)\": \"humanitys-last-exam\":0.121408711770158; v rounded to 1 dp as AA's evaluation pages display it; same values back the Humanity's Last Exam (AA: 2,158 text-only questions; tools not mentioned in AA methodology) chart at https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+       "thirdParty": true
+      },
+      "aime": null
+     }
+    }
+   ]
   }
  ],
  "aaOrder": [
@@ -2365,24 +2959,40 @@
   "grok-4-7@low",
   "gemini-3-8-flash@high",
   "claude-sonnet-5-5@medium",
+  "inkling-2-small@default",
   "gpt-6-1-terra@non-reasoning",
   "gemini-3-8-flash@medium",
+  "mimo-v2-6-pro@default",
   "claude-haiku-5-5@high",
+  "ling-3-1-flash-1019@default",
   "gpt-6-1-terra@low",
+  "minimax-m3-1-flash@default",
   "deepseek-v4-1-flash@high",
+  "step-5-preview@default",
   "gpt-6-luna@max",
+  "glm-5-3-flash@default",
+  "mimo-v2-6-flash@default",
   "mistral-large-4@high",
   "claude-sonnet-5-5@low",
+  "muse-spark-open@xhigh",
   "claude-haiku-5-5@medium",
+  "agnes-2-5-pro-theta@default",
   "gpt-6-luna@xhigh",
   "mistral-large-4@medium",
   "glm-5-3@low",
+  "deepseek-v4-pro@max",
   "gemini-3-8-flash@low",
   "gpt-6-luna@high",
+  "nanbeige4-3-33b@default",
+  "qwen3-8-27b@xhigh",
   "minimax-m3@default",
   "claude-haiku-5-5@low",
   "deepseek-v4-1-flash@non-reasoning",
   "gpt-6-luna@medium",
+  "qwen3-8-27b@medium",
+  "qwen3-8-27b@low",
+  "deepseek-v4-pro@non-reasoning",
+  "qwen3-8-27b@non-reasoning",
   "gpt-6-luna@low",
   "gpt-6-luna@non-reasoning"
  ]
