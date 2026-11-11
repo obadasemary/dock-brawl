@@ -83,7 +83,7 @@ canvas{display:block}
 #spd .gear{display:flex;align-items:center;padding:5px 8px;margin-left:2px;box-shadow:inset 1px 0 0 var(--ctl-line);border-radius:0 7px 7px 0}
 .gear svg{width:15px;height:15px;display:block;fill:currentColor}
 #selGear{position:absolute;top:14px;right:14px;border:0;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:var(--ctl);color:var(--ctl-ink);box-shadow:inset 0 0 0 1px var(--ctl-line);cursor:pointer}
-#selGear svg{width:18px;height:18px}
+#selGear svg{width:18px;height:18px;display:block;fill:currentColor}
 #sel .wrap{position:relative}
 .gear:hover,#selGear:hover{color:var(--ctl-hi)}
 .gear:focus-visible,#selGear:focus-visible,#cfg :focus-visible,#spd button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -131,7 +131,7 @@ canvas{display:block}
 </div>
 <div id="end"><button id="btn">Rematch</button><button id="btn2" class="alt">Change fighters</button></div>
 <div id="sel"><div class="wrap">
-  <button id="selGear" class="gear2" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="cfg" title="Settings"></button>
+  <button id="selGear" aria-label="Settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="cfg" title="Settings"></button>
   <h1>DOCK BRAWL</h1><div class="sub">Pick two fighters. Tap a slot to choose which one you're setting.</div>
   <div class="modes"><button data-m="fair" class="on">Fair fight</button><button data-m="bench">Benchmark mode</button></div>
   <div class="modeNote" id="modeNote"></div>
