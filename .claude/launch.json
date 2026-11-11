@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "dock-brawl", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8771", "-d", "public"], "port": 8771 }
+  ]
+}
