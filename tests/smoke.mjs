@@ -103,6 +103,7 @@ try {
   await checkHistoryCapAndClear(page);
   await checkHistoryRobustness(page);
   await checkAnalytics();
+  await checkMobile(browser);
 } catch (e) {
   failed = true;
   console.error(`FAIL: ${e.message}`);
@@ -344,5 +345,76 @@ async function checkAnalytics() {
     console.log('analytics beacon loads once with the right token on the live host only');
   } finally {
     await ctx.close();
+  }
+}
+
+async function checkMobile(browser) {
+  const views = [['portrait', 390, 844], ['landscape', 844, 390]];
+  for (const [name, w, h] of views) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    const page = await ctx.newPage();
+    page.on('console', m => { if (m.type() === 'error') problems.push(`${name} console error: ${m.text()}`); });
+    page.on('pageerror', e => problems.push(`${name} page error: ${e.message}`));
+    await page.goto(url, { waitUntil: 'load' });
+    await page.waitForFunction(() => phase === 'select' && ENTRIES.length > 0, null, { timeout: 15000 });
+    const selOver = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (selOver > 0) throw new Error(`${name}: select screen scrolls sideways by ${selOver}px`);
+    await page.evaluate(() => { window.requestAnimationFrame = () => 0; render = () => {}; });
+    await page.click('#go');
+    const flip = name === 'portrait' ? [844, 390] : [390, 844];
+    const r = await page.evaluate(MATCH_LIMIT => {
+      const out = [], seen = new Set();
+      const proj = (x, y) => [((x - cam.x) * cam.z + W / 2) * SCALE, ((y - H) * cam.z + H) * SCALE];
+      const body = f => { const k = cam.z * SCALE, bs = []; for (const [n, p] of Object.entries(f.sk)) { if (!Array.isArray(p) || p.length !== 2) continue; const [x, y] = proj(p[0], p[1]), r = (n === 'head' ? R : 4) * k; bs.push([x - r, y - r, x + r, y + r]); } return { left: Math.min(...bs.map(b => b[0])), top: Math.min(...bs.map(b => b[1])), right: Math.max(...bs.map(b => b[2])), bottom: Math.max(...bs.map(b => b[3])) }; };
+      const inV = (b, pad = 0) => b.left >= -pad && b.top >= -pad && b.right <= innerWidth + pad && b.bottom <= innerHeight + pad;
+      const fmt = b => [b.left, b.top, b.right, b.bottom].map(Math.round).join(',');
+      const note = (k, m) => { if (!seen.has(k)) { seen.add(k); out.push(m); } };
+      let samples = 0;
+      const check = () => {
+        samples++;
+        const de = document.documentElement;
+        if (de.scrollWidth > de.clientWidth) note('scroll', `page scrolls sideways: ${de.scrollWidth}>${de.clientWidth}`);
+        for (const q of ['#s0', '#s1', '#spd']) { const b = document.querySelector(q).getBoundingClientRect(); if (!inV(b)) note(q, `${q} outside viewport at ${fmt(b)}`); }
+        const [dl] = proj(dockX(), 0), [dr] = proj(dockX() + dockW(), 0), [, dt] = proj(0, dockY());
+        if (dl < 0 || dr > innerWidth || dt > innerHeight - 10) note('dock', `dock outside viewport: x ${Math.round(dl)}..${Math.round(dr)}, top ${Math.round(dt)}`);
+        for (const f of F) {
+          if (!f.sk) continue;
+          const b = body(f);
+          if (!inV(b, 2)) note('f' + f.i + phase, `fighter ${f.i} off screen in ${phase} (${f.st}${f.mvName ? ' ' + f.mvName : ''}) at ${fmt(b)} in ${Math.round(innerWidth)}x${Math.round(innerHeight)}`);
+        }
+      };
+      let t = 0;
+      while (t < MATCH_LIMIT * 60 && phase !== 'match') { ff(1); t++; if (['fight', 'ko', 'roundEnd'].includes(phase) && t % 20 === 0) check(); if (t === 60 * 25) break; }
+      return { out, samples, t, phase };
+    }, MATCH_LIMIT);
+    if (!r.samples) throw new Error(`${name}: never sampled a fight (${r.phase})`);
+    await page.setViewportSize({ width: flip[0], height: flip[1] });
+    await page.waitForFunction(([fw, fh]) => Math.round(W * SCALE) === fw && Math.round(H * SCALE) === fh, flip, { timeout: 5000 });
+    const r2 = await page.evaluate(MATCH_LIMIT => {
+      const out = [], seen = new Set();
+      const proj = (x, y) => [((x - cam.x) * cam.z + W / 2) * SCALE, ((y - H) * cam.z + H) * SCALE];
+      const body = f => { const k = cam.z * SCALE, bs = []; for (const [n, p] of Object.entries(f.sk)) { if (!Array.isArray(p) || p.length !== 2) continue; const [x, y] = proj(p[0], p[1]), r = (n === 'head' ? R : 4) * k; bs.push([x - r, y - r, x + r, y + r]); } return { left: Math.min(...bs.map(b => b[0])), top: Math.min(...bs.map(b => b[1])), right: Math.max(...bs.map(b => b[2])), bottom: Math.max(...bs.map(b => b[3])) }; };
+      let samples = 0, t = 0;
+      let endT = 0;
+      while (t < MATCH_LIMIT * 60 && endT < 120) {
+        ff(1); t++; if (phase === 'match') endT++;
+        if (['fight', 'ko', 'roundEnd', 'match'].includes(phase) && t % 20 === 0) {
+          samples++;
+          if (document.documentElement.scrollWidth > document.documentElement.clientWidth) { if (!seen.has('s')) { seen.add('s'); out.push('page scrolls sideways after rotation'); } }
+          for (const f of F) {
+            if (!f.sk) continue;
+            const b = body(f);
+            if (b.left < -2 || b.right > innerWidth + 2 || b.top < -2 || b.bottom > innerHeight + 2) { const k = 'f' + f.i + phase; if (!seen.has(k)) { seen.add(k); out.push(`after rotation fighter ${f.i} off screen in ${phase} (${f.st}${f.mvName ? ' ' + f.mvName : ''}) at ${[b.left, b.top, b.right, b.bottom].map(Math.round).join(',')} in ${innerWidth}x${innerHeight} x=${Math.round(f.x)} W=${Math.round(W)} cam=${Math.round(cam.x)}/${cam.z.toFixed(2)} t=${t}`); } }
+          }
+        }
+      }
+      return { out, samples, t, phase, wins: [...wins] };
+    }, MATCH_LIMIT);
+    await ctx.close();
+    const all = r.out.concat(r2.out);
+    if (r2.phase !== 'match' || Math.max(...r2.wins) !== 2) all.push(`match did not finish after rotation (${r2.phase}, wins ${r2.wins})`);
+    if (all.length) throw new Error(`${name} ${w}x${h} layout problems:\n  ${all.join('\n  ')}`);
+    assertClean(`mobile ${name}`);
+    console.log(`mobile ${name} ${w}x${h}: ${r.samples + r2.samples} fight samples on screen, rotated to ${flip.join('x')} mid-match, finished ${r2.wins.join('-')}`);
   }
 }
