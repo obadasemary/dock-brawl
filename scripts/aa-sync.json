@@ -1,0 +1,9 @@
+{
+ "newModelsSince": "2026-11-10",
+ "maxNewModels": 8,
+ "ignore": {
+  "ids": [],
+  "names": []
+ },
+ "ids": {}
+}

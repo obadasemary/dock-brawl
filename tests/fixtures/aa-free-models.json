@@ -1,0 +1,1795 @@
+{
+ "_note": "Test fixture in the shape of GET /api/v2/language/models/free (FreeModelData). Rows without _synthetic copy names and Intelligence Index values already recorded in public/roster.json; ids and creator ids are placeholders. Rows with _synthetic:true are invented test data and must never reach roster.json.",
+ "tier": "free",
+ "intelligence_index_version": 5,
+ "pagination": {
+  "page": 1,
+  "page_size": 200,
+  "total_pages": 1,
+  "has_more": false
+ },
+ "data": [
+  {
+   "id": "00000000-0000-4000-8000-000000000001",
+   "name": "Claude Fable 5.2 (Max, Default Fallback)",
+   "slug": "claude-fable-5-2",
+   "release_date": "2026-11-09",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 64.563595756626,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000002",
+   "name": "Claude Fable 5.2 (Xhigh, Default Fallback)",
+   "slug": "claude-fable-5-2",
+   "release_date": "2026-11-09",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 62.2167392403357,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000003",
+   "name": "Claude Fable 5.2 (High, Default Fallback)",
+   "slug": "claude-fable-5-2",
+   "release_date": "2026-11-09",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 61.8218785440284,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000004",
+   "name": "Claude Fable 5.2 (Medium, Default Fallback)",
+   "slug": "claude-fable-5-2",
+   "release_date": "2026-11-09",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 56.4083157101519,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000005",
+   "name": "Claude Fable 5.2 (Low, Default Fallback)",
+   "slug": "claude-fable-5-2",
+   "release_date": "2026-11-09",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 53.9249388799182,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000006",
+   "name": "Claude Haiku 5.5 (Max)",
+   "slug": "claude-haiku-5-5",
+   "release_date": "2026-10-07",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 36.4845435880142,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000007",
+   "name": "Claude Haiku 5.5 (Xhigh)",
+   "slug": "claude-haiku-5-5",
+   "release_date": "2026-10-07",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 34.6387759486628,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000008",
+   "name": "Claude Haiku 5.5 (High)",
+   "slug": "claude-haiku-5-5",
+   "release_date": "2026-10-07",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 29.874315467743,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000009",
+   "name": "Claude Haiku 5.5 (Medium)",
+   "slug": "claude-haiku-5-5",
+   "release_date": "2026-10-07",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 24.6013254343023,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000010",
+   "name": "Claude Haiku 5.5 (Low)",
+   "slug": "claude-haiku-5-5",
+   "release_date": "2026-10-07",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 18.6180055310996,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000011",
+   "name": "Claude Opus 5.5 (Max, Default Fallback)",
+   "slug": "claude-opus-5-5",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 59.1060336078904,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000012",
+   "name": "Claude Opus 5.5 (High, Default Fallback)",
+   "slug": "claude-opus-5-5",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 51.8359958227294,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000013",
+   "name": "Claude Opus 5.5 (Xhigh, Default Fallback)",
+   "slug": "claude-opus-5-5",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 57.4447060170507,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000014",
+   "name": "Claude Opus 5.5 (Medium, Default Fallback)",
+   "slug": "claude-opus-5-5",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 48.2081024960691,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000015",
+   "name": "Claude Opus 5.5 (Low, Default Fallback)",
+   "slug": "claude-opus-5-5",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 34.752785007759,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000016",
+   "name": "Claude Sonnet 5.5 (Max, Default Fallback)",
+   "slug": "claude-sonnet-5-5",
+   "release_date": "2026-09-28",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 54.54133407109,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000017",
+   "name": "Claude Sonnet 5.5 (Xhigh, Default Fallback)",
+   "slug": "claude-sonnet-5-5",
+   "release_date": "2026-09-28",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 49.9240327787242,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000018",
+   "name": "Claude Sonnet 5.5 (High, Default Fallback)",
+   "slug": "claude-sonnet-5-5",
+   "release_date": "2026-09-28",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 41.515109087048,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000019",
+   "name": "Claude Sonnet 5.5 (Medium, Default Fallback)",
+   "slug": "claude-sonnet-5-5",
+   "release_date": "2026-09-28",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 30.8195522148431,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000020",
+   "name": "Claude Sonnet 5.5 (Low, Default Fallback)",
+   "slug": "claude-sonnet-5-5",
+   "release_date": "2026-09-28",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 25.649704549789,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000021",
+   "name": "DeepSeek V4.1 Flash 1017 (Max)",
+   "slug": "deepseek-v4-1-flash",
+   "release_date": null,
+   "model_creator": {
+    "id": "fixture-creator-deepseek",
+    "name": "DeepSeek"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 32.5896393532027,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000022",
+   "name": "DeepSeek V4.1 Flash 1017 (High)",
+   "slug": "deepseek-v4-1-flash",
+   "release_date": null,
+   "model_creator": {
+    "id": "fixture-creator-deepseek",
+    "name": "DeepSeek"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 28.6437391540402,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000023",
+   "name": "DeepSeek V4.1 Flash 1017 (Non-reasoning)",
+   "slug": "deepseek-v4-1-flash",
+   "release_date": null,
+   "model_creator": {
+    "id": "fixture-creator-deepseek",
+    "name": "DeepSeek"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 18.5131594039446,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000024",
+   "name": "Gemini 3.8 Flash (High)",
+   "slug": "gemini-3-8-flash",
+   "release_date": "2026-09-02",
+   "model_creator": {
+    "id": "fixture-creator-google",
+    "name": "Google"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 30.8468119957291,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000025",
+   "name": "Gemini 3.8 Flash (Medium)",
+   "slug": "gemini-3-8-flash",
+   "release_date": "2026-09-02",
+   "model_creator": {
+    "id": "fixture-creator-google",
+    "name": "Google"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 30.078569475636,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000026",
+   "name": "Gemini 3.8 Flash (Low)",
+   "slug": "gemini-3-8-flash",
+   "release_date": "2026-09-02",
+   "model_creator": {
+    "id": "fixture-creator-google",
+    "name": "Google"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 22.548302237854,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000027",
+   "name": "Gemini 4 Argon (High)",
+   "slug": "gemini-4-argon",
+   "release_date": "2026-09-30",
+   "model_creator": {
+    "id": "fixture-creator-google",
+    "name": "Google"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 50.4121935905389,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000028",
+   "name": "Gemini 4 Carbon (High)",
+   "slug": "gemini-4-carbon",
+   "release_date": "2026-10-28",
+   "model_creator": {
+    "id": "fixture-creator-google",
+    "name": "Google"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 60.025738829526,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000029",
+   "name": "Gemini 4 Carbon (Medium)",
+   "slug": "gemini-4-carbon",
+   "release_date": "2026-10-28",
+   "model_creator": {
+    "id": "fixture-creator-google",
+    "name": "Google"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 58.2587824022788,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000030",
+   "name": "Gemini 4 Carbon (Low)",
+   "slug": "gemini-4-carbon",
+   "release_date": "2026-10-28",
+   "model_creator": {
+    "id": "fixture-creator-google",
+    "name": "Google"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 54.2206114502924,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000031",
+   "name": "GLM-5.3 (Max)",
+   "slug": "glm-5-3",
+   "release_date": null,
+   "model_creator": {
+    "id": "fixture-creator-z-ai",
+    "name": "Z AI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 31.653381843882,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000032",
+   "name": "GLM-5.3 (Low)",
+   "slug": "glm-5-3",
+   "release_date": null,
+   "model_creator": {
+    "id": "fixture-creator-z-ai",
+    "name": "Z AI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 23.1079373025379,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000033",
+   "name": "GPT-6.1 Sol (Max)",
+   "slug": "gpt-6-1-sol",
+   "release_date": "2026-09-29",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 54.6087338138148,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000034",
+   "name": "GPT-6.1 Sol (Xhigh)",
+   "slug": "gpt-6-1-sol",
+   "release_date": "2026-09-29",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 52.458219253291,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000035",
+   "name": "GPT-6.1 Sol (High)",
+   "slug": "gpt-6-1-sol",
+   "release_date": "2026-09-29",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 50.3291231936536,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000036",
+   "name": "GPT-6.1 Sol (Medium)",
+   "slug": "gpt-6-1-sol",
+   "release_date": "2026-09-29",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 46.3468797067114,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000037",
+   "name": "GPT-6.1 Sol (Low)",
+   "slug": "gpt-6-1-sol",
+   "release_date": "2026-09-29",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 34.8029244314559,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000038",
+   "name": "GPT-6.1 Terra (Max)",
+   "slug": "gpt-6-1-terra",
+   "release_date": "2026-10-26",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 51.3265188577015,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000039",
+   "name": "GPT-6.1 Terra (Xhigh)",
+   "slug": "gpt-6-1-terra",
+   "release_date": "2026-10-26",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 45.250051789066,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000040",
+   "name": "GPT-6.1 Terra (High)",
+   "slug": "gpt-6-1-terra",
+   "release_date": "2026-10-26",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 42.4344508712563,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000041",
+   "name": "GPT-6.1 Terra (Medium)",
+   "slug": "gpt-6-1-terra",
+   "release_date": "2026-10-26",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 38.1652076677975,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000042",
+   "name": "GPT-6.1 Terra (Non-reasoning)",
+   "slug": "gpt-6-1-terra",
+   "release_date": "2026-10-26",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 30.515898867357,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000043",
+   "name": "GPT-6.1 Terra (Low)",
+   "slug": "gpt-6-1-terra",
+   "release_date": "2026-10-26",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 29.4169280792131,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000044",
+   "name": "GPT-6 Astra (Max)",
+   "slug": "gpt-6-astra",
+   "release_date": "2026-09-03",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 56.8538559596797,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000045",
+   "name": "GPT-6 Astra (Xhigh)",
+   "slug": "gpt-6-astra",
+   "release_date": "2026-09-03",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 55.3057468569681,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000046",
+   "name": "GPT-6 Astra (High)",
+   "slug": "gpt-6-astra",
+   "release_date": "2026-09-03",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 54.849838322506,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000047",
+   "name": "GPT-6 Astra (Medium)",
+   "slug": "gpt-6-astra",
+   "release_date": "2026-09-03",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 51.5548393864113,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000048",
+   "name": "GPT-6 Astra (Low)",
+   "slug": "gpt-6-astra",
+   "release_date": "2026-09-03",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 43.3349823228524,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000049",
+   "name": "GPT-6 Luna (Max)",
+   "slug": "gpt-6-luna",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 27.8552004938153,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000050",
+   "name": "GPT-6 Luna (Xhigh)",
+   "slug": "gpt-6-luna",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 23.4508728089378,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000051",
+   "name": "GPT-6 Luna (High)",
+   "slug": "gpt-6-luna",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 21.4290170864582,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000052",
+   "name": "GPT-6 Luna (Medium)",
+   "slug": "gpt-6-luna",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 18.4542156192416,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000053",
+   "name": "GPT-6 Luna (Low)",
+   "slug": "gpt-6-luna",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 9.66610812336462,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000054",
+   "name": "GPT-6 Luna (Non-reasoning)",
+   "slug": "gpt-6-luna",
+   "release_date": "2026-09-22",
+   "model_creator": {
+    "id": "fixture-creator-openai",
+    "name": "OpenAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 9.44244373619813,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000055",
+   "name": "Grok 4.7 (Xhigh)",
+   "slug": "grok-4-7",
+   "release_date": "2026-09-21",
+   "model_creator": {
+    "id": "fixture-creator-xai",
+    "name": "xAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 35.4850117067196,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000056",
+   "name": "Grok 4.7 (High)",
+   "slug": "grok-4-7",
+   "release_date": "2026-09-21",
+   "model_creator": {
+    "id": "fixture-creator-xai",
+    "name": "xAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 35.2122962959703,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000057",
+   "name": "Grok 4.7 (Low)",
+   "slug": "grok-4-7",
+   "release_date": "2026-09-21",
+   "model_creator": {
+    "id": "fixture-creator-xai",
+    "name": "xAI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 31.132077602567,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000058",
+   "name": "Kimi K3.1 Pro",
+   "slug": "kimi-k3-1-pro",
+   "release_date": null,
+   "model_creator": {
+    "id": "fixture-creator-moonshot-ai",
+    "name": "Moonshot AI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 46.4526236744189,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000059",
+   "name": "MiniMax-M3",
+   "slug": "minimax-m3",
+   "release_date": null,
+   "model_creator": {
+    "id": "fixture-creator-minimax",
+    "name": "MiniMax"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 18.8789083859255,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000060",
+   "name": "Mistral Large 4 (High)",
+   "slug": "mistral-large-4",
+   "release_date": "2026-10-06",
+   "model_creator": {
+    "id": "fixture-creator-mistral",
+    "name": "Mistral"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 26.1249946754784,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000061",
+   "name": "Mistral Large 4 (Medium)",
+   "slug": "mistral-large-4",
+   "release_date": "2026-10-06",
+   "model_creator": {
+    "id": "fixture-creator-mistral",
+    "name": "Mistral"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 23.1277321742266,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000062",
+   "name": "Muse Ember (Max)",
+   "slug": "muse-ember",
+   "release_date": "2026-11-09",
+   "model_creator": {
+    "id": "fixture-creator-meta",
+    "name": "Meta"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 36.0212987864912,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000063",
+   "name": "Muse Ember (Xhigh)",
+   "slug": "muse-ember",
+   "release_date": "2026-11-09",
+   "model_creator": {
+    "id": "fixture-creator-meta",
+    "name": "Meta"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 34.1149608609788,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000064",
+   "name": "Muse Wonder (Max)",
+   "slug": "muse-wonder",
+   "release_date": "2026-10-12",
+   "model_creator": {
+    "id": "fixture-creator-meta",
+    "name": "Meta"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 43.5748225998431,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000065",
+   "name": "Muse Wonder (High)",
+   "slug": "muse-wonder",
+   "release_date": "2026-10-12",
+   "model_creator": {
+    "id": "fixture-creator-meta",
+    "name": "Meta"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 40.5266079185604,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000066",
+   "name": "Muse Wonder Full (Max)",
+   "slug": "muse-wonder-full",
+   "release_date": "2026-10-12",
+   "model_creator": {
+    "id": "fixture-creator-meta",
+    "name": "Meta"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 50.0772123627021,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000067",
+   "name": "Qwen3.8 Max (0902)",
+   "slug": "qwen3-8-max",
+   "release_date": "2026-08-03",
+   "model_creator": {
+    "id": "fixture-creator-alibaba",
+    "name": "Alibaba"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 33.6545627367888,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000068",
+   "name": "Tencent Hy4",
+   "slug": "tencent-hy4",
+   "release_date": null,
+   "model_creator": {
+    "id": "fixture-creator-tencent",
+    "name": "Tencent"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 34.5552385392508,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000969",
+   "name": "Fixture Nova 2 (High)",
+   "slug": "fixture-nova-2",
+   "release_date": "2026-11-12",
+   "model_creator": {
+    "id": "fixture-creator-fixture-labs",
+    "name": "Fixture Labs"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 47.5,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null,
+   "_synthetic": true
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000970",
+   "name": "Fixture Nova 2 (Low)",
+   "slug": "fixture-nova-2",
+   "release_date": "2026-11-12",
+   "model_creator": {
+    "id": "fixture-creator-fixture-labs",
+    "name": "Fixture Labs"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 31.2,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null,
+   "_synthetic": true
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000971",
+   "name": "GLM-5.3 (Minimal)",
+   "slug": "glm-5-3",
+   "release_date": "2026-08-18",
+   "model_creator": {
+    "id": "fixture-creator-z-ai",
+    "name": "Z AI"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 27.4,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null,
+   "_synthetic": true
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000972",
+   "name": "Old Fixture 1 (High)",
+   "slug": "old-fixture-1",
+   "release_date": "2026-01-05",
+   "model_creator": {
+    "id": "fixture-creator-fixture-labs",
+    "name": "Fixture Labs"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 40.0,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null,
+   "_synthetic": true
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000973",
+   "name": "Fixture Ghost",
+   "slug": "fixture-ghost",
+   "release_date": "2026-11-12",
+   "model_creator": {
+    "id": "fixture-creator-fixture-labs",
+    "name": "Fixture Labs"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": null,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null,
+   "_synthetic": true
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000974",
+   "name": "Claude Fable 5.2 (Max)",
+   "slug": "claude-fable-5-2",
+   "release_date": "2026-11-09",
+   "model_creator": {
+    "id": "fixture-creator-anthropic",
+    "name": "Anthropic"
+   },
+   "evaluations": {
+    "artificial_analysis_intelligence_index": 64.5,
+    "artificial_analysis_coding_index": null,
+    "artificial_analysis_agentic_index": null
+   },
+   "artificial_analysis_intelligence_index_cost": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null
+   },
+   "performance": {
+    "median_output_tokens_per_second": null
+   },
+   "performance_v3": null,
+   "_synthetic": true
+  }
+ ]
+}

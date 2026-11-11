@@ -44,6 +44,27 @@ npm test
 
 English lives in the `STR.en` table in `public/index.html`; every other language is `public/i18n/<code>.json` with the same keys, loaded when chosen in Settings. To add one, copy a JSON file, translate the values (keep `{placeholders}` and brand names), and add `[code, native name]` to `LANGS`. Arabic, Persian, Hebrew and Urdu switch the page to right-to-left; the HUD and the fight stay left-to-right.
 
+## Automatic roster updates
+
+`.github/workflows/roster-update.yml` runs daily (and on demand from the Actions tab). It calls the [Artificial Analysis](https://artificialanalysis.ai/) API through `scripts/roster_update.py`, compares the result with `public/roster.json`, and, when Artificial Analysis lists a model or effort variant the roster lacks, opens or updates one pull request from the `bot/roster-update` branch. Nothing is merged automatically.
+
+- New entries get only the scores the API publishes, each with its source and fetch date. On the free API tier that is the Intelligence Index (`aai`); with a Pro key (`AA_TIER` repository variable set to `pro`) also AA's GPQA Diamond and HLE runs. Every other score stays `null`.
+- An effort variant of a model already in the roster is proposed when its effort label is one the page knows (`EFFORT_SPD`). A new model is proposed only if AA gives a release date on or after `newModelsSince` in `scripts/aa-sync.json`, at most `maxNewModels` per run. Rows with an unknown effort label or no release date are listed in the pull request body instead of added.
+- Changed AA scores on existing entries are listed in the pull request body, never rewritten. They don't open a pull request on their own.
+- A vendor that has no icon in the page's `VENDOR` table falls back to the generic initials tile; the pull request flags it.
+- To stop a model from being proposed, add its Artificial Analysis name or id to `ignore` in `scripts/aa-sync.json`.
+- The job needs an `AA_API_KEY` secret and skips without one. It uses 1 to 2 of the free tier's 100 daily requests.
+- It also needs "Allow GitHub Actions to create and approve pull requests" (Settings → Actions → General). Pull requests opened by the workflow token don't start `pull_request` workflows, so the job dispatches CI on the branch itself, which is why it has `actions: write`.
+- While a proposal is open, the job only pushes when the proposal changes, and refreshes the description every run. If anyone else has committed to `bot/roster-update`, it leaves the branch alone. Closing the pull request without adding to `ignore` means it is proposed again on the next run.
+
+Try it locally without a key against the recorded fixture (it writes nothing):
+
+```bash
+python3 scripts/roster_update.py --fixture tests/fixtures/aa-free-models.json
+```
+
+`npm run test:updater` runs the fixture-based tests for the diff logic.
+
 ## Deploy
 
 Hosted on Cloudflare Workers as static assets (config in `wrangler.jsonc`):

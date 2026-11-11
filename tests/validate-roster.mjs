@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 const root = new URL('../public/', import.meta.url);
 const html = readFileSync(new URL('index.html', root), 'utf8');
@@ -7,7 +8,7 @@ const fail = (where, msg) => errors.push(`${where}: ${msg}`);
 
 let roster;
 try {
-  roster = JSON.parse(readFileSync(new URL('roster.json', root), 'utf8'));
+  roster = JSON.parse(readFileSync(process.argv[2] ? resolve(process.argv[2]) : new URL('roster.json', root), 'utf8'));
 } catch (e) {
   console.error(`roster.json does not parse: ${e.message}`);
   process.exit(1);
