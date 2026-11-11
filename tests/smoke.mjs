@@ -69,6 +69,17 @@ try {
   const ph = await page.evaluate(() => phase);
   if (ph !== 'select') throw new Error(`"Change fighters" should return to select, phase is ${ph}`);
   await page.click('.modes button[data-m="bench"]');
+  const cards = await page.locator('#grid .card').count();
+  await page.fill('#q', 'zzzz-no-such-model');
+  if (await page.locator('#grid .card').count() !== 0) throw new Error('search did not filter the grid');
+  await page.fill('#q', 'xiaomi');
+  if (await page.locator('#grid .card').count() !== 2) throw new Error('searching by lab "xiaomi" should show its two models');
+  await page.fill('#q', '');
+  if (await page.locator('#grid .card').count() !== cards) throw new Error('clearing the search did not restore the grid');
+  await page.evaluate(() => cfgOpen());
+  await page.focus('#vol');
+  await page.keyboard.press('Escape');
+  if (!(await page.evaluate(() => cfg.hidden))) throw new Error('Escape on the volume slider should close Settings');
   const picks = page.locator('#grid .eff button:not([disabled])');
   const n = await picks.count();
   if (n < 2) throw new Error(`only ${n} selectable fighters`);
