@@ -36,6 +36,7 @@
   "eff.default": "standard",
   "eff.high": "hög",
   "eff.thinking": "tänkande",
+  "eff.reasoning": "resonemang",
   "eff.xhigh": "mycket hög",
   "eff.max": "max",
   "foot1": "Resultat från leverantörernas modellkort och offentliga topplistor, hämtade {date}. Fullständig lista med källor: {roster}.",

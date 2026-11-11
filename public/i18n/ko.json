@@ -36,6 +36,7 @@
   "eff.default": "표준",
   "eff.high": "높음",
   "eff.thinking": "사고",
+  "eff.reasoning": "추론",
   "eff.xhigh": "매우 높음",
   "eff.max": "최대",
   "foot1": "점수 출처: 각 업체의 모델 카드와 공개 리더보드 ({date} 기준). 출처를 포함한 전체 목록: {roster}.",

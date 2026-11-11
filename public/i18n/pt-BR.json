@@ -36,6 +36,7 @@
   "eff.default": "padrão",
   "eff.high": "alto",
   "eff.thinking": "pensando",
+  "eff.reasoning": "raciocínio",
   "eff.xhigh": "muito alto",
   "eff.max": "máximo",
   "foot1": "Pontuações dos model cards dos fabricantes e de rankings públicos, acessados em {date}. Lista completa com fontes: {roster}.",

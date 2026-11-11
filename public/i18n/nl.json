@@ -36,6 +36,7 @@
   "eff.default": "standaard",
   "eff.high": "hoog",
   "eff.thinking": "denkend",
+  "eff.reasoning": "redeneren",
   "eff.xhigh": "extra hoog",
   "eff.max": "max",
   "foot1": "Scores uit modelkaarten van leveranciers en openbare ranglijsten, geraadpleegd op {date}. Volledige lijst met bronnen: {roster}.",

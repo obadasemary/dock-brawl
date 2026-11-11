@@ -36,6 +36,7 @@
   "eff.default": "standardowy",
   "eff.high": "wysoki",
   "eff.thinking": "myślący",
+  "eff.reasoning": "rozumowanie",
   "eff.xhigh": "bardzo wysoki",
   "eff.max": "maks.",
   "foot1": "Wyniki z kart modeli producentów i publicznych rankingów, stan na {date}. Pełna lista ze źródłami: {roster}.",

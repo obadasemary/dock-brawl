@@ -36,6 +36,7 @@
   "eff.default": "Standard",
   "eff.high": "hoch",
   "eff.thinking": "Denken",
+  "eff.reasoning": "Reasoning",
   "eff.xhigh": "sehr hoch",
   "eff.max": "max",
   "foot1": "Werte aus Modellkarten der Anbieter und öffentlichen Bestenlisten, abgerufen am {date}. Vollständige Liste mit Quellen: {roster}.",

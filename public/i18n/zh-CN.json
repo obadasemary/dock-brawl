@@ -36,6 +36,7 @@
   "eff.default": "标准",
   "eff.high": "高",
   "eff.thinking": "思考",
+  "eff.reasoning": "推理",
   "eff.xhigh": "超高",
   "eff.max": "最高",
   "foot1": "成绩来自厂商模型卡和公开排行榜，访问于 {date}。含来源的完整列表：{roster}。",

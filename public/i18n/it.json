@@ -36,6 +36,7 @@
   "eff.default": "standard",
   "eff.high": "alto",
   "eff.thinking": "pensante",
+  "eff.reasoning": "ragionamento",
   "eff.xhigh": "altissimo",
   "eff.max": "max",
   "foot1": "Punteggi dalle schede dei modelli dei produttori e dalle classifiche pubbliche, consultati il {date}. Elenco completo con le fonti: {roster}.",
