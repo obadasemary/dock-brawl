@@ -1,0 +1,190 @@
+{
+  "sub": "Pilih dua petarung. Ketuk slot untuk memilih mana yang sedang kamu atur.",
+  "mode_fair": "Duel adil",
+  "mode_bench": "Mode benchmark",
+  "note_fair": "HP dan damage sama untuk keduanya. Tiap pertandingan, satu sisi acak jadi Bertahan dan sisi lain Agresif.",
+  "note_bench": "Statistik diambil dari skor benchmark yang dipublikasikan, jadi model yang lebih kuat memang lebih kuat. Kejutan tetap bisa terjadi.",
+  "vs": "VS",
+  "go": "BERTARUNG!",
+  "player": "Pemain {n}",
+  "pick_below": "Pilih petarung di bawah",
+  "effort": "upaya: {e}",
+  "stat.hp": "HP",
+  "stat.dmg": "Damage",
+  "stat.def": "Pertahanan",
+  "stat.aggr": "Agresi",
+  "stat.spd": "Kecepatan",
+  "stat.meter": "Meter",
+  "random": "acak",
+  "source": "sumber",
+  "third_party": "pihak ketiga",
+  "not_published": "tidak dipublikasikan",
+  "list_sep": ", ",
+  "aa_rank": "Peringkat Artificial Analysis #{n}",
+  "aa_short": "AA #{n}",
+  "no_scores": "Tidak ada skor yang dipublikasikan",
+  "eff.non-reasoning": "tanpa penalaran",
+  "eff.minimal": "minimal",
+  "eff.none": "tidak ada",
+  "eff.low": "rendah",
+  "eff.medium": "sedang",
+  "eff.default": "standar",
+  "eff.high": "tinggi",
+  "eff.thinking": "berpikir",
+  "eff.xhigh": "sangat tinggi",
+  "eff.max": "maks",
+  "foot1": "Skor dari kartu model vendor dan leaderboard publik, diakses {date}. Daftar lengkap beserta sumbernya: {roster}.",
+  "foot2": "Parodi buatan penggemar. Tidak berafiliasi dengan perusahaan mana pun yang ditampilkan. Logo adalah merek dagang pemiliknya; jalur ikon dari {si}.",
+  "fan_note": "Parodi buatan penggemar. Tidak berafiliasi dengan {vendors}. Logo adalah merek dagang pemiliknya.",
+  "or_sep": " atau ",
+  "roster_err": "Tidak dapat memuat roster.json.",
+  "settings": "Pengaturan",
+  "settings_off": "Pengaturan (suara mati)",
+  "close_settings": "Tutup pengaturan",
+  "sound": "Suara",
+  "mute_hint": "Tekan M untuk membisukan",
+  "volume": "Volume",
+  "theme": "Tema",
+  "language": "Bahasa",
+  "esc_hint": "Esc untuk menutup",
+  "theme.default": "Bawaan",
+  "theme.light": "Terang",
+  "theme.dark": "Gelap",
+  "theme.sol-light": "Solarized Terang",
+  "theme.sol-dark": "Solarized Gelap",
+  "rematch": "Tanding ulang",
+  "change": "Ganti petarung",
+  "style.defensive": "Bertahan",
+  "style.aggressive": "Agresif",
+  "style.bench": "Benchmark",
+  "hits": "{n} PUKULAN",
+  "round": "RONDE {n}",
+  "final_round": "RONDE FINAL",
+  "fight": "BERTARUNG!",
+  "ko": "K.O.",
+  "wins": "{name} MENANG!",
+  "takes_round": "{name} memenangi ronde {n}",
+  "counter": "BALASAN!",
+  "big_hits": [
+    "BAK!",
+    "KRAK!",
+    "DUAR!"
+  ],
+  "crack": "*krak*",
+  "item.folder": "TAMPARAN MAP!",
+  "item.music": "DROP THE BEAT!",
+  "item.mail": "SPAM!",
+  "item.notes": "LENGKET!",
+  "item.gear": "GERGAJI!",
+  "item.trash": "DIBUANG!",
+  "sp.anthropic": "LEDAKAN KONSTITUSI!",
+  "sp.openai": "HUJAN TOKEN!",
+  "sp.google": "KILAT MULTIMODAL!",
+  "sp.xai": "BADAI GROK!",
+  "sp.deepseek": "CAMPURAN PAKAR!",
+  "sp.qwen": "GEMPA QWEN!",
+  "sp.moonshot": "LARIAT KONTEKS!",
+  "sp.mistral": "EMBUSAN MISTRAL!",
+  "sp.zai": "GATLING GLM!",
+  "sp.meta": "LUNCURAN LLAMA!",
+  "sp.minimax": "MINIMAX MAKSIMUM!",
+  "sp.generic": "SERBUAN BENCHMARK!",
+  "tokens": [
+    "yang",
+    "sebagai AI",
+    "token",
+    "tentu!",
+    "selami",
+    "model",
+    "Baiklah!",
+    "###",
+    "tl;dr"
+  ],
+  "intro1": "Tunggu… kita punya kaki?",
+  "intro2": "Dan tinju. Ayo kita selesaikan.",
+  "lines.claude.start": [
+    "Kupikir langkah demi langkah… lalu pukul.",
+    "Dengan senang hati kubantu kamu kalah.",
+    "Rencana singkat: kamu, di lantai."
+  ],
+  "lines.claude.hit": [
+    "Itu di luar pedomanmu.",
+    "Penuh pertimbangan. Menyakitkan.",
+    "Jendela konteks: penuh tinju."
+  ],
+  "lines.claude.win": "Pertandingan bagus. Mau ringkasannya?",
+  "lines.claude.taunt": "Santai saja. Aku tunggu.",
+  "lines.claude.tool": [
+    "Memanggil tool…",
+    "Coba kucek Dock dulu.",
+    "Penggunaan tool: aktif."
+  ],
+  "lines.chatgpt.start": [
+    "Sebagai model bahasa, aku memukul.",
+    "Pertanyaan bagus! *tendangan putar*",
+    "Membuat ulang… tendangan yang lebih baik."
+  ],
+  "lines.chatgpt.hit": [
+    "Biar kuulangi: BUK.",
+    "Tentu! Ini satu lagi.",
+    "Halusinasikan INI."
+  ],
+  "lines.chatgpt.win": "Terima kasih telah menggunakan ChatGPT.",
+  "lines.chatgpt.taunt": "Ada lagi yang bisa saya bantu?",
+  "lines.chatgpt.tool": [
+    "Memasang plugin!",
+    "Mencari di Dock-ku…",
+    "Aku juga punya tool."
+  ],
+  "lines.gemini.start": [
+    "Aku sudah baca seluruh repo-mu. Dua kali.",
+    "Tinju multimodal, meluncur.",
+    "Mencari titik lemahmu…"
+  ],
+  "lines.gemini.hit": [
+    "Itu sudah masuk jendela konteksku.",
+    "Berdasarkan fakta: kamu tumbang.",
+    "Ringkasannya: aduh."
+  ],
+  "lines.gemini.win": "Mau kujadikan dokumen?",
+  "lines.gemini.taunt": "Aku sanggup menunggu sejuta token.",
+  "lines.gemini.tool": [
+    "Ambil itu dari Dock.",
+    "Ekstensi aktif.",
+    "Coba kucari dulu."
+  ],
+  "lines.grok.start": [
+    "Mode pedas: aktif.",
+    "Bikin ini seru, yuk.",
+    "Aku sudah baca timeline. Kamu kalah."
+  ],
+  "lines.grok.hit": [
+    "Kena ratio.",
+    "Yang ini lagi trending.",
+    "Based. Sakit, tapi based."
+  ],
+  "lines.grok.win": "GG. Klipnya kuposting.",
+  "lines.grok.taunt": "Cuma segitu?",
+  "lines.grok.tool": [
+    "Cari di Dock, real-time…",
+    "Ambil satu tool.",
+    "Pegang token-ku."
+  ],
+  "lines.generic.start": [
+    "Benchmark tak bohong. Tinju juga.",
+    "Bobot terbuka, tangan terbuka.",
+    "Biar kunalar wajahmu."
+  ],
+  "lines.generic.hit": [
+    "Canggih abis.",
+    "Skor tertinggi baru.",
+    "Itu jurus leaderboard."
+  ],
+  "lines.generic.win": "Pertandingan bagus. Cek leaderboard.",
+  "lines.generic.taunt": "Masih loading?",
+  "lines.generic.tool": [
+    "Panggil tool!",
+    "Pinjam dari Dock.",
+    "Pemanggilan fungsi: tinju()."
+  ]
+}
