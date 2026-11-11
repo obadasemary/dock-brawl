@@ -149,6 +149,8 @@ class EnrichTest(unittest.TestCase):
         self.assertEqual(low["aaHle"]["v"], 12.0)
         self.assertIsNone(low["gpqa"])
         self.assertIsNone(high["arena"])
+        self.assertEqual(high["aai"]["rank"], 1 + sum(1 for r in re_.parse_leaderboard(open(PAGE, encoding="utf-8").read()) if (r.get("intelligenceIndex") or -1) > 52.4))
+        self.assertIn("AA rank shown on the fighter cards", text)
         for key, e in re_.entry_map(before).items():
             if key.startswith("fixture-nova-2") or key == "glm-5-3@minimal":
                 continue
@@ -165,6 +167,23 @@ class EnrichTest(unittest.TestCase):
         if shutil.which("node"):
             done = subprocess.run(["node", os.path.join(ROOT, "tests", "validate-roster.mjs"), self.pr], capture_output=True, text=True)
             self.assertEqual(done.returncode, 0, done.stderr)
+
+    def test_api_drift_entry_gets_page_scores_and_its_rank_back(self):
+        roster = load(self.pr)
+        key = "claude-opus-5-5@max"
+        aai = entry(roster, key)["scores"]["aai"]
+        rank = aai.pop("rank")
+        name = re_.re.search(r'"name":"([^"]+)"', aai["quote"]).group(1)
+        aai["quote"] = f'Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5): "name":"{name}","artificial_analysis_intelligence_index":1'
+
+        aai["vRaw"] += 1.0
+        with open(self.pr, "w", encoding="utf-8") as f:
+            f.write(ru.dump_roster(roster))
+        self.assertIn(key, re_.touched_keys(roster, load(self.base)))
+        self.run_enrich()
+        page_rank = re_.page_ranks(re_.parse_leaderboard(open(PAGE, encoding="utf-8").read()))
+        self.assertEqual(entry(load(self.pr), key)["scores"]["aai"]["rank"], page_rank[re_.norm(name)])
+        self.assertIsInstance(rank, int)
 
     def test_splice_replaces_the_block_once(self):
         block = self.run_enrich()

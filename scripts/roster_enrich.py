@@ -151,6 +151,35 @@ def fetch_leaderboard():
         raise SystemExit(f"Could not fetch {LEADERBOARD}: {err}")
 
 
+def page_ranks(rows):
+    ranked = sorted((r for r in rows if r.get("intelligenceIndex") is not None and not r.get("deprecated")),
+                    key=lambda r: -r["intelligenceIndex"])
+    return {norm(r["name"]): i + 1 for i, r in enumerate(ranked)}
+
+
+def fill_ranks(roster, keys, rows):
+    names = {v: k for k, v in ru.roster_aa_names(roster).items()}
+    ranks = page_ranks(rows)
+    entries = entry_map(roster)
+    filled = []
+    for key in keys:
+        aai = entries[key]["scores"].get("aai") if key in entries else None
+        rank = ranks.get(norm(names.get(key, "")))
+        if aai and rank and "rank" not in aai and not protected(aai):
+            aai["rank"] = rank
+            filled.append({"key": key, "rank": rank})
+    return filled
+
+
+def touched_keys(roster, base):
+    old = entry_map(base)
+    out = []
+    for key, e in entry_map(roster).items():
+        if key not in old or e["scores"].get("aai") != old[key]["scores"].get("aai"):
+            out.append(key)
+    return sorted(out)
+
+
 def routine_scores(keys, roster, rows, today):
     names = {v: k for k, v in ru.roster_aa_names(roster).items()}
     by_name = {norm(r["name"]): r for r in rows if r.get("name")}
@@ -177,11 +206,13 @@ def routine_scores(keys, roster, rows, today):
     return entries, unmatched
 
 
-def section(changes, keys, unmatched, roster, today):
+def section(changes, keys, unmatched, roster, today, ranks=()):
     entries = entry_map(roster)
     lines = [MARK_START, "## Enrichment (stage 2)", "",
-             f"Extra scores for the {len(keys)} new entr{'y' if len(keys) == 1 else 'ies'} in this PR, read on {today} from the public [Artificial Analysis leaderboard]({LEADERBOARD}) page (one request). Priority: API > this routine > existing values; scores marked `manual` are never replaced.", "",
+             f"Extra scores for the {len(keys)} new or re-indexed entr{'y' if len(keys) == 1 else 'ies'} in this PR, read on {today} from the public [Artificial Analysis leaderboard]({LEADERBOARD}) page (one request). Priority: API > this routine > existing values; scores marked `manual` are never replaced.", "",
              diff_markdown(changes), ""]
+    if ranks:
+        lines += ["AA rank shown on the fighter cards, from the page's ranked list: " + ", ".join(f"`{r['key']}` #{r['rank']}" for r in ranks) + ".", ""]
     if unmatched:
         lines += ["Not on the leaderboard page by name, left as they are: " + ", ".join(f"`{k}`" for k in unmatched) + ".", ""]
     gaps = []
@@ -219,7 +250,7 @@ def cmd_enrich(args):
         if not args.base:
             raise SystemExit("--base or --keys is required")
         base = ru.load_json(args.base)
-        keys = sorted(set(entry_map(roster)) - set(entry_map(base)))
+        keys = touched_keys(roster, base)
     if not keys:
         print("no new entries to enrich")
         block = section([], [], [], roster, args.today)
@@ -232,6 +263,7 @@ def cmd_enrich(args):
         rows = parse_leaderboard(html)
         found, unmatched = routine_scores(keys, roster, rows, args.today)
         out, changes = merge(roster, [{"tier": "routine", "entries": found}], bench)
+        ranks = [] if args.compare else fill_ranks(out, keys, rows)
         if args.compare:
             for key in keys:
                 e = entry_map(roster).get(key)
@@ -242,7 +274,7 @@ def cmd_enrich(args):
         if args.write and ru.dump_roster(out) != raw:
             with open(args.roster, "w", encoding="utf-8") as f:
                 f.write(ru.dump_roster(out))
-        block = section(changes, keys, unmatched, out, args.today)
+        block = section(changes, keys, unmatched, out, args.today, ranks)
         n = sum(1 for c in changes if c["status"] in ("added", "changed"))
         print(f"enriched {len(keys)} entr{'y' if len(keys) == 1 else 'ies'}: {n} field(s) written, {len(unmatched)} not on the page")
     if args.section:
