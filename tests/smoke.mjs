@@ -142,7 +142,7 @@ async function checkLanguages(page) {
         else if (ph(en[k]) !== ph(tr[k])) out.push(`placeholders differ in ${k}: ${ph(tr[k])} vs ${ph(en[k])}`);
       }
       for (const k in tr) if (!(k in en)) out.push(`unknown key ${k}`);
-      const de = document.documentElement, rtl = ['ar', 'fa', 'he', 'ur'].includes(code);
+      const de = document.documentElement, rtl = ['ar', 'fa', 'he', 'ur'].includes(code.split('-')[0]);
       if (de.lang !== code) out.push(`html lang is ${de.lang}`);
       if (de.dir !== (rtl ? 'rtl' : 'ltr')) out.push(`html dir is ${de.dir}`);
       const g = document.createElement('canvas').getContext('2d'), wide = [];

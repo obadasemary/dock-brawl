@@ -202,7 +202,7 @@ const STR={en:{
   "lines.generic.win":"Good game. Check the leaderboard.","lines.generic.taunt":"Still loading?",
   "lines.generic.tool":["Tool call!","Borrowing from the Dock.","Function calling: fists()."]
 }};
-const LANGS=[['en','English'],['ar','العربية'],['es','Español'],['fr','Français'],['de','Deutsch'],['zh-CN','简体中文'],['ja','日本語'],['pt-BR','Português (Brasil)'],['ru','Русский'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['it','Italiano'],['id','Bahasa Indonesia'],['nl','Nederlands'],['pl','Polski'],['vi','Tiếng Việt'],['th','ไทย'],['fa','فارسی'],['he','עברית'],['uk','Українська'],['ur','اردو'],['sv','Svenska']];
+const LANGS=[['en','English'],['ar','العربية'],['ar-EG','العربية المصرية'],['es','Español'],['fr','Français'],['de','Deutsch'],['zh-CN','简体中文'],['ja','日本語'],['pt-BR','Português (Brasil)'],['ru','Русский'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['it','Italiano'],['id','Bahasa Indonesia'],['nl','Nederlands'],['pl','Polski'],['vi','Tiếng Việt'],['th','ไทย'],['fa','فارسی'],['he','עברית'],['uk','Українська'],['ur','اردو'],['sv','Svenska']];
 const RTL_LANGS=['ar','fa','he','ur'],NO_LS=['ar','fa','ur','hi','th'];
 const FF_PRE={ja:'"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",','zh-CN':'"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",',ko:'"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",'};
 const FF_BASE=getComputedStyle(document.documentElement).getPropertyValue('--ff').trim()||'system-ui,sans-serif';
@@ -219,6 +219,7 @@ function matchLang(tag){
   const l=String(tag||'').toLowerCase(),has=c=>LANGS.some(x=>x[0]===c)?c:null,p=l.split('-')[0];
   if(p==='zh')return/-(tw|hk|mo|hant)/.test(l)?null:has('zh-CN');
   if(p==='pt')return has('pt-BR');
+  if(p==='ar'&&/-eg(-|$)/.test(l))return has('ar-EG')||has('ar');
   return has({iw:'he',in:'id'}[p]||p);
 }
 function initialLang(){
@@ -232,8 +233,8 @@ async function loadLang(c){
 }
 async function setLang(c,save){
   if(!LANGS.some(x=>x[0]===c)||!(await loadLang(c)))c='en';
-  LANG=c;RTL=RTL_LANGS.includes(c);FF=(FF_PRE[c]||'')+FF_BASE;
-  const de=document.documentElement;de.lang=c;de.dir=RTL?'rtl':'ltr';de.dataset.ls=NO_LS.includes(c)?'0':'1';de.style.setProperty('--ff',FF);
+  const base=c.split('-')[0];LANG=c;RTL=RTL_LANGS.includes(base);FF=(FF_PRE[c]||'')+FF_BASE;
+  const de=document.documentElement;de.lang=c;de.dir=RTL?'rtl':'ltr';de.dataset.ls=NO_LS.includes(base)?'0':'1';de.style.setProperty('--ff',FF);
   if(save)try{localStorage.setItem('dbLang',c);}catch(e){}
   applyLang();
 }
@@ -862,8 +863,8 @@ function wrapText(g,str,max){
 function drawBubble(f){
   if(f.sayT<=0||!f.say||!f.sk)return;
   const a=Math.min(1,f.sayT*3);ctx.save();ctx.globalAlpha=a;ctx.font=`600 14px ${FF}`;ctx.textAlign='left';
-  const max=Math.min(300,W-38);if(!f.sayL||f.sayW!==max){f.sayL=wrapText(ctx,f.say,max);f.sayW=max;}
-  const L=f.sayL,LH=19,h=13+L.length*LH,hx=f.sk.head[0],w=Math.max(...L.map(l=>ctx.measureText(l).width))+22,bx=clamp(hx-w/2,8,W-w-8),by=f.sk.head[1]-R-24-h;
+  const vw=W/cam.z,vl=cam.x-vw/2,max=Math.round(Math.min(300,vw-38));if(!f.sayL||f.sayW!==max){f.sayL=wrapText(ctx,f.say,max);f.sayW=max;}
+  const L=f.sayL,LH=19,h=13+L.length*LH,hx=f.sk.head[0],w=Math.max(...L.map(l=>ctx.measureText(l).width))+22,bx=clamp(hx-w/2,vl+8,vl+vw-w-8),by=f.sk.head[1]-R-24-h;
   ctx.beginPath();ctx.roundRect(bx,by,w,h,12);ctx.moveTo(hx+7,by+h);ctx.lineTo(hx,by+h+10);ctx.lineTo(hx-7,by+h);ctx.fillStyle=THM.bub;ctx.fill();
   if(THM.bubLine){ctx.strokeStyle=THM.bubLine;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(hx-7,by+h);ctx.lineTo(hx,by+h+10);ctx.lineTo(hx+7,by+h);ctx.stroke();ctx.beginPath();ctx.roundRect(bx,by,w,h,12);ctx.stroke();ctx.beginPath();ctx.moveTo(hx-6,by+h-1);ctx.lineTo(hx+6,by+h-1);ctx.lineTo(hx,by+h+8);ctx.fill();}
   ctx.fillStyle=THM.bubInk;ctx.textBaseline='middle';
