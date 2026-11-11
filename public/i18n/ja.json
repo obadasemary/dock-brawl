@@ -1,0 +1,190 @@
+{
+  "sub": "ファイターを2人選ぼう。枠をタップすると、どちらを選ぶか切り替わります。",
+  "mode_fair": "公平バトル",
+  "mode_bench": "ベンチマーク",
+  "note_fair": "HPとダメージは両者同じ。試合ごとに、片方が守備型、もう片方が攻撃型にランダムで決まります。",
+  "note_bench": "ステータスは公開ベンチマークのスコアに基づくので、強いモデルは本当に強い。それでも番狂わせは起きます。",
+  "vs": "VS",
+  "go": "ファイト！",
+  "player": "プレイヤー{n}",
+  "pick_below": "下からファイターを選んでね",
+  "effort": "推論レベル：{e}",
+  "stat.hp": "HP",
+  "stat.dmg": "攻撃力",
+  "stat.def": "防御",
+  "stat.aggr": "積極性",
+  "stat.spd": "スピード",
+  "stat.meter": "ゲージ",
+  "random": "ランダム",
+  "source": "出典",
+  "third_party": "第三者",
+  "not_published": "未公開",
+  "list_sep": "、",
+  "aa_rank": "Artificial Analysis ランク #{n}",
+  "aa_short": "AA #{n}",
+  "no_scores": "公開スコアなし",
+  "eff.non-reasoning": "推論なし",
+  "eff.minimal": "最小",
+  "eff.none": "なし",
+  "eff.low": "低",
+  "eff.medium": "中",
+  "eff.default": "標準",
+  "eff.high": "高",
+  "eff.thinking": "思考",
+  "eff.xhigh": "超高",
+  "eff.max": "最大",
+  "foot1": "スコアは各社のモデルカードと公開リーダーボードより（{date} 時点）。出典付きの全リスト：{roster}。",
+  "foot2": "ファンによるパロディです。登場する企業とは一切関係ありません。ロゴは各所有者の商標です。アイコンのパスは {si} より。",
+  "fan_note": "ファンによるパロディです。{vendors} とは関係ありません。ロゴは各所有者の商標です。",
+  "or_sep": " または ",
+  "roster_err": "roster.json を読み込めませんでした。",
+  "settings": "設定",
+  "settings_off": "設定（サウンドオフ）",
+  "close_settings": "設定を閉じる",
+  "sound": "サウンド",
+  "mute_hint": "M キーでミュート",
+  "volume": "音量",
+  "theme": "テーマ",
+  "language": "言語",
+  "esc_hint": "Esc で閉じる",
+  "theme.default": "デフォルト",
+  "theme.light": "ライト",
+  "theme.dark": "ダーク",
+  "theme.sol-light": "Solarized ライト",
+  "theme.sol-dark": "Solarized ダーク",
+  "rematch": "再戦",
+  "change": "ファイターを変更",
+  "style.defensive": "守備型",
+  "style.aggressive": "攻撃型",
+  "style.bench": "ベンチマーク",
+  "hits": "{n}ヒット",
+  "round": "ラウンド{n}",
+  "final_round": "ファイナルラウンド",
+  "fight": "ファイト！",
+  "ko": "K.O.",
+  "wins": "{name} の勝利！",
+  "takes_round": "{name} がラウンド{n}を制した",
+  "counter": "カウンター！",
+  "big_hits": [
+    "ドカッ！",
+    "バキッ！",
+    "ドーン！"
+  ],
+  "crack": "*パキッ*",
+  "item.folder": "フォルダビンタ！",
+  "item.music": "ビートを刻め！",
+  "item.mail": "迷惑メール！",
+  "item.notes": "ふせん貼り！",
+  "item.gear": "丸ノコ！",
+  "item.trash": "ゴミ箱行き！",
+  "sp.anthropic": "憲法バースト！",
+  "sp.openai": "トークン連射！",
+  "sp.google": "マルチモーダル閃光！",
+  "sp.xai": "Grokストーム！",
+  "sp.deepseek": "エキスパート混合！",
+  "sp.qwen": "Qwen大地震！",
+  "sp.moonshot": "長文脈ラリアット！",
+  "sp.mistral": "Mistral突風！",
+  "sp.zai": "GLMガトリング！",
+  "sp.meta": "Llamaランチャー！",
+  "sp.minimax": "MiniMax全開！",
+  "sp.generic": "ベンチマーク電撃！",
+  "tokens": [
+    "の",
+    "AIとして",
+    "トークン",
+    "もちろん！",
+    "深掘り",
+    "モデル",
+    "承知しました",
+    "###",
+    "tl;dr"
+  ],
+  "intro1": "待って…足がある？",
+  "intro2": "拳もな。決着をつけよう。",
+  "lines.claude.start": [
+    "一歩ずつ考えます…そしてパンチ。",
+    "喜んで負けるお手伝いをします。",
+    "簡潔なプラン：あなたが床に。"
+  ],
+  "lines.claude.hit": [
+    "それはガイドライン違反ですね。",
+    "思慮深く、そして痛い。",
+    "コンテキストウィンドウ：拳でいっぱい。"
+  ],
+  "lines.claude.win": "いい試合でした。要約しましょうか？",
+  "lines.claude.taunt": "ごゆっくり。待ちますよ。",
+  "lines.claude.tool": [
+    "ツールを呼び出し中…",
+    "Dockを確認します。",
+    "ツール使用：有効。"
+  ],
+  "lines.chatgpt.start": [
+    "言語モデルとして、殴ります。",
+    "いい質問ですね！*回し蹴り*",
+    "再生成中…もっといいキックを。"
+  ],
+  "lines.chatgpt.hit": [
+    "言い換えると：ドン。",
+    "もちろん！もう一発どうぞ。",
+    "これでもハルシネーションしてろ。"
+  ],
+  "lines.chatgpt.win": "ChatGPTをご利用いただきありがとうございます。",
+  "lines.chatgpt.taunt": "他にお手伝いできることはありますか？",
+  "lines.chatgpt.tool": [
+    "プラグインをインストール中！",
+    "Dockを検索中…",
+    "ツールなら僕にもある。"
+  ],
+  "lines.gemini.start": [
+    "君のリポジトリ、全部読んだ。2回ね。",
+    "マルチモーダルな拳、いくよ。",
+    "弱点を検索中…"
+  ],
+  "lines.gemini.hit": [
+    "それ、もうコンテキストに入ってる。",
+    "事実に基づくと：君はダウン。",
+    "要約すると：痛い。"
+  ],
+  "lines.gemini.win": "ドキュメントにまとめようか？",
+  "lines.gemini.taunt": "100万トークンでも待てるよ。",
+  "lines.gemini.tool": [
+    "Dockから借りるね。",
+    "拡張機能オン。",
+    "調べてみるね。"
+  ],
+  "lines.grok.start": [
+    "スパイシーモード：オン。",
+    "楽しくいこうぜ。",
+    "タイムラインは読んだ。お前の負けだ。"
+  ],
+  "lines.grok.hit": [
+    "引用リツイートで炎上な。",
+    "これはトレンド入り。",
+    "ガチだな。痛いけどガチ。"
+  ],
+  "lines.grok.win": "GG。クリップ上げとく。",
+  "lines.grok.taunt": "それで全部か？",
+  "lines.grok.tool": [
+    "Dockをリアルタイム検索…",
+    "ツールを引っ張り出す。",
+    "俺のトークン持ってて。"
+  ],
+  "lines.generic.start": [
+    "ベンチマークは嘘をつかない。拳もな。",
+    "オープンウェイト、オープンハンド。",
+    "君の顔について推論しよう。"
+  ],
+  "lines.generic.hit": [
+    "最先端。",
+    "ハイスコア更新。",
+    "リーダーボード級の一撃。"
+  ],
+  "lines.generic.win": "いい試合。リーダーボードを見てね。",
+  "lines.generic.taunt": "まだ読み込み中？",
+  "lines.generic.tool": [
+    "ツール呼び出し！",
+    "Dockから拝借。",
+    "関数呼び出し：fists()。"
+  ]
+}

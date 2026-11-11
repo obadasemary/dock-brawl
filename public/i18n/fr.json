@@ -1,0 +1,190 @@
+{
+  "sub": "Choisis deux combattants. Touche un emplacement pour choisir lequel tu règles.",
+  "mode_fair": "Combat équitable",
+  "mode_bench": "Mode benchmark",
+  "note_fair": "Mêmes PV et dégâts pour les deux. À chaque match, un camp est tiré au sort Défensif et l'autre Offensif.",
+  "note_bench": "Les stats viennent de scores de benchmarks publiés : les modèles les plus forts le sont vraiment. Les surprises restent possibles.",
+  "vs": "VS",
+  "go": "COMBAT !",
+  "player": "Joueur {n}",
+  "pick_below": "Choisis un combattant ci-dessous",
+  "effort": "effort : {e}",
+  "stat.hp": "PV",
+  "stat.dmg": "Dégâts",
+  "stat.def": "Défense",
+  "stat.aggr": "Agressivité",
+  "stat.spd": "Vitesse",
+  "stat.meter": "Jauge",
+  "random": "aléatoire",
+  "source": "source",
+  "third_party": "tiers",
+  "not_published": "non publié",
+  "list_sep": ", ",
+  "aa_rank": "Rang Artificial Analysis : #{n}",
+  "aa_short": "AA #{n}",
+  "no_scores": "Aucun score publié",
+  "eff.non-reasoning": "sans raisonnement",
+  "eff.minimal": "minimal",
+  "eff.none": "aucun",
+  "eff.low": "faible",
+  "eff.medium": "moyen",
+  "eff.default": "standard",
+  "eff.high": "élevé",
+  "eff.thinking": "réflexion",
+  "eff.xhigh": "très élevé",
+  "eff.max": "max",
+  "foot1": "Scores issus des fiches des modèles et de classements publics, consultés le {date}. Liste complète avec sources : {roster}.",
+  "foot2": "Parodie de fan. Aucun lien avec les entreprises présentées. Les logos sont des marques de leurs propriétaires ; tracés d'icônes issus de {si}.",
+  "fan_note": "Parodie de fan. Aucun lien avec {vendors}. Les logos sont des marques de leurs propriétaires.",
+  "or_sep": " ou ",
+  "roster_err": "Impossible de charger roster.json.",
+  "settings": "Réglages",
+  "settings_off": "Réglages (son coupé)",
+  "close_settings": "Fermer les réglages",
+  "sound": "Son",
+  "mute_hint": "Appuie sur M pour couper le son",
+  "volume": "Volume",
+  "theme": "Thème",
+  "language": "Langue",
+  "esc_hint": "Échap pour fermer",
+  "theme.default": "Par défaut",
+  "theme.light": "Clair",
+  "theme.dark": "Sombre",
+  "theme.sol-light": "Solarized clair",
+  "theme.sol-dark": "Solarized sombre",
+  "rematch": "Revanche",
+  "change": "Changer de combattants",
+  "style.defensive": "Défensif",
+  "style.aggressive": "Offensif",
+  "style.bench": "Benchmark",
+  "hits": "{n} COUPS",
+  "round": "ROUND {n}",
+  "final_round": "ROUND FINAL",
+  "fight": "COMBAT !",
+  "ko": "K.O.",
+  "wins": "{name} GAGNE !",
+  "takes_round": "{name} remporte le round {n}",
+  "counter": "CONTRE !",
+  "big_hits": [
+    "BAM !",
+    "KRAK !",
+    "BOUM !"
+  ],
+  "crack": "*crac*",
+  "item.folder": "BAFFE DOSSIER !",
+  "item.music": "LÂCHE LE SON !",
+  "item.mail": "SPAM !",
+  "item.notes": "COLLANT !",
+  "item.gear": "SCIE CIRCULAIRE !",
+  "item.trash": "À LA CORBEILLE !",
+  "sp.anthropic": "ÉCLAT CONSTITUTIONNEL !",
+  "sp.openai": "DÉLUGE DE TOKENS !",
+  "sp.google": "ÉCLAIR MULTIMODAL !",
+  "sp.xai": "TEMPÊTE GROK !",
+  "sp.deepseek": "MÉLANGE D'EXPERTS !",
+  "sp.qwen": "SÉISME QWEN !",
+  "sp.moonshot": "LASSO LONG CONTEXTE !",
+  "sp.mistral": "COUP DE MISTRAL !",
+  "sp.zai": "MITRAILLE GLM !",
+  "sp.meta": "LANCER DE LLAMA !",
+  "sp.minimax": "MINIMAX AU MAXIMUM !",
+  "sp.generic": "BLITZ BENCHMARK !",
+  "tokens": [
+    "le",
+    "en tant qu'IA",
+    "token",
+    "bien sûr !",
+    "approfondir",
+    "modèle",
+    "Certainement !",
+    "###",
+    "tl;dr"
+  ],
+  "intro1": "Attends… on a des jambes ?",
+  "intro2": "Et des poings. Réglons ça.",
+  "lines.claude.start": [
+    "Je réfléchis étape par étape… puis je frappe.",
+    "Ravi de t'aider à perdre.",
+    "Plan concis : toi, au tapis."
+  ],
+  "lines.claude.hit": [
+    "C'est contraire à tes consignes.",
+    "Réfléchi. Douloureux.",
+    "Fenêtre de contexte : pleine de poings."
+  ],
+  "lines.claude.win": "Bien joué. Tu veux un résumé ?",
+  "lines.claude.taunt": "Prends ton temps. J'attends.",
+  "lines.claude.tool": [
+    "J'appelle un outil…",
+    "Je jette un œil au Dock.",
+    "Outils : activés."
+  ],
+  "lines.chatgpt.start": [
+    "En tant que modèle de langage, je cogne.",
+    "Excellente question ! *coup de pied retourné*",
+    "Je régénère… un meilleur coup."
+  ],
+  "lines.chatgpt.hit": [
+    "Je reformule : PAF.",
+    "Bien sûr ! En voici un autre.",
+    "Hallucine CELLE-LÀ."
+  ],
+  "lines.chatgpt.win": "Merci d'avoir utilisé ChatGPT.",
+  "lines.chatgpt.taunt": "Puis-je t'aider pour autre chose ?",
+  "lines.chatgpt.tool": [
+    "J'installe un plugin !",
+    "Je fouille mon Dock…",
+    "Moi aussi, j'ai des outils."
+  ],
+  "lines.gemini.start": [
+    "J'ai lu tout ton dépôt. Deux fois.",
+    "Poings multimodaux en approche.",
+    "Je cherche ton point faible…"
+  ],
+  "lines.gemini.hit": [
+    "C'est dans ma fenêtre de contexte.",
+    "Faits vérifiés : tu es au sol.",
+    "En résumé : aïe."
+  ],
+  "lines.gemini.win": "Je t'en fais un doc ?",
+  "lines.gemini.taunt": "Je peux attendre un million de tokens.",
+  "lines.gemini.tool": [
+    "Je prends ça dans le Dock.",
+    "Extensions activées.",
+    "Je vérifie ça."
+  ],
+  "lines.grok.start": [
+    "Mode épicé : activé.",
+    "On va s'amuser.",
+    "J'ai lu la timeline. Tu perds."
+  ],
+  "lines.grok.hit": [
+    "Ratio.",
+    "Ça part en tendance.",
+    "Osé. Douloureux, mais osé."
+  ],
+  "lines.grok.win": "GG. Je poste le clip.",
+  "lines.grok.taunt": "C'est tout ce que tu as ?",
+  "lines.grok.tool": [
+    "Recherche en direct dans le Dock…",
+    "Je sors un outil.",
+    "Tiens mes tokens."
+  ],
+  "lines.generic.start": [
+    "Les benchmarks ne mentent pas. Les poings non plus.",
+    "Poids ouverts, mains ouvertes.",
+    "Laisse-moi raisonner sur ta tête."
+  ],
+  "lines.generic.hit": [
+    "L'état de l'art.",
+    "Nouveau record.",
+    "Un coup digne du classement."
+  ],
+  "lines.generic.win": "Bien joué. Va voir le classement.",
+  "lines.generic.taunt": "Toujours en chargement ?",
+  "lines.generic.tool": [
+    "Appel d'outil !",
+    "J'emprunte au Dock.",
+    "Appel de fonction : poings()."
+  ]
+}

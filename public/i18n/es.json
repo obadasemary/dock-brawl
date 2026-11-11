@@ -1,0 +1,190 @@
+{
+  "sub": "Elige dos luchadores. Toca una casilla para decidir cuál estás eligiendo.",
+  "mode_fair": "Pelea justa",
+  "mode_bench": "Modo benchmark",
+  "note_fair": "Mismos PS y daño para ambos. En cada combate, uno sale Defensivo y el otro Agresivo al azar.",
+  "note_bench": "Las estadísticas salen de resultados de benchmarks publicados: los modelos más fuertes lo son de verdad. Aun así hay sorpresas.",
+  "vs": "VS",
+  "go": "¡A PELEAR!",
+  "player": "Jugador {n}",
+  "pick_below": "Elige un luchador abajo",
+  "effort": "esfuerzo: {e}",
+  "stat.hp": "PS",
+  "stat.dmg": "Daño",
+  "stat.def": "Defensa",
+  "stat.aggr": "Agresividad",
+  "stat.spd": "Velocidad",
+  "stat.meter": "Medidor",
+  "random": "al azar",
+  "source": "fuente",
+  "third_party": "de terceros",
+  "not_published": "no publicado",
+  "list_sep": ", ",
+  "aa_rank": "Puesto #{n} en Artificial Analysis",
+  "aa_short": "AA #{n}",
+  "no_scores": "Sin resultados publicados",
+  "eff.non-reasoning": "sin razonamiento",
+  "eff.minimal": "mínimo",
+  "eff.none": "ninguno",
+  "eff.low": "bajo",
+  "eff.medium": "medio",
+  "eff.default": "estándar",
+  "eff.high": "alto",
+  "eff.thinking": "pensando",
+  "eff.xhigh": "muy alto",
+  "eff.max": "máximo",
+  "foot1": "Resultados de las fichas de los modelos y de clasificaciones públicas, consultados el {date}. Lista completa con fuentes: {roster}.",
+  "foot2": "Parodia hecha por fans. Sin afiliación con ninguna de las empresas mostradas. Los logotipos son marcas de sus respectivos dueños; trazados de iconos de {si}.",
+  "fan_note": "Parodia hecha por fans. Sin afiliación con {vendors}. Los logotipos son marcas de sus respectivos dueños.",
+  "or_sep": " o ",
+  "roster_err": "No se pudo cargar roster.json.",
+  "settings": "Ajustes",
+  "settings_off": "Ajustes (sonido apagado)",
+  "close_settings": "Cerrar ajustes",
+  "sound": "Sonido",
+  "mute_hint": "Pulsa M para silenciar",
+  "volume": "Volumen",
+  "theme": "Tema",
+  "language": "Idioma",
+  "esc_hint": "Esc para cerrar",
+  "theme.default": "Predeterminado",
+  "theme.light": "Claro",
+  "theme.dark": "Oscuro",
+  "theme.sol-light": "Solarized claro",
+  "theme.sol-dark": "Solarized oscuro",
+  "rematch": "Revancha",
+  "change": "Cambiar luchadores",
+  "style.defensive": "Defensivo",
+  "style.aggressive": "Agresivo",
+  "style.bench": "Benchmark",
+  "hits": "{n} GOLPES",
+  "round": "RONDA {n}",
+  "final_round": "RONDA FINAL",
+  "fight": "¡PELEA!",
+  "ko": "K.O.",
+  "wins": "¡GANA {name}!",
+  "takes_round": "{name} se lleva la ronda {n}",
+  "counter": "¡CONTRA!",
+  "big_hits": [
+    "¡ZAS!",
+    "¡PUM!",
+    "¡BUM!"
+  ],
+  "crack": "*crac*",
+  "item.folder": "¡CARPETAZO!",
+  "item.music": "¡SUELTA EL RITMO!",
+  "item.mail": "¡SPAM!",
+  "item.notes": "¡PEGAJOSO!",
+  "item.gear": "¡SIERRA!",
+  "item.trash": "¡A LA PAPELERA!",
+  "sp.anthropic": "¡FURIA CONSTITUCIONAL!",
+  "sp.openai": "¡LLUVIA DE TOKENS!",
+  "sp.google": "¡DESTELLO MULTIMODAL!",
+  "sp.xai": "¡TORMENTA GROK!",
+  "sp.deepseek": "¡MEZCLA DE EXPERTOS!",
+  "sp.qwen": "¡TERREMOTO QWEN!",
+  "sp.moonshot": "¡LAZO DE CONTEXTO!",
+  "sp.mistral": "¡RÁFAGA MISTRAL!",
+  "sp.zai": "¡METRALLA GLM!",
+  "sp.meta": "¡LANZAMIENTO LLAMA!",
+  "sp.minimax": "¡MINIMAX AL MÁXIMO!",
+  "sp.generic": "¡BENCHMARK BRUTAL!",
+  "tokens": [
+    "el",
+    "como IA",
+    "token",
+    "¡claro!",
+    "profundizar",
+    "modelo",
+    "¡Por supuesto!",
+    "###",
+    "tl;dr"
+  ],
+  "intro1": "Espera… ¿tenemos piernas?",
+  "intro2": "Y puños. Arreglemos esto.",
+  "lines.claude.start": [
+    "Pensaré paso a paso… y luego golpearé.",
+    "Con gusto te ayudo a perder.",
+    "Plan conciso: tú, en el suelo."
+  ],
+  "lines.claude.hit": [
+    "Eso va contra tus directrices.",
+    "Reflexivo. Doloroso.",
+    "Ventana de contexto: llena de puños."
+  ],
+  "lines.claude.win": "Buena partida. ¿Quieres un resumen?",
+  "lines.claude.taunt": "Tómate tu tiempo. Yo espero.",
+  "lines.claude.tool": [
+    "Llamando a una herramienta…",
+    "Déjame mirar el Dock.",
+    "Uso de herramientas: activado."
+  ],
+  "lines.chatgpt.start": [
+    "Como modelo de lenguaje, golpeo.",
+    "¡Gran pregunta! *patada giratoria*",
+    "Regenerando… una patada mejor."
+  ],
+  "lines.chatgpt.hit": [
+    "Lo reformulo: ¡PUM!",
+    "¡Por supuesto! Aquí tienes otra.",
+    "Alucina con ESTO."
+  ],
+  "lines.chatgpt.win": "Gracias por usar ChatGPT.",
+  "lines.chatgpt.taunt": "¿Hay algo más en lo que pueda ayudarte?",
+  "lines.chatgpt.tool": [
+    "¡Instalando un plugin!",
+    "Buscando en mi Dock…",
+    "Yo también tengo herramientas."
+  ],
+  "lines.gemini.start": [
+    "Leí todo tu repo. Dos veces.",
+    "Puños multimodales en camino.",
+    "Buscando tu punto débil…"
+  ],
+  "lines.gemini.hit": [
+    "Eso ya está en mi contexto.",
+    "Según los hechos: estás en el suelo.",
+    "Resumen: ay."
+  ],
+  "lines.gemini.win": "¿Lo convierto en un documento?",
+  "lines.gemini.taunt": "Puedo esperar un millón de tokens.",
+  "lines.gemini.tool": [
+    "Tomo eso del Dock.",
+    "Extensiones activadas.",
+    "Déjame buscarlo."
+  ],
+  "lines.grok.start": [
+    "Modo picante: activado.",
+    "Hagámoslo divertido.",
+    "Leí el timeline. Pierdes."
+  ],
+  "lines.grok.hit": [
+    "Ratio.",
+    "Esto ya es tendencia.",
+    "Épico. Doloroso, pero épico."
+  ],
+  "lines.grok.win": "GG. Subiendo el clip.",
+  "lines.grok.taunt": "¿Eso es todo lo que tienes?",
+  "lines.grok.tool": [
+    "Búsqueda en vivo en el Dock…",
+    "Sacando una herramienta.",
+    "Sujétame los tokens."
+  ],
+  "lines.generic.start": [
+    "Los benchmarks no mienten. Los puños tampoco.",
+    "Pesos abiertos, manos abiertas.",
+    "Déjame razonar sobre tu cara."
+  ],
+  "lines.generic.hit": [
+    "Estado del arte.",
+    "Nuevo récord.",
+    "Jugada de clasificación."
+  ],
+  "lines.generic.win": "Buena partida. Mira la clasificación.",
+  "lines.generic.taunt": "¿Sigues cargando?",
+  "lines.generic.tool": [
+    "¡Llamada a herramienta!",
+    "Tomo prestado del Dock.",
+    "Llamada a función: puños()."
+  ]
+}

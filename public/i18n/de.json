@@ -1,0 +1,190 @@
+{
+  "sub": "Wähle zwei Kämpfer. Tippe auf einen Platz, um festzulegen, welchen du gerade wählst.",
+  "mode_fair": "Fairer Kampf",
+  "mode_bench": "Benchmark-Modus",
+  "note_fair": "Gleiche LP und gleicher Schaden für beide. In jedem Match wird zufällig eine Seite defensiv und die andere aggressiv.",
+  "note_bench": "Die Werte stammen aus veröffentlichten Benchmark-Ergebnissen, stärkere Modelle sind also wirklich stärker. Überraschungen gibt es trotzdem.",
+  "vs": "VS",
+  "go": "KAMPF!",
+  "player": "Spieler {n}",
+  "pick_below": "Wähle unten einen Kämpfer",
+  "effort": "Aufwand: {e}",
+  "stat.hp": "LP",
+  "stat.dmg": "Schaden",
+  "stat.def": "Abwehr",
+  "stat.aggr": "Aggression",
+  "stat.spd": "Tempo",
+  "stat.meter": "Leiste",
+  "random": "zufällig",
+  "source": "Quelle",
+  "third_party": "Drittanbieter",
+  "not_published": "nicht veröffentlicht",
+  "list_sep": ", ",
+  "aa_rank": "Artificial Analysis Rang #{n}",
+  "aa_short": "AA #{n}",
+  "no_scores": "Keine veröffentlichten Werte",
+  "eff.non-reasoning": "ohne Reasoning",
+  "eff.minimal": "minimal",
+  "eff.none": "keiner",
+  "eff.low": "niedrig",
+  "eff.medium": "mittel",
+  "eff.default": "Standard",
+  "eff.high": "hoch",
+  "eff.thinking": "Denken",
+  "eff.xhigh": "sehr hoch",
+  "eff.max": "max",
+  "foot1": "Werte aus Modellkarten der Anbieter und öffentlichen Bestenlisten, abgerufen am {date}. Vollständige Liste mit Quellen: {roster}.",
+  "foot2": "Fan-Parodie. Keine Verbindung zu den gezeigten Unternehmen. Logos sind Marken ihrer jeweiligen Inhaber; Icon-Pfade von {si}.",
+  "fan_note": "Fan-Parodie. Keine Verbindung zu {vendors}. Logos sind Marken ihrer jeweiligen Inhaber.",
+  "or_sep": " oder ",
+  "roster_err": "roster.json konnte nicht geladen werden.",
+  "settings": "Einstellungen",
+  "settings_off": "Einstellungen (Ton aus)",
+  "close_settings": "Einstellungen schließen",
+  "sound": "Ton",
+  "mute_hint": "M drücken zum Stummschalten",
+  "volume": "Lautstärke",
+  "theme": "Design",
+  "language": "Sprache",
+  "esc_hint": "Esc schließt",
+  "theme.default": "Standard",
+  "theme.light": "Hell",
+  "theme.dark": "Dunkel",
+  "theme.sol-light": "Solarized Hell",
+  "theme.sol-dark": "Solarized Dunkel",
+  "rematch": "Revanche",
+  "change": "Kämpfer wechseln",
+  "style.defensive": "Defensiv",
+  "style.aggressive": "Aggressiv",
+  "style.bench": "Benchmark",
+  "hits": "{n} TREFFER",
+  "round": "RUNDE {n}",
+  "final_round": "LETZTE RUNDE",
+  "fight": "KAMPF!",
+  "ko": "K.O.",
+  "wins": "{name} GEWINNT!",
+  "takes_round": "{name} holt Runde {n}",
+  "counter": "KONTER!",
+  "big_hits": [
+    "WUMMS!",
+    "KRACH!",
+    "BUMM!"
+  ],
+  "crack": "*knack*",
+  "item.folder": "ORDNER-KLATSCHE!",
+  "item.music": "DROP DEN BEAT!",
+  "item.mail": "SPAM!",
+  "item.notes": "KLEBEZETTEL!",
+  "item.gear": "KREISSÄGE!",
+  "item.trash": "AB IN DEN MÜLL!",
+  "sp.anthropic": "VERFASSUNGSSTOSS!",
+  "sp.openai": "TOKEN-HAGEL!",
+  "sp.google": "MULTIMODAL-BLITZ!",
+  "sp.xai": "GROK-STURM!",
+  "sp.deepseek": "EXPERTENMIX!",
+  "sp.qwen": "QWEN-BEBEN!",
+  "sp.moonshot": "LANGKONTEXT-LARIAT!",
+  "sp.mistral": "MISTRAL-BÖE!",
+  "sp.zai": "GLM-GATLING!",
+  "sp.meta": "LLAMA-START!",
+  "sp.minimax": "MINIMAX MAXIMAL!",
+  "sp.generic": "BENCHMARK-BLITZ!",
+  "tokens": [
+    "der",
+    "als KI",
+    "Token",
+    "klar!",
+    "eintauchen",
+    "Modell",
+    "Gerne!",
+    "###",
+    "tl;dr"
+  ],
+  "intro1": "Moment… wir haben Beine?",
+  "intro2": "Und Fäuste. Klären wir das.",
+  "lines.claude.start": [
+    "Ich denke Schritt für Schritt… dann schlag ich zu.",
+    "Ich helfe dir gern beim Verlieren.",
+    "Kurzer Plan: du, am Boden."
+  ],
+  "lines.claude.hit": [
+    "Das verstößt gegen deine Richtlinien.",
+    "Durchdacht. Schmerzhaft.",
+    "Kontextfenster: voller Fäuste."
+  ],
+  "lines.claude.win": "Gutes Spiel. Zusammenfassung gefällig?",
+  "lines.claude.taunt": "Lass dir Zeit. Ich warte.",
+  "lines.claude.tool": [
+    "Rufe ein Tool auf…",
+    "Ich schau mal ins Dock.",
+    "Tool-Nutzung: aktiv."
+  ],
+  "lines.chatgpt.start": [
+    "Als Sprachmodell schlage ich zu.",
+    "Gute Frage! *Roundhouse-Kick*",
+    "Generiere neu… einen besseren Tritt."
+  ],
+  "lines.chatgpt.hit": [
+    "Anders formuliert: BAM.",
+    "Gerne! Hier ist noch einer.",
+    "Halluzinier DAS."
+  ],
+  "lines.chatgpt.win": "Danke, dass du ChatGPT nutzt.",
+  "lines.chatgpt.taunt": "Kann ich sonst noch helfen?",
+  "lines.chatgpt.tool": [
+    "Installiere ein Plugin!",
+    "Durchsuche mein Dock…",
+    "Ich hab auch Tools."
+  ],
+  "lines.gemini.start": [
+    "Ich hab dein ganzes Repo gelesen. Zweimal.",
+    "Multimodale Fäuste im Anflug.",
+    "Suche deine Schwachstelle…"
+  ],
+  "lines.gemini.hit": [
+    "Das ist jetzt in meinem Kontext.",
+    "Faktenbasiert: Du liegst.",
+    "Zusammenfassung: autsch."
+  ],
+  "lines.gemini.win": "Soll ich ein Doc daraus machen?",
+  "lines.gemini.taunt": "Ich warte auch eine Million Tokens.",
+  "lines.gemini.tool": [
+    "Hol ich mir aus dem Dock.",
+    "Erweiterungen an.",
+    "Ich schlag das mal nach."
+  ],
+  "lines.grok.start": [
+    "Scharfer Modus: an.",
+    "Machen wir's lustig.",
+    "Timeline gelesen. Du verlierst."
+  ],
+  "lines.grok.hit": [
+    "Geratio't.",
+    "Das trendet gerade.",
+    "Based. Schmerzhaft, aber based."
+  ],
+  "lines.grok.win": "GG. Ich poste den Clip.",
+  "lines.grok.taunt": "Ist das alles?",
+  "lines.grok.tool": [
+    "Echtzeitsuche im Dock…",
+    "Hol mir ein Tool.",
+    "Halt mal meine Tokens."
+  ],
+  "lines.generic.start": [
+    "Benchmarks lügen nicht. Fäuste auch nicht.",
+    "Offene Gewichte, offene Hände.",
+    "Lass mich über dein Gesicht nachdenken."
+  ],
+  "lines.generic.hit": [
+    "Stand der Technik.",
+    "Neuer Highscore.",
+    "Ein Zug für die Bestenliste."
+  ],
+  "lines.generic.win": "Gutes Spiel. Schau auf die Bestenliste.",
+  "lines.generic.taunt": "Lädst du noch?",
+  "lines.generic.tool": [
+    "Tool-Aufruf!",
+    "Ich leih mir was aus dem Dock.",
+    "Funktionsaufruf: fäuste()."
+  ]
+}
