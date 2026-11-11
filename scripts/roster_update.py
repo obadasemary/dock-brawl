@@ -52,6 +52,19 @@ VENDOR_BY_CREATOR = {
     "meta": "meta",
     "minimax": "minimax",
     "tencent": "tencent",
+    "thinking machines": "thinkingmachines",
+    "xiaomi": "xiaomi",
+    "inclusionai": "inclusionai",
+    "stepfun": "stepfun",
+    "sapiens ai": "sapiens",
+    "nanbeige": "nanbeige",
+    "nvidia": "nvidia",
+    "lg ai research": "lg",
+    "institute of foundation models": "ifm",
+    "reflection": "reflection",
+    "apodex": "apodex",
+    "cohere": "cohere",
+    "ibm": "ibm",
 }
 
 EFFORT_ALIASES = {

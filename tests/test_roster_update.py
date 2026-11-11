@@ -1,6 +1,7 @@
 import copy
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -67,6 +68,29 @@ class RosterUpdateTest(unittest.TestCase):
         result = self.run_plan(rows, roster=live)
         self.assertEqual(result["report"]["conflicts"], [])
         self.assertEqual(sorted(c["key"] for c in result["report"]["changed"] if c["score"] == "gpqa"), sorted(expected.values()))
+
+    def test_roster_batch_creators_map_to_vendor_keys(self):
+        cases = {
+            "Thinking Machines": "thinkingmachines",
+            "Xiaomi": "xiaomi",
+            "InclusionAI": "inclusionai",
+            "StepFun": "stepfun",
+            "Sapiens AI": "sapiens",
+            "Nanbeige": "nanbeige",
+            "NVIDIA": "nvidia",
+            "LG AI Research": "lg",
+            "Institute of Foundation Models": "ifm",
+            "Reflection": "reflection",
+            "Apodex": "apodex",
+            "Cohere": "cohere",
+            "IBM": "ibm",
+        }
+        vendor_src = re.search(r"const VENDOR=\{(.*?)\n\};", self.html, re.S).group(1)
+        vendor_keys = set(re.findall(r"^\s*([a-z0-9]+):\{", vendor_src, re.M))
+        for name, key in cases.items():
+            self.assertIn(key, vendor_keys)
+            for variant in (name, name.lower(), name.upper(), f"  {name} "):
+                self.assertEqual(ru.vendor_for({"name": variant}), (key, True), variant)
 
     def test_split_name(self):
         self.assertEqual(ru.split_name("Claude Opus 5.5 (Max, Default Fallback)"), ("Claude Opus 5.5", "max", "Max"))
