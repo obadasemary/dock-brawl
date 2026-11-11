@@ -25,6 +25,8 @@ const url = `http://127.0.0.1:${server.address().port}/`;
 const SELECT = 'cfgClose();setPhase("select");openSel();';
 const PANEL = `${SELECT}cfgOpen();`;
 const ARENA = 'cfgClose();selEl.classList.remove("on");setPhase("match");endEl.style.display="flex";';
+const FIGHT = 'cfgClose();pauseClose(false);selEl.classList.remove("on");endEl.style.display="none";setPhase("fight");placeHome();';
+const PAUSE = `${FIGHT}pauseOpen();`;
 
 const CONTROLS = [
   { name: 'select gear', sel: '#selGear', reset: SELECT, ok: '!cfg.hidden' },
@@ -44,6 +46,11 @@ const CONTROLS = [
   { name: 'arena gear', sel: '#gear', reset: ARENA, ok: '!cfg.hidden' },
   { name: 'rematch', sel: '#btn', reset: ARENA, ok: 'phase==="returning"&&afterReturn==="intro"' },
   { name: 'change fighters', sel: '#btn2', reset: ARENA, ok: 'phase==="returning"&&afterReturn==="select"' },
+  { name: 'home (pause)', sel: '#home', reset: FIGHT, ok: 'PAUSED&&!pauseEl.hidden', after: 'pauseClose(false);' },
+  { name: 'home (match over)', sel: '#home', reset: `${ARENA}placeHome();`, ok: 'phase==="returning"&&afterReturn==="select"' },
+  { name: 'resume', sel: '#pRes', reset: PAUSE, ok: '!PAUSED' },
+  { name: 'restart match', sel: '#pRst', reset: PAUSE, ok: '!PAUSED&&phase==="returning"&&afterReturn==="intro"' },
+  { name: 'quit to home', sel: '#pQuit', reset: PAUSE, ok: '!PAUSED&&phase==="returning"&&afterReturn==="select"' },
 ];
 
 const CONTEXTS = [

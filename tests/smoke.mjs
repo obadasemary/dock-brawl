@@ -266,7 +266,7 @@ async function checkPausedRender(page) {
 async function checkCamera(page) {
   for (const [w, h] of [[800, 600], [1000, 700], [1440, 900]]) {
     await page.setViewportSize({ width: w, height: h });
-    await page.waitForFunction(([w, h]) => W === w && H === h, [w, h]);
+    await page.waitForFunction(([w, h]) => VW === w && VH === h, [w, h]);
     const r = await page.evaluate(() => {
       const keep = { phase, phaseT, koL, xs: F.map(f => f.x), cam: { ...cam } }, out = [];
       const sx = x => (x - cam.x) * cam.z + W / 2;
@@ -284,7 +284,7 @@ async function checkCamera(page) {
     if (r.length) throw new Error(`camera at ${w}px: ${r.join('; ')}`);
   }
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.waitForFunction(() => W === 1280);
+  await page.waitForFunction(() => VW === 1280);
   console.log('camera keeps the right wall and the Home cell on screen at 800, 1000 and 1440px');
 }
 
@@ -430,7 +430,7 @@ async function checkLanguages(page) {
   if (miss.length) throw new Error(`strings fell back to English: ${miss.join(', ')}`);
 
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.waitForFunction(() => W === 375 && H === 812);
+  await page.waitForFunction(() => VW === 375 && VH === 812);
   const over = [];
   for (const code of langs) {
     await page.evaluate(c => setLang(c, false), code);
@@ -493,6 +493,24 @@ async function checkAnalytics() {
   }
 }
 
+async function checkMobileHome(page, name) {
+  const ph = await page.evaluate(() => { ff(1); return inMatch() ? phase : null; });
+  if (!ph) throw new Error(`${name}: not in a match when checking Home (${await page.evaluate(() => phase)})`);
+  const geo = () => page.evaluate(() => {
+    const inV = b => b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight;
+    const r = q => { const b = document.querySelector(q).getBoundingClientRect(); return { q, ok: inV(b), w: b.width, h: b.height, b: [b.left, b.top, b.right, b.bottom].map(Math.round).join(',') }; };
+    return [r('#home'), ...(pauseEl.hidden ? [] : [r('#pause .box'), ...[...document.querySelectorAll('#pause button')].map(e => r('#' + e.id))])];
+  });
+  const bad = [];
+  for (const g of await geo()) if (!g.ok || Math.min(g.w, g.h) < 44) bad.push(`${g.q} at ${g.b} (${Math.round(g.w)}x${Math.round(g.h)})`);
+  await page.tap('#home');
+  if (!(await page.evaluate(() => PAUSED))) bad.push('tapping Home did not pause');
+  for (const g of await geo()) if (!g.ok || (g.q !== '#pause .box' && g.h < 44)) bad.push(`${g.q} at ${g.b} (${Math.round(g.w)}x${Math.round(g.h)})`);
+  await page.tap('#pRes');
+  if (await page.evaluate(() => PAUSED)) bad.push('tapping Resume did not resume');
+  if (bad.length) throw new Error(`${name} Home/pause: ${bad.join('; ')}`);
+}
+
 async function checkMobile(browser) {
   const views = [['portrait', 390, 844], ['landscape', 844, 390]];
   for (const [name, w, h] of views) {
@@ -533,8 +551,10 @@ async function checkMobile(browser) {
       return { out, samples, t, phase };
     }, MATCH_LIMIT);
     if (!r.samples) throw new Error(`${name}: never sampled a fight (${r.phase})`);
+    await checkMobileHome(page, name);
     await page.setViewportSize({ width: flip[0], height: flip[1] });
     await page.waitForFunction(([fw, fh]) => Math.round(W * SCALE) === fw && Math.round(H * SCALE) === fh, flip, { timeout: 5000 });
+    await checkMobileHome(page, `${name} rotated`);
     const r2 = await page.evaluate(MATCH_LIMIT => {
       const out = [], seen = new Set();
       const proj = (x, y) => [((x - cam.x) * cam.z + W / 2) * SCALE, ((y - H) * cam.z + H) * SCALE];
