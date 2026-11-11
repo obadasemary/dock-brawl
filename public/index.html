@@ -130,7 +130,6 @@ canvas{display:block}
 #cfg .hrow:hover{background:var(--btn-hi)}
 #cfg .hrow small{display:block;opacity:.65;font-size:11px;font-weight:500;margin-top:2px}
 .chev{flex:none;font-size:20px;line-height:1;opacity:.6}
-[dir=rtl] .chev,[dir=rtl] #histBack{transform:scaleX(-1)}
 #hist .hd{gap:4px}
 #hist .hd h2{flex:1;min-width:0;overflow-wrap:anywhere}
 #hist .tabs{display:flex;gap:2px;padding:3px;border-radius:10px;background:var(--btn);margin-bottom:10px}
@@ -685,7 +684,7 @@ function nextPhase(f){
   const ph=f.mv.ph;
   if(f.ph>=ph.length){endMove(f);return;}
   const isRec=f.ph===ph.length-1&&!ph[f.ph][3];
-  if(isRec&&MS&&f.mv.hit&&f.result==='whiff')MS.f[f.i].whiffs++;
+  if(isRec&&MS&&phase==='fight'&&f.mv.hit&&f.result==='whiff')MS.f[f.i].whiffs++;
   if(isRec&&f.chain.length&&(f.result==='hit'||(f.result==='block'&&rnd()<.45))){startMove(f,f.chain.shift());return;}
   const p=ph[f.ph],o=p[3]||{};f.k=p[2];
   if(o.act)sfx('swish');
@@ -1239,9 +1238,10 @@ function msWeapon(f,k){if(MS){const w=MS.f[f.i].weapons;w[k]=(w[k]||0)+1;}}
 function msHit(a,d,h,lost,src,blk,ctr,kd){
   if(!MS)return;const s=MS.f[a.i],w=h.item&&h.item.kind;
   s.dmg+=lost;MS.min[d.i]=Math.min(MS.min[d.i],d.hp/d.maxHp);
+  if(w)s.wDmg[w]=r2((s.wDmg[w]||0)+lost);
   if(blk){s.blocked++;return;}
   s.hits++;s.combo=Math.max(s.combo,a.combo);if(ctr)s.counters++;if(kd)s.kd++;
-  if(w){s.wHits[w]=(s.wHits[w]||0)+1;s.wDmg[w]=r2((s.wDmg[w]||0)+lost);}
+  if(w)s.wHits[w]=(s.wHits[w]||0)+1;
   if(d.hp<=0)MS.fin={by:a.i,kind:w?'weapon':(src==='star'||src==='tok')?'special':'move',move:w?null:src,item:w||null,counter:!!ctr};
 }
 function msRound(w){
@@ -1253,9 +1253,26 @@ function msSave(w){
   if(!MS)return;
   const m={id:MS.ts.toString(36)+'-'+(HSEQ++),ts:MS.ts,mode:MS.mode,winner:w.i,score:wins.slice(),dur:r2(MS.rounds.reduce((a,r)=>a+r.dur,0)),rounds:MS.rounds,f:MS.f.map(f=>({...f,dmg:r2(f.dmg)}))};
   MS=null;
-  const all=histLoad();all.unshift(m);histStore(all);histRow();if(!histEl.hidden)histRender();
+  try{
+    const H=histRead();if(!H.ok)return;
+    H.m.unshift(m);histStore(H.m);histRow();
+    if(!histEl.hidden){const ae=document.activeElement,id=ae&&ae.id,rid=ae&&ae.dataset&&ae.dataset.id;histRender();if(ae&&!ae.isConnected){const n=(id&&$(id))||(rid&&histEl.querySelector(`.hm[data-id="${CSS.escape(rid)}"]`))||$('histBack');n.focus();}}
+  }catch(e){console.warn('match history not saved',e);}
 }
-function histLoad(){try{const o=JSON.parse(localStorage.getItem(HKEY)||'null');return o&&o.v===HVER&&Array.isArray(o.m)?o.m.filter(m=>m&&Array.isArray(m.f)&&m.f.length===2&&Array.isArray(m.rounds)):[];}catch(e){return[];}}
+const isN=v=>typeof v==='number'&&Number.isFinite(v),isObj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+const SIDE=v=>v===0||v===1,FNUM=['maxHp','dmg','hits','blocked','whiffs','combo','specials','kd','counters'];
+function histValid(m){
+  return isObj(m)&&typeof m.id==='string'&&isN(m.ts)&&isN(m.dur)&&SIDE(m.winner)&&Array.isArray(m.score)&&m.score.length===2&&m.score.every(Number.isInteger)
+    &&Array.isArray(m.rounds)&&m.rounds.length>0&&m.rounds.every(r=>isObj(r)&&SIDE(r.w)&&isN(r.dur)&&Array.isArray(r.hp)&&r.hp.length===2&&r.hp.every(isN)&&Array.isArray(r.min)&&r.min.length===2&&r.min.every(isN))
+    &&Array.isArray(m.f)&&m.f.length===2&&m.f.every(f=>isObj(f)&&['key','model','name','vendor','style'].every(k=>typeof f[k]==='string')&&FNUM.every(k=>isN(f[k]))&&['weapons','wHits','wDmg'].every(k=>isObj(f[k])&&Object.values(f[k]).every(isN)));
+}
+function histRead(){
+  let raw=null;try{raw=localStorage.getItem(HKEY);}catch(e){return{ok:false,m:[]};}
+  if(raw==null)return{ok:true,m:[]};
+  try{const o=JSON.parse(raw);if(isObj(o)&&o.v===HVER&&Array.isArray(o.m))return{ok:true,m:o.m.filter(histValid)};}catch(e){}
+  return{ok:false,m:[]};
+}
+function histLoad(){return histRead().m;}
 function histStore(all){
   all.length=Math.min(all.length,HCAP);
   for(let n=all.length;n>0;n=n>>1){try{localStorage.setItem(HKEY,JSON.stringify({v:HVER,m:all.slice(0,n)}));return true;}catch(e){}}
@@ -1298,24 +1315,24 @@ function histOpen(){cfgMain.hidden=true;histEl.hidden=false;cfg.classList.add('w
 function histClose(focus){histEl.hidden=true;cfgMain.hidden=false;cfg.classList.remove('wide');cfg.setAttribute('aria-labelledby','cfgT');HV.sel=null;HV.confirm=false;if(focus)$('histBtn').focus();}
 function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
 function histRender(){
-  const M=histLoad(),body=$('histBody'),acts=$('histActs');body.innerHTML='';acts.innerHTML='';
+  const H=histRead(),M=H.m,body=$('histBody'),acts=$('histActs');body.innerHTML='';acts.innerHTML='';
   $('tabR').setAttribute('aria-selected',String(HV.tab==='recent'));$('tabS').setAttribute('aria-selected',String(HV.tab==='stats'));
-  $('tabR').tabIndex=HV.tab==='recent'?0:-1;$('tabS').tabIndex=HV.tab==='stats'?0:-1;
-  if(!M.length){body.append(el('div','empty',esc(t('hist.empty'))));return;}
+  $('tabR').tabIndex=HV.tab==='recent'?0:-1;$('tabS').tabIndex=HV.tab==='stats'?0:-1;body.setAttribute('aria-labelledby',HV.tab==='recent'?'tabR':'tabS');
   const m=HV.sel&&M.find(x=>x.id===HV.sel);
-  if(HV.tab==='recent'&&m)histDetail(body,m);
+  if(!M.length){body.append(el('div','empty',esc(t('hist.empty'))));if(H.ok)return;}
+  else if(HV.tab==='recent'&&m)histDetail(body,m);
   else if(HV.tab==='recent')histList(body,M);
   else histStatsView(body,M);
   if(m&&HV.tab==='recent')return;
   if(HV.confirm){
-    acts.append(el('p','',esc(t('hist.clear_q',{n:M.length}))));
+    acts.append(el('p','',esc(t('hist.clear_q',{n:M.length||'?'}))));
     const y=el('button','dz',esc(t('hist.clear_yes'))),n=el('button','',esc(t('hist.cancel')));y.id='histYes';
     y.onclick=()=>{try{localStorage.removeItem(HKEY);}catch(e){}HV.confirm=false;HV.sel=null;histRow();histRender();$('histBack').focus();};
     n.onclick=()=>{HV.confirm=false;histRender();$('histClear').focus();};acts.append(y,n);
   }else{
     const ex=el('button','',esc(t('hist.export'))),cl=el('button','',esc(t('hist.clear')));ex.id='histExport';cl.id='histClear';
     ex.onclick=()=>{const b=new Blob([JSON.stringify({v:HVER,exported:new Date().toISOString(),matches:histLoad()},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dock-brawl-history.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
-    cl.onclick=()=>{HV.confirm=true;histRender();$('histYes').focus();};acts.append(ex,cl);
+    cl.onclick=()=>{HV.confirm=true;histRender();$('histYes').focus();};if(M.length)acts.append(ex);acts.append(cl);
   }
 }
 function histList(body,M){

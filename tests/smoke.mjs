@@ -101,6 +101,7 @@ try {
 
   await checkLanguages(page);
   await checkHistoryCapAndClear(page);
+  await checkHistoryRobustness(page);
   await checkAnalytics();
 } catch (e) {
   failed = true;
@@ -177,6 +178,34 @@ async function checkHistoryCapAndClear(page) {
   console.log('history clear asks first, then empties and shows the empty state');
 }
 
+async function checkHistoryRobustness(page) {
+  const play = async label => { await page.evaluate(() => { openSel(); selEl.classList.remove('on'); goHome('intro'); }); await runMatch(page, label); };
+  for (const [label, raw] of [['corrupt JSON', '{"v":1,"m":[oops'], ['newer version', JSON.stringify({ v: 99, m: [{ id: 'future' }] })]]) {
+    await page.evaluate(r => localStorage.setItem(HKEY, r), raw);
+    await play(`match over ${label} history`);
+    const kept = await page.evaluate(() => localStorage.getItem(HKEY));
+    if (kept !== raw) throw new Error(`${label} history was overwritten: ${String(kept).slice(0, 80)}`);
+    const ui = await page.evaluate(() => { cfgOpen(); histOpen(); const r = [!!$('histBody').querySelector('.empty'), !!$('histClear')]; cfgClose(); return r; });
+    if (!ui[0] || !ui[1]) throw new Error(`${label} history: empty state ${ui[0]}, clear button ${ui[1]}`);
+    console.log(`${label} history kept untouched by the next match`);
+  }
+  await page.evaluate(() => localStorage.removeItem(HKEY));
+  await play('match to seed history');
+  await page.evaluate(() => { const M = histLoad(); M.push({ ...M[0], id: 'broken', f: [{ name: 'x' }, M[0].f[1]] }); localStorage.setItem(HKEY, JSON.stringify({ v: HVER, m: M })); cfgOpen(); histOpen(); });
+  await page.evaluate(() => { openSel(); selEl.classList.remove('on'); goHome('intro'); cfgOpen(); histOpen(); });
+  await runMatch(page, 'match with a malformed entry and history open');
+  const r = await page.evaluate(() => [histLoad().map(m => m.id).includes('broken'), histLoad().length, document.querySelectorAll('#histBody .hm').length]);
+  if (r[0] || r[1] !== 2 || r[2] !== 2) throw new Error(`malformed entry handling: shown ${r[0]}, valid ${r[1]}, rows ${r[2]}`);
+  await page.evaluate(() => cfgClose());
+  assertClean('history robustness');
+  console.log('malformed entries are skipped and do not break the match end');
+}
+
+async function checkRtlChevrons(page) {
+  const r = await page.evaluate(() => { cfgOpen(); histOpen(); const v = [getComputedStyle($('histBack')).transform, getComputedStyle(document.querySelector('#histBtn .chev')).transform]; cfgClose(); return v; });
+  if (r.some(v => v !== 'none')) throw new Error(`history chevrons are transformed in RTL (${r.join(', ')}); bidi mirroring already flips them`);
+}
+
 function assertClean(stage) {
   if (problems.length) throw new Error(`${stage}: ${problems.join('; ')}`);
 }
@@ -250,6 +279,7 @@ async function checkLanguages(page) {
     await page.waitForFunction(c => LANG === c, code);
     await page.evaluate(() => { openSel(); renderFoot(); selEl.classList.remove('on'); goHome('intro'); });
     await runMatch(page, `match in ${code}`);
+    if (['ar', 'fa', 'he', 'ur'].includes(code.split('-')[0])) await checkRtlChevrons(page);
     await page.evaluate(() => {
       cfgOpen(); histOpen();
       $('histBody').querySelector('.hm').click();
