@@ -58,12 +58,15 @@ try {
     hud = () => {};
   });
 
+  if (await histCount(page) !== 0) throw new Error('history should start empty');
   await page.click('.modes button[data-m="fair"]');
   await page.click('#go');
   await runMatch(page, 'match 1: fair fight, default picks');
+  await checkHistory(page, 1);
 
   await page.click('#btn');
   await runMatch(page, 'match 2: rematch');
+  await checkHistory(page, 2);
 
   await page.click('#btn2');
   await page.evaluate(n => ff(n), 60 * 4);
@@ -92,8 +95,13 @@ try {
   if (chosen[0] !== 'bench' || !chosen[1][0] || !chosen[1][1]) throw new Error(`selection failed: ${JSON.stringify(chosen)}`);
   await page.click('#go');
   await runMatch(page, 'match 3: benchmark mode, new picks');
+  await checkHistory(page, 3);
+  const top = await page.evaluate(() => { const m = histLoad()[0]; return [m.mode, m.f.map(f => f.key)]; });
+  if (top[0] !== 'bench' || top[1].join() !== chosen[1].join()) throw new Error(`latest history entry is ${JSON.stringify(top)}, expected bench ${chosen[1]}`);
 
   await checkLanguages(page);
+  await checkHistoryCapAndClear(page);
+  await checkHistoryRobustness(page);
   await checkAnalytics();
 } catch (e) {
   failed = true;
@@ -109,6 +117,94 @@ if (problems.length) {
 }
 if (failed) process.exit(1);
 console.log('smoke test passed');
+
+function histCount(page) {
+  return page.evaluate(() => histLoad().length);
+}
+
+async function checkHistory(page, want) {
+  const r = await page.evaluate(() => {
+    const out = [], M = histLoad();
+    for (const m of M) {
+      const id = m.id, w = m.winner, R = m.rounds;
+      if (![0, 1].includes(w)) out.push(`${id}: winner ${w}`);
+      if (m.score[w] !== 2 || m.score[1 - w] > 1) out.push(`${id}: score ${m.score} with winner ${w}`);
+      if (R.length !== m.score[0] + m.score[1]) out.push(`${id}: ${R.length} rounds for score ${m.score}`);
+      for (const i of [0, 1]) if (R.filter(r => r.w === i).length !== m.score[i]) out.push(`${id}: round winners disagree with score for side ${i}`);
+      if (R[R.length - 1].w !== w) out.push(`${id}: last round won by ${R[R.length - 1].w}, match by ${w}`);
+      R.forEach((r, n) => {
+        if (!r.fin || r.fin.by !== r.w) out.push(`${id}: round ${n + 1} finisher ${JSON.stringify(r.fin)} vs winner ${r.w}`);
+        if (r.hp[1 - r.w] !== 0) out.push(`${id}: round ${n + 1} loser has ${r.hp[1 - r.w]} HP`);
+        if (!(r.hp[r.w] > 0)) out.push(`${id}: round ${n + 1} winner has ${r.hp[r.w]} HP`);
+        if (!(r.dur > 0 && r.dur < 600)) out.push(`${id}: round ${n + 1} lasted ${r.dur}s`);
+      });
+      if (Math.abs(m.dur - R.reduce((a, r) => a + r.dur, 0)) > 0.05) out.push(`${id}: duration ${m.dur} != sum of rounds`);
+      m.f.forEach((f, i) => {
+        const lost = R.reduce((a, r) => a + (m.f[1 - i].maxHp - r.hp[1 - i]), 0);
+        if (Math.abs(lost - f.dmg) > 0.05) out.push(`${id}: side ${i} dealt ${f.dmg} but opponent lost ${lost.toFixed(2)} HP`);
+        for (const k of ['hits', 'blocked', 'whiffs', 'combo', 'specials', 'kd', 'counters']) if (!Number.isInteger(f[k]) || f[k] < 0) out.push(`${id}: side ${i} ${k}=${f[k]}`);
+        if (f.hits < 1 || f.combo > f.hits || f.counters > f.hits) out.push(`${id}: side ${i} hits ${f.hits} combo ${f.combo} counters ${f.counters}`);
+        const wh = Object.values(f.wHits).reduce((a, b) => a + b, 0);
+        if (wh > f.hits) out.push(`${id}: side ${i} weapon hits ${wh} > hits ${f.hits}`);
+        for (const k of [...Object.keys(f.weapons), ...Object.keys(f.wHits)]) if (!WKINDS.includes(k)) out.push(`${id}: unknown weapon ${k}`);
+        if (!f.name || !f.key || !f.vendor || !['defensive', 'aggressive', 'bench'].includes(f.style)) out.push(`${id}: side ${i} identity ${JSON.stringify([f.name, f.key, f.vendor, f.style])}`);
+      });
+      if ((m.mode === 'bench') !== (m.f[0].style === 'bench')) out.push(`${id}: mode ${m.mode} but style ${m.f[0].style}`);
+    }
+    return { n: M.length, out };
+  });
+  if (r.n !== want) throw new Error(`history has ${r.n} entries, expected ${want}`);
+  if (r.out.length) throw new Error(`history entries look wrong:\n  ${r.out.join('\n  ')}`);
+  console.log(`history OK: ${r.n} entries`);
+}
+
+async function checkHistoryCapAndClear(page) {
+  const n0 = await histCount(page);
+  await page.evaluate(() => { const M = histLoad(), a = []; for (let i = 0; i < 205; i++) a.push({ ...M[i % M.length], id: 'fake' + i }); localStorage.setItem(HKEY, JSON.stringify({ v: HVER, m: a })); });
+  await page.evaluate(() => { openSel(); selEl.classList.remove('on'); goHome('intro'); });
+  await runMatch(page, 'match with a full history');
+  const capped = await page.evaluate(() => { const M = histLoad(); return [M.length, M[0].id.startsWith('fake')]; });
+  if (capped[0] !== 200 || capped[1]) throw new Error(`history cap failed: ${capped[0]} entries, newest is fake: ${capped[1]}`);
+  console.log(`history capped at 200 (had ${n0} real + 205 injected)`);
+  await page.evaluate(() => cfgOpen());
+  await page.click('#histBtn');
+  await page.click('#histClear');
+  if (await histCount(page) !== 200) throw new Error('clear history deleted without confirmation');
+  await page.click('#histYes');
+  const after = await page.evaluate(() => [histLoad().length, !!document.querySelector('#histBody .empty')]);
+  if (after[0] !== 0 || !after[1]) throw new Error(`clear history left ${after[0]} entries, empty state shown: ${after[1]}`);
+  await page.evaluate(() => cfgClose());
+  assertClean('history cap and clear');
+  console.log('history clear asks first, then empties and shows the empty state');
+}
+
+async function checkHistoryRobustness(page) {
+  const play = async label => { await page.evaluate(() => { openSel(); selEl.classList.remove('on'); goHome('intro'); }); await runMatch(page, label); };
+  for (const [label, raw] of [['corrupt JSON', '{"v":1,"m":[oops'], ['newer version', JSON.stringify({ v: 99, m: [{ id: 'future' }] })]]) {
+    await page.evaluate(r => localStorage.setItem(HKEY, r), raw);
+    await play(`match over ${label} history`);
+    const kept = await page.evaluate(() => localStorage.getItem(HKEY));
+    if (kept !== raw) throw new Error(`${label} history was overwritten: ${String(kept).slice(0, 80)}`);
+    const ui = await page.evaluate(() => { cfgOpen(); histOpen(); const r = [!!$('histBody').querySelector('.empty'), !!$('histClear')]; cfgClose(); return r; });
+    if (!ui[0] || !ui[1]) throw new Error(`${label} history: empty state ${ui[0]}, clear button ${ui[1]}`);
+    console.log(`${label} history kept untouched by the next match`);
+  }
+  await page.evaluate(() => localStorage.removeItem(HKEY));
+  await play('match to seed history');
+  await page.evaluate(() => { const M = histLoad(); M.push({ ...M[0], id: 'broken', f: [{ name: 'x' }, M[0].f[1]] }); localStorage.setItem(HKEY, JSON.stringify({ v: HVER, m: M })); cfgOpen(); histOpen(); });
+  await page.evaluate(() => { openSel(); selEl.classList.remove('on'); goHome('intro'); cfgOpen(); histOpen(); });
+  await runMatch(page, 'match with a malformed entry and history open');
+  const r = await page.evaluate(() => [histLoad().map(m => m.id).includes('broken'), histLoad().length, document.querySelectorAll('#histBody .hm').length]);
+  if (r[0] || r[1] !== 2 || r[2] !== 2) throw new Error(`malformed entry handling: shown ${r[0]}, valid ${r[1]}, rows ${r[2]}`);
+  await page.evaluate(() => cfgClose());
+  assertClean('history robustness');
+  console.log('malformed entries are skipped and do not break the match end');
+}
+
+async function checkRtlChevrons(page) {
+  const r = await page.evaluate(() => { cfgOpen(); histOpen(); const v = [getComputedStyle($('histBack')).transform, getComputedStyle(document.querySelector('#histBtn .chev')).transform]; cfgClose(); return v; });
+  if (r.some(v => v !== 'none')) throw new Error(`history chevrons are transformed in RTL (${r.join(', ')}); bidi mirroring already flips them`);
+}
 
 function assertClean(stage) {
   if (problems.length) throw new Error(`${stage}: ${problems.join('; ')}`);
@@ -183,6 +279,14 @@ async function checkLanguages(page) {
     await page.waitForFunction(c => LANG === c, code);
     await page.evaluate(() => { openSel(); renderFoot(); selEl.classList.remove('on'); goHome('intro'); });
     await runMatch(page, `match in ${code}`);
+    if (['ar', 'fa', 'he', 'ur'].includes(code.split('-')[0])) await checkRtlChevrons(page);
+    await page.evaluate(() => {
+      cfgOpen(); histOpen();
+      $('histBody').querySelector('.hm').click();
+      $('tabS').click(); $('tabR').click();
+      $('histClear').click(); $('histBody').parentElement.querySelector('#histActs button:last-child').click();
+      cfgClose();
+    });
   }
   const miss = await page.evaluate(() => [...window.__i18nMiss]);
   if (miss.length) throw new Error(`strings fell back to English: ${miss.join(', ')}`);
@@ -199,6 +303,12 @@ async function checkLanguages(page) {
       for (const q of sel) document.querySelectorAll(q).forEach(e => { if (e.scrollWidth > e.clientWidth + 1) out.push(`${q} "${e.textContent.trim().slice(0, 40)}" ${e.scrollWidth}>${e.clientWidth}`); });
       const r = $('cfg').getBoundingClientRect();
       if (r.left < 0 || r.right > innerWidth) out.push(`settings panel off screen ${Math.round(r.left)}..${Math.round(r.right)}`);
+      const hsel = ['#cfg', '#hist .hd', '#hist .tabs button', '#hist .local', '#hist .acts button', '#hist .acts p', '.hm', '.hm small', '.vsx', '.vf', '.stt .lb', '.stt .v', '.rl', '.bdg span', '.kpi div', '.sec', '.fact', '.h2h', '.wr', '.wr small', '#hist .bk2'];
+      const chk = view => { for (const q of hsel) document.querySelectorAll(q).forEach(e => { if (e.offsetParent && e.scrollWidth > e.clientWidth + 1) out.push(`${view} ${q} "${e.textContent.trim().slice(0, 40)}" ${e.scrollWidth}>${e.clientWidth}`); }); const b = $('cfg').getBoundingClientRect(); if (b.left < 0 || b.right > innerWidth) out.push(`${view}: panel off screen`); };
+      histOpen(); chk('history list');
+      $('histBody').querySelector('.hm').click(); chk('history detail');
+      $('tabS').click(); chk('history stats');
+      $('tabR').click(); $('histClear').click(); chk('clear confirm');
       cfgClose(); selEl.classList.remove('on');
       return out;
     });
