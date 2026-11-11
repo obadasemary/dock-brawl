@@ -1,0 +1,13 @@
+{
+  "name": "dock-brawl",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:roster && npm run test:smoke",
+    "test:roster": "node tests/validate-roster.mjs",
+    "test:smoke": "node tests/smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.0"
+  }
+}

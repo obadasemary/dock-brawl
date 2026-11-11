@@ -30,6 +30,16 @@ python3 -m http.server 8765 -d public
 
 Then open http://localhost:8765.
 
+## Tests
+
+```bash
+npm ci
+npx playwright install chromium
+npm test
+```
+
+`npm run test:roster` checks that `public/roster.json` parses, that every model and effort has the fields the page reads, that each score is a number in a sane range with a source URL and date, and that `aaOrder` only names real entries. `npm run test:smoke` serves `public/` on a random port, opens the page in headless Chromium, checks every fighter's derived stats are in range, then fast-forwards three full matches with `ff()`: a fair fight, a rematch, and a new pick in Benchmark mode made through the character-select screen. It fails on any console or page error, or if a non-fight phase lasts more than 8 simulated seconds. GitHub Actions runs both on every pull request and on pushes to `main` (`.github/workflows/ci.yml`).
+
 ## Deploy
 
 Hosted on Cloudflare Workers as static assets (config in `wrangler.jsonc`):
@@ -37,6 +47,8 @@ Hosted on Cloudflare Workers as static assets (config in `wrangler.jsonc`):
 ```bash
 npx wrangler deploy
 ```
+
+CI also deploys on every push to `main` once the tests pass, but only when the repository has a `CLOUDFLARE_API_TOKEN` secret (with `CLOUDFLARE_ACCOUNT_ID`). Without the token the deploy job skips.
 
 ## Notes
 

@@ -1,0 +1,124 @@
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+
+const PUBLIC = fileURLToPath(new URL('../public/', import.meta.url));
+const TYPES = { '.html': 'text/html', '.json': 'application/json', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const STUCK_LIMIT = 8;
+const MATCH_LIMIT = 600;
+
+const server = createServer(async (req, res) => {
+  const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
+  const file = join(PUBLIC, path.endsWith('/') ? `${path}index.html` : path);
+  try {
+    const body = await readFile(file);
+    res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream' });
+    res.end(body);
+  } catch {
+    res.writeHead(404);
+    res.end();
+  }
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const url = `http://127.0.0.1:${server.address().port}/`;
+
+const problems = [];
+const browser = await chromium.launch();
+let failed = false;
+try {
+  const page = await browser.newPage();
+  page.on('console', m => { if (m.type() === 'error') problems.push(`console error: ${m.text()}`); });
+  page.on('pageerror', e => problems.push(`page error: ${e.message}`));
+  page.on('requestfailed', r => problems.push(`request failed: ${r.url()} ${r.failure()?.errorText}`));
+  page.on('response', r => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico')) problems.push(`HTTP ${r.status()}: ${r.url()}`); });
+
+  await page.goto(url, { waitUntil: 'load' });
+  await page.waitForFunction(() => phase === 'select' && ENTRIES.length > 0, null, { timeout: 15000 });
+  await page.waitForTimeout(500);
+  assertClean('page load and live select screen');
+
+  const statProblems = await page.evaluate(() => {
+    const R = { power: [0, 1], maxHp: [92, 108], dmgM: [0.92, 1.08], skill: [0.44, 0.58], aggr: [0.58, 0.76], meterM: [0.9, 1.1], spd: [0.9, 1.1] };
+    const out = [];
+    for (const e of ENTRIES) for (const [k, [lo, hi]] of Object.entries(R)) {
+      const v = e.stats[k];
+      if (typeof v !== 'number' || !Number.isFinite(v) || v < lo - 1e-9 || v > hi + 1e-9) out.push(`${e.key}.${k}=${v} outside ${lo}..${hi}`);
+    }
+    return out;
+  });
+  if (statProblems.length) throw new Error(`derived stats out of range:\n  ${statProblems.join('\n  ')}`);
+  console.log(`stats OK for ${await page.evaluate(() => ENTRIES.length)} entries`);
+
+  await page.evaluate(() => {
+    window.requestAnimationFrame = () => 0;
+    render = () => {};
+    hud = () => {};
+  });
+
+  await page.click('.modes button[data-m="fair"]');
+  await page.click('#go');
+  await runMatch(page, 'match 1: fair fight, default picks');
+
+  await page.click('#btn');
+  await runMatch(page, 'match 2: rematch');
+
+  await page.click('#btn2');
+  await page.evaluate(n => ff(n), 60 * 4);
+  const ph = await page.evaluate(() => phase);
+  if (ph !== 'select') throw new Error(`"Change fighters" should return to select, phase is ${ph}`);
+  await page.click('.modes button[data-m="bench"]');
+  const picks = page.locator('#grid .eff button:not([disabled])');
+  const n = await picks.count();
+  if (n < 2) throw new Error(`only ${n} selectable fighters`);
+  await page.click('#pk0');
+  await picks.nth(n - 1).click();
+  await picks.nth(0).click();
+  const chosen = await page.evaluate(() => [MODE, PICK.map(p => p && p.key)]);
+  console.log(`picked ${chosen[1].join(' vs ')} in ${chosen[0]} mode`);
+  if (chosen[0] !== 'bench' || !chosen[1][0] || !chosen[1][1]) throw new Error(`selection failed: ${JSON.stringify(chosen)}`);
+  await page.click('#go');
+  await runMatch(page, 'match 3: benchmark mode, new picks');
+} catch (e) {
+  failed = true;
+  console.error(`FAIL: ${e.message}`);
+} finally {
+  await browser.close();
+  server.close();
+}
+
+if (problems.length) {
+  failed = true;
+  console.error(`FAIL: ${problems.length} browser error(s):\n  ${problems.join('\n  ')}`);
+}
+if (failed) process.exit(1);
+console.log('smoke test passed');
+
+function assertClean(stage) {
+  if (problems.length) throw new Error(`${stage}: ${problems.join('; ')}`);
+}
+
+async function runMatch(page, label) {
+  const r = await page.evaluate(({ STUCK_LIMIT, MATCH_LIMIT }) => {
+    const idle = new Set(['fight', 'match', 'select']);
+    const seen = [];
+    let t = 0, since = 0, last = phase;
+    seen.push(last);
+    while (t < MATCH_LIMIT * 60) {
+      ff(1);
+      t++;
+      if (phase !== last) { last = phase; since = t; seen.push(phase); }
+      if (!idle.has(phase) && (t - since) / 60 > STUCK_LIMIT) return { ok: false, why: `stuck in "${phase}" for over ${STUCK_LIMIT}s`, seen, t };
+      if (phase === 'match') { ff(90); return { ok: true, seen, t, wins: [...wins], end: getComputedStyle(document.getElementById('end')).display }; }
+    }
+    return { ok: false, why: `no result after ${MATCH_LIMIT}s`, seen, t };
+  }, { STUCK_LIMIT, MATCH_LIMIT });
+  const path = r.seen.join(' > ');
+  if (!r.ok) throw new Error(`${label}: ${r.why} (${(r.t / 60).toFixed(1)}s simulated; ${path})`);
+  if (Math.max(...r.wins) !== 2) throw new Error(`${label}: reached match with wins ${r.wins}`);
+  if (r.end !== 'flex') throw new Error(`${label}: end buttons not shown`);
+  if (!r.seen.includes('fight')) throw new Error(`${label}: never reached fight (${path})`);
+  assertClean(label);
+  console.log(`${label}: ${r.wins.join('-')} in ${(r.t / 60).toFixed(1)}s simulated`);
+}
