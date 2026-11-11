@@ -1,7 +1,6 @@
 import copy
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -80,13 +79,13 @@ class RosterUpdateTest(unittest.TestCase):
             "NVIDIA": "nvidia",
             "LG AI Research": "lg",
             "Institute of Foundation Models": "ifm",
+            "MBZUAI Institute of Foundation Models": "ifm",
             "Reflection": "reflection",
             "Apodex": "apodex",
             "Cohere": "cohere",
             "IBM": "ibm",
         }
-        vendor_src = re.search(r"const VENDOR=\{(.*?)\n\};", self.html, re.S).group(1)
-        vendor_keys = set(re.findall(r"^\s*([a-z0-9]+):\{", vendor_src, re.M))
+        vendor_keys = ru.page_tables(self.html)[2]
         for name, key in cases.items():
             self.assertIn(key, vendor_keys)
             for variant in (name, name.lower(), name.upper(), f"  {name} "):

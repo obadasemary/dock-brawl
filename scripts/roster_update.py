@@ -61,6 +61,7 @@ VENDOR_BY_CREATOR = {
     "nvidia": "nvidia",
     "lg ai research": "lg",
     "institute of foundation models": "ifm",
+    "mbzuai institute of foundation models": "ifm",
     "reflection": "reflection",
     "apodex": "apodex",
     "cohere": "cohere",
