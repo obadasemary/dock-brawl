@@ -2,6 +2,7 @@ name: CI
 
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [main]
 
@@ -26,6 +27,8 @@ jobs:
       - run: npm ci
       - name: Validate roster.json
         run: npm run test:roster
+      - name: Roster updater unit tests
+        run: npm run test:updater
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Headless smoke test

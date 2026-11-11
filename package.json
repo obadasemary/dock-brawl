@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "npm run test:roster && npm run test:smoke",
+    "test": "npm run test:roster && npm run test:updater && npm run test:smoke",
     "test:roster": "node tests/validate-roster.mjs",
+    "test:updater": "python3 -m unittest discover -s tests -p 'test_*.py'",
     "test:smoke": "node tests/smoke.mjs"
   },
   "devDependencies": {
