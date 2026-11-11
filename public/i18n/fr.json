@@ -36,6 +36,7 @@
   "eff.default": "standard",
   "eff.high": "élevé",
   "eff.thinking": "réflexion",
+  "eff.reasoning": "raisonnement",
   "eff.xhigh": "très élevé",
   "eff.max": "max",
   "foot1": "Scores issus des fiches des modèles et de classements publics, consultés le {date}. Liste complète avec sources : {roster}.",

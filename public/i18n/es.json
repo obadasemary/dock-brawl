@@ -36,6 +36,7 @@
   "eff.default": "estándar",
   "eff.high": "alto",
   "eff.thinking": "pensando",
+  "eff.reasoning": "razonamiento",
   "eff.xhigh": "muy alto",
   "eff.max": "máximo",
   "foot1": "Resultados de las fichas de los modelos y de clasificaciones públicas, consultados el {date}. Lista completa con fuentes: {roster}.",

@@ -36,6 +36,7 @@
   "eff.default": "標準",
   "eff.high": "高",
   "eff.thinking": "思考",
+  "eff.reasoning": "推論",
   "eff.xhigh": "超高",
   "eff.max": "最大",
   "foot1": "スコアは各社のモデルカードと公開リーダーボードより（{date} 時点）。出典付きの全リスト：{roster}。",

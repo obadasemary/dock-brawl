@@ -36,6 +36,7 @@
   "eff.default": "standart",
   "eff.high": "yüksek",
   "eff.thinking": "düşünen",
+  "eff.reasoning": "akıl yürütmeli",
   "eff.xhigh": "çok yüksek",
   "eff.max": "maks",
   "foot1": "Puanlar, {date} tarihinde erişilen üretici model kartları ve herkese açık sıralamalardan alınmıştır. Kaynaklarıyla tam liste: {roster}.",

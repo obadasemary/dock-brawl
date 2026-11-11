@@ -36,6 +36,7 @@
   "eff.default": "tiêu chuẩn",
   "eff.high": "cao",
   "eff.thinking": "suy nghĩ",
+  "eff.reasoning": "suy luận",
   "eff.xhigh": "rất cao",
   "eff.max": "tối đa",
   "foot1": "Điểm số lấy từ thẻ mô hình của nhà cung cấp và bảng xếp hạng công khai, truy cập {date}. Danh sách đầy đủ kèm nguồn: {roster}.",

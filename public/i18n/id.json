@@ -36,6 +36,7 @@
   "eff.default": "standar",
   "eff.high": "tinggi",
   "eff.thinking": "berpikir",
+  "eff.reasoning": "penalaran",
   "eff.xhigh": "sangat tinggi",
   "eff.max": "maks",
   "foot1": "Skor dari kartu model vendor dan leaderboard publik, diakses {date}. Daftar lengkap beserta sumbernya: {roster}.",
