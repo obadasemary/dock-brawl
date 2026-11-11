@@ -484,6 +484,8 @@ const VENDOR={
   ifm:{label:'Institute of Foundation Models',bg:'#8A6D00',fg:'#fff',text:'IFM',col:'#F5E6B0',colB:'#6B5400',glow:'rgba(224,192,64,.85)',hue:'#E0C040',special:'tokens',sp:'sp.generic',vic:'G',lines:'generic'},
   reflection:{label:'Reflection',bg:'#195428',fg:'#fff',text:'Rf',col:'#CFE8D5',colB:'#123D1D',glow:'rgba(40,140,70,.85)',hue:'#4FB36A',special:'burst',sp:'sp.generic',vic:'C',lines:'generic'},
   apodex:{label:'Apodex',bg:'#0FD9D2',fg:'#04302E',text:'Ap',col:'#FFE8C2',colB:'#B36B00',glow:'rgba(255,179,71,.85)',hue:'#FFB347',special:'tokens',sp:'sp.generic',vic:'G',lines:'generic'},
+  cohere:{label:'Cohere',bg:'#D18EE2',fg:'#2A0F33',text:'Co',col:'#F3DDF8',colB:'#8A4A9C',glow:'rgba(209,142,226,.85)',hue:'#D18EE2',special:'burst',sp:'sp.generic',vic:'C',lines:'generic'},
+  ibm:{label:'IBM',bg:'#0F62FE',fg:'#fff',text:'IBM',col:'#D0E2FF',colB:'#0043CE',glow:'rgba(69,137,255,.9)',hue:'#4589FF',special:'tokens',sp:'sp.generic',vic:'G',lines:'generic'},
 };
 for(const v of Object.values(VENDOR))if(typeof v.path==='string')v.path=new Path2D(v.path);
 function vendorOf(k){
@@ -661,7 +663,7 @@ const STYLES=[{name:'style.defensive',skill:.58,aggr:.57},{name:'style.aggressiv
  * The Artificial Analysis Intelligence Index weighs 3x in power: it is the one score nearly every fighter/effort has.
  * Speed comes from the reasoning effort: more effort hits harder (via its higher scores) but thinks slower.
  */
-const BENCH={aai:{lo:10,hi:65,w:3,name:'Artificial Analysis Intelligence Index'},arena:{lo:1400,hi:1530,w:1,name:'LMArena text'},gpqa:{lo:88,hi:97,w:1,name:'GPQA Diamond'},swe:{lo:60,hi:85,w:1,name:'SWE-bench Verified'},hle:{lo:30,hi:55,w:1,name:"Humanity's Last Exam"},hleT:{lo:50,hi:78,w:1,name:"Humanity's Last Exam (tools)"},aaHle:{lo:5,hi:75,w:1,name:"Humanity's Last Exam (AA run)"},aime:{lo:70,hi:100,w:1,name:'AIME 2025'}};
+const BENCH={aai:{lo:0,hi:65,w:3,name:'Artificial Analysis Intelligence Index'},arena:{lo:1400,hi:1530,w:1,name:'LMArena text'},gpqa:{lo:88,hi:97,w:1,name:'GPQA Diamond'},swe:{lo:60,hi:85,w:1,name:'SWE-bench Verified'},hle:{lo:30,hi:55,w:1,name:"Humanity's Last Exam"},hleT:{lo:50,hi:78,w:1,name:"Humanity's Last Exam (tools)"},aaHle:{lo:5,hi:75,w:1,name:"Humanity's Last Exam (AA run)"},aime:{lo:70,hi:100,w:1,name:'AIME 2025'}};
 const EFFORT_SPD={'non-reasoning':.95,minimal:.96,none:.96,low:.98,medium:1,default:1,high:1.02,thinking:1.02,reasoning:1.02,xhigh:1.03,max:1.04};
 function statsFor(scores,effort){
   const n={};let sw=0,sv=0;

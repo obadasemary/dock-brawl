@@ -4,7 +4,7 @@
 
 AI model dock icons come alive and fight as stick figures, best of three rounds, in a mock macOS dock.
 
-- Pick two fighters from 45 current models and 96 model + reasoning-effort variants (Anthropic, OpenAI, Google, xAI, DeepSeek, Qwen, Moonshot, Mistral, Z.ai, Meta, MiniMax, Tencent, Xiaomi, Thinking Machines, InclusionAI, StepFun, Sapiens AI, Nanbeige, NVIDIA, LG AI Research, Institute of Foundation Models, Reflection, Apodex), listed strongest first in Artificial Analysis's Intelligence Index order. A search box filters the list by model or lab.
+- Pick two fighters from 52 current models and 106 model + reasoning-effort variants (Anthropic, OpenAI, Google, xAI, DeepSeek, Qwen, Moonshot, Mistral, Z.ai, Meta, MiniMax, Tencent, Xiaomi, Thinking Machines, InclusionAI, StepFun, Sapiens AI, Nanbeige, NVIDIA, LG AI Research, Institute of Foundation Models, Reflection, Apodex, Cohere, IBM), listed strongest first in Artificial Analysis's Intelligence Index order. A search box filters the list by model or lab.
 - Two modes. **Fair fight** gives both sides the same HP and damage. **Benchmark mode** derives each fighter's stats from published benchmark scores, so stronger models really are stronger, though upsets still happen.
 - 7 moves (jab, cross, uppercut, front kick, roundhouse, sweep, flying kick), a dash, and a special each (a burst or a barrage, depending on the vendor).
 - Block, duck and jump defence, punishes, combos, juggles and knockdowns.
@@ -77,6 +77,6 @@ CI also deploys on every push to `main` once the tests pass, but only when the r
 
 ## Notes
 
-Fan parody, not affiliated with any of the companies shown. Logos are trademarks of their owners; the logo paths come from [Simple Icons](https://simpleicons.org) (the OpenAI path from an older release, since it has been removed). xAI, Tencent, Thinking Machines, InclusionAI, StepFun, Sapiens AI, Nanbeige, Institute of Foundation Models, Reflection and Apodex are shown as text tiles.
+Fan parody, not affiliated with any of the companies shown. Logos are trademarks of their owners; the logo paths come from [Simple Icons](https://simpleicons.org) (the OpenAI path from an older release, since it has been removed). xAI, Tencent, Thinking Machines, InclusionAI, StepFun, Sapiens AI, Nanbeige, Institute of Foundation Models, Reflection, Apodex, Cohere and IBM are shown as text tiles.
 
 On the live site only, `public/analytics.js` loads Cloudflare Web Analytics, which counts page views without cookies or any per-visitor identifier.
