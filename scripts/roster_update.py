@@ -66,6 +66,8 @@ EFFORT_ALIASES = {
 
 POWER_JUMP = 0.15
 SCORE_EPS = 0.1
+MAX_PAGES = 20
+DRIFT = (("aai", "artificial_analysis_intelligence_index", 1), ("aaHle", "hle", 100), ("gpqa", "gpqa_diamond", 100))
 
 
 def load_json(path):
@@ -163,11 +165,15 @@ def fetch_models(api_key, tier):
                 body = json.load(r)
         except urllib.error.HTTPError as err:
             raise SystemExit(f"Artificial Analysis API {err.code} for {url}: {err.read()[:300]!r}")
+        except (urllib.error.URLError, TimeoutError) as err:
+            raise SystemExit(f"Artificial Analysis API unreachable at {url}: {err}")
         rows.extend(body.get("data") or [])
         meta = {"tier": body.get("tier"), "intelligence_index_version": body.get("intelligence_index_version"), "endpoint": url}
         pg = body.get("pagination") or {}
-        if not pg.get("has_more") or page >= 20:
+        if not pg.get("has_more"):
             return rows, meta
+        if page >= MAX_PAGES:
+            raise SystemExit(f"Artificial Analysis API still has more pages after {MAX_PAGES}; refusing to diff a partial list")
         page += 1
 
 
@@ -211,6 +217,29 @@ def ignored(row, sync):
     ig = sync.get("ignore") or {}
     base = split_name(row["name"])[0]
     return row.get("id") in (ig.get("ids") or []) or row["name"] in (ig.get("names") or []) or base in (ig.get("names") or [])
+
+
+def drift(e, row, bench):
+    ev = row.get("evaluations") or {}
+    out = []
+    for key, field, scale in DRIFT:
+        old, raw = e["scores"].get(key), ev.get(field)
+        if not old or raw is None or key not in bench or "artificialanalysis.ai" not in old.get("src", ""):
+            continue
+        new = raw if scale == 1 else round(raw * scale, 1)
+        was = old.get("vRaw", old["v"])
+        if abs(was - new) <= SCORE_EPS:
+            continue
+        before = stats_for(e["scores"], bench)
+        after = stats_for({**e["scores"], key: {"v": new}}, bench)
+        out.append({"score": key, "old": was, "new": new,
+                    "dPower": (after["power"] - before["power"]) if before and after else None,
+                    "hp": (before["maxHp"], after["maxHp"]) if before and after else None})
+    return out
+
+
+def cell(text):
+    return str(text).replace("|", "\\|")
 
 
 def aa_vraw(entry):
@@ -259,10 +288,13 @@ def plan(roster, sync, rows, meta, today, html):
         if key in by_key and key not in claimed:
             matched[i] = key
             claimed.add(key)
+    for i, key in matched.items():
+        base_to_model.setdefault(split_name(rows[i]["name"])[0].lower(), key.split("@")[0])
     endpoint, version = meta.get("endpoint", API_BASE + "/free"), meta.get("intelligence_index_version")
 
-    report = {"variants": [], "models": [], "changed": [], "skipped": [], "overflow": [], "conflicts": [], "noScore": [], "idsLearned": 0}
-    new_models = {}
+    report = {"variants": [], "models": [], "changed": [], "overflow": [], "conflicts": [], "noScore": [],
+              "undated": [], "badEffort": [], "idsLearned": 0}
+    new_models, pending = {}, set()
 
     for i, row in enumerate(rows):
         name = row.get("name")
@@ -274,15 +306,8 @@ def plan(roster, sync, rows, meta, today, html):
             if aid and id_map.get(aid) != key:
                 id_map[aid] = key
                 report["idsLearned"] += 1
-            m, e = by_key[key]
-            old = e["scores"].get("aai")
-            new = (row.get("evaluations") or {}).get("artificial_analysis_intelligence_index")
-            if old and new is not None and abs(old.get("vRaw", old["v"]) - new) > SCORE_EPS:
-                before = stats_for(e["scores"], bench)
-                after = stats_for({**e["scores"], "aai": {"v": new}}, bench)
-                report["changed"].append({"key": key, "name": name, "old": old.get("vRaw", old["v"]), "new": new,
-                                          "dPower": (after["power"] - before["power"]) if before and after else None,
-                                          "hp": (before["maxHp"], after["maxHp"]) if before and after else None})
+            for d in drift(by_key[key][1], row, bench):
+                report["changed"].append({"key": key, "name": name, **d})
             continue
         if ignored(row, sync):
             continue
@@ -291,16 +316,23 @@ def plan(roster, sync, rows, meta, today, html):
         if not any(scores.values()):
             report["noScore"].append(name)
             continue
+        if effort not in known_efforts:
+            report["badEffort"].append({"name": name, "effort": effort})
+            continue
         mid = base_to_model.get(base.lower())
         if mid:
             k = f"{mid}@{effort}"
-            if k in by_key:
+            if k in by_key or k in pending:
                 report["conflicts"].append({"name": name, "key": k})
                 continue
+            pending.add(k)
             report["variants"].append({"model": models_by_id[mid], "row": row, "effort": effort, "label": label, "scores": scores})
             continue
         rel = row.get("release_date")
-        if rel and rel < sync.get("newModelsSince", "0000"):
+        if not rel:
+            report["undated"].append(name)
+            continue
+        if rel < sync.get("newModelsSince", "0000"):
             continue
         new_models.setdefault(base, []).append({"row": row, "effort": effort, "label": label, "scores": scores})
 
@@ -356,8 +388,6 @@ def plan(roster, sync, rows, meta, today, html):
         st = stats_for(v["scores"], bench)
         missing = [k for k, s in v["scores"].items() if s is None]
         entries.append({"key": key, "model": m, "v": v, "stats": st, "missing": missing})
-        if v["effort"] not in known_efforts:
-            review.append(f"`{key}`: effort label `{v['effort']}` (from AA's \"{v['row']['name']}\") is not in the page's `EFFORT_SPD`, so it gets speed 1.0.")
         siblings = [stats_for(e["scores"], bench) for e in v["model"]["efforts"]] if "model" in v else []
         siblings = [s for s in siblings if s]
         if st and siblings:
@@ -367,18 +397,20 @@ def plan(roster, sync, rows, meta, today, html):
     for nm in report["models"]:
         if not nm["vendorMapped"] or nm["vendor"] not in known_vendors:
             review.append(f"`{nm['id']}`: vendor `{nm['vendor']}` (AA creator \"{nm['creator']}\") has no icon in the page's `VENDOR` table, so it uses the generic initials placeholder. Add a free official mark (Simple Icons) or keep the placeholder.")
-        if not nm["released"]:
-            review.append(f"`{nm['id']}`: AA gives no release date; `released` is null.")
         review.append(f"`{nm['id']}`: no `documentedEfforts`; check the vendor's API docs for its effort levels.")
     for c in report["changed"]:
         if c["dPower"] is not None and abs(c["dPower"]) >= POWER_JUMP:
-            review.append(f"`{c['key']}`: AA now reports {c['new']} (was {c['old']}), a power change of {c['dPower']:+.2f}.")
+            review.append(f"`{c['key']}`: AA now reports {c['score']} {c['new']} (was {c['old']}), a power change of {c['dPower']:+.2f}.")
     for c in report["conflicts"]:
-        review.append(f"AA entry \"{c['name']}\" maps to `{c['key']}`, which already exists under another AA name (new snapshot or duplicate?). Not added.")
+        review.append(f"AA entry \"{cell(c['name'])}\" maps to `{c['key']}`, which already exists under another AA name (new snapshot or duplicate?). Not added.")
+    if report["badEffort"]:
+        review.append("Not added, effort label unknown to the page's `EFFORT_SPD`: " + ", ".join(f"\"{cell(b['name'])}\" (`{b['effort']}`)" for b in report["badEffort"]) + ".")
+    if report["undated"]:
+        review.append("Not added, AA gives no release date so `newModelsSince` can't be applied: " + ", ".join(f"\"{cell(n)}\"" for n in report["undated"][:10]) + (f" and {len(report['undated']) - 10} more" if len(report["undated"]) > 10 else "") + ". Add one by hand if it belongs.")
     if report["overflow"]:
         review.append(f"{len(report['overflow'])} more new model(s) were left out by `maxNewModels`: " + ", ".join(report["overflow"]) + ".")
 
-    changed = dump_roster(out) != dump_roster(roster) or dump_sync(sync_out) != dump_sync(sync)
+    changed = dump_roster(out) != dump_roster(roster)
     return {"roster": out, "sync": sync_out, "changed": changed, "entries": entries, "review": review, "report": report, "meta": meta, "bench": bench}
 
 
@@ -396,19 +428,19 @@ def pr_body(result, today):
             aai = s.get("aai")
             others = ", ".join(f"{k} {fmt(s[k]['v'])}" for k in s if k != "aai" and s[k]) or "none published here"
             hp = f"{e['stats']['maxHp']} / {e['stats']['power']:.2f}" if e["stats"] else "unplayable"
-            lines.append(f"| `{e['key']}` | {e['v']['row']['name']} | [{fmt(aai['v'])}]({aai['src']}) (raw {fmt(aai['vRaw'])}) | {others} | {hp} |" if aai else
-                         f"| `{e['key']}` | {e['v']['row']['name']} | — | {others} | {hp} |")
+            lines.append(f"| `{e['key']}` | {cell(e['v']['row']['name'])} | [{fmt(aai['v'])}]({aai['src']}) (raw {fmt(aai['vRaw'])}) | {others} | {hp} |" if aai else
+                         f"| `{e['key']}` | {cell(e['v']['row']['name'])} | — | {others} | {hp} |")
         lines.append("")
         missing = sorted({k for e in result["entries"] for k in e["missing"]})
         lines += [f"Left `null` (not published by this source): {', '.join(f'`{k}`' for k in missing)}. Vendor cards and LMArena are not checked by this job.", ""]
     if r["idsLearned"]:
-        lines += [f"Recorded {r['idsLearned']} Artificial Analysis model id(s) for existing entries in `scripts/aa-sync.json`, so later runs match by id instead of name.", ""]
+        lines += [f"Also records {r['idsLearned']} Artificial Analysis model id(s) for existing entries in `scripts/aa-sync.json`, so later runs match by id instead of name.", ""]
     if r["changed"]:
-        lines += ["## Changed scores on existing entries (not applied)", "", "| Entry | AA name | roster `vRaw` | AA now | HP | Δ power |", "| --- | --- | --- | --- | --- | --- |"]
+        lines += ["## Changed scores on existing entries (not applied)", "", "| Entry | AA name | Score | roster | AA now | HP | Δ power |", "| --- | --- | --- | --- | --- | --- | --- |"]
         for c in r["changed"]:
             hp = f"{c['hp'][0]} → {c['hp'][1]}" if c["hp"] else "—"
             dp = f"{c['dPower']:+.3f}" if c["dPower"] is not None else "—"
-            lines.append(f"| `{c['key']}` | {c['name']} | {fmt(c['old'])} | {fmt(c['new'])} | {hp} | {dp} |")
+            lines.append(f"| `{c['key']}` | {cell(c['name'])} | `{c['score']}` | {fmt(c['old'])} | {fmt(c['new'])} | {hp} | {dp} |")
         lines.append("")
     if result["review"]:
         lines += ["## Needs human review", ""] + [f"- {x}" for x in result["review"]] + [""]

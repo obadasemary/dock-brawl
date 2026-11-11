@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import roster_update as ru
 
 FIXTURE = os.path.join(HERE, "fixtures", "aa-free-models.json")
+BASELINE = os.path.join(HERE, "fixtures", "roster-baseline.json")
 TODAY = "2026-11-11"
 
 
@@ -25,7 +26,7 @@ def load(path):
 class RosterUpdateTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with open(ru.ROSTER, encoding="utf-8") as f:
+        with open(BASELINE, encoding="utf-8") as f:
             cls.raw = f.read()
         with open(ru.INDEX, encoding="utf-8") as f:
             cls.html = f.read()
@@ -46,6 +47,9 @@ class RosterUpdateTest(unittest.TestCase):
         return copy.deepcopy(self.real)
 
     def test_roster_round_trips_byte_for_byte(self):
+        with open(ru.ROSTER, encoding="utf-8") as f:
+            live = f.read()
+        self.assertEqual(ru.dump_roster(json.loads(live)), live)
         self.assertEqual(ru.dump_roster(json.loads(self.raw)), self.raw)
 
     def test_split_name(self):
@@ -118,7 +122,7 @@ class RosterUpdateTest(unittest.TestCase):
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp)
         roster_path, sync_path = os.path.join(tmp, "roster.json"), os.path.join(tmp, "aa-sync.json")
-        shutil.copy(ru.ROSTER, roster_path)
+        shutil.copy(BASELINE, roster_path)
         with open(sync_path, "w", encoding="utf-8") as f:
             f.write(ru.dump_sync(self.sync))
         fixture_path = os.path.join(tmp, "aa.json")
@@ -153,10 +157,63 @@ class RosterUpdateTest(unittest.TestCase):
         self.assertEqual(result["report"]["conflicts"], [])
         self.assertEqual(result["report"]["idsLearned"], len(rows))
 
+    def test_learning_ids_alone_is_not_a_change(self):
+        result = self.run_plan(self.real_rows())
+        self.assertEqual(result["report"]["idsLearned"], len(self.real))
+        self.assertFalse(result["changed"])
+
+    def test_undated_new_model_is_reported_not_added(self):
+        row = new_row("Legacy Undated 9", None, 40.0)
+        result = self.run_plan(self.real_rows() + [row])
+        self.assertEqual(result["entries"], [])
+        self.assertEqual(result["report"]["undated"], ["Legacy Undated 9"])
+        self.assertIn("Legacy Undated 9", ru.pr_body(result, TODAY))
+
+    def test_unknown_effort_label_is_reported_not_added(self):
+        rows = self.real_rows() + [new_row("GLM-5.3 (Preview)", "2026-11-12", 30.0), new_row("Fresh Model (Sep '25)", "2026-11-12", 30.0)]
+        result = self.run_plan(rows)
+        self.assertEqual(result["entries"], [])
+        self.assertEqual(sorted(b["effort"] for b in result["report"]["badEffort"]), ["preview", "sep-'25"])
+
+    def test_two_rows_for_one_pending_variant_add_it_once(self):
+        rows = self.real_rows() + [new_row("GLM-5.3 (Minimal)", "2026-11-12", 27.4), new_row("GLM-5.3 (Minimal, Default Fallback)", "2026-11-12", 27.1)]
+        result = self.run_plan(rows)
+        self.assertEqual([e["key"] for e in result["entries"]], ["glm-5-3@minimal"])
+        self.assertEqual(result["roster"]["aaOrder"].count("glm-5-3@minimal"), 1)
+        self.assertEqual([c["key"] for c in result["report"]["conflicts"]], ["glm-5-3@minimal"])
+
+    def test_new_variant_of_renamed_model_attaches_to_it(self):
+        rows = self.real_rows()
+        first = self.run_plan(rows)
+        for r in rows:
+            r["name"] = r["name"].replace("GLM-5.3", "GLM 5.3")
+        rows.append(new_row("GLM 5.3 (Minimal)", "2026-11-12", 27.4))
+        second = self.run_plan(rows, sync=first["sync"])
+        self.assertEqual([e["key"] for e in second["entries"]], ["glm-5-3@minimal"])
+
+    def test_pro_score_drift_is_reported(self):
+        rows = self.real_rows()
+        row = next(r for r in rows if r["name"] == "GLM-5.3 (Max)")
+        glm = next(m for m in self.roster["models"] if m["id"] == "glm-5-3")
+        hle = next(e for e in glm["efforts"] if e["effort"] == "max")["scores"]["aaHle"]
+        row["evaluations"]["hle"] = round(hle["v"] / 100 + 0.2, 4)
+        result = self.run_plan(rows)
+        self.assertEqual([(c["key"], c["score"]) for c in result["report"]["changed"]], [("glm-5-3@max", "aaHle")])
+
+    def test_pipe_in_a_name_is_escaped(self):
+        result = self.run_plan(self.real_rows() + [new_row("Pipe | Model (High)", "2026-11-12", 33.0)])
+        self.assertIn("Pipe \\| Model (High)", ru.pr_body(result, TODAY))
+
     def test_placeholder_icon_is_flagged(self):
         body = ru.pr_body(self.run_plan(self.all_rows), TODAY)
         self.assertIn("generic initials placeholder", body)
         self.assertIn("`glm-5-3@minimal`", body)
+
+
+def new_row(name, released, aai):
+    return {"id": f"new-{name}", "name": name, "slug": name.lower(), "release_date": released,
+            "model_creator": {"id": "fixture-labs", "name": "Fixture Labs"},
+            "evaluations": {"artificial_analysis_intelligence_index": aai}}
 
 
 def rows_from_roster(roster):
