@@ -144,9 +144,11 @@ def roster_aa_names(roster):
     for m in roster["models"]:
         for e in m["efforts"]:
             s = e["scores"].get("aai")
-            if not s:
-                continue
-            hit = re.search(r'"name":"([^"]+)"', s.get("quote", ""))
+            if s:
+                hit = re.search(r'"name":"([^"]+)"', s.get("quote", ""))
+            else:
+                quotes = [v.get("quote", "") for v in e["scores"].values() if v and "artificialanalysis.ai" in v.get("src", "")]
+                hit = next((h for h in (re.search(r'(?:"name":"|for ")([^"]+)"', q) for q in quotes) if h), None)
             if hit:
                 names[hit.group(1)] = f"{m['id']}@{e['effort']}"
     return names

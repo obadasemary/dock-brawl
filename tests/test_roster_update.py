@@ -52,6 +52,22 @@ class RosterUpdateTest(unittest.TestCase):
         self.assertEqual(ru.dump_roster(json.loads(live)), live)
         self.assertEqual(ru.dump_roster(json.loads(self.raw)), self.raw)
 
+    def test_variants_without_an_index_match_by_score_quote(self):
+        live = load(ru.ROSTER)
+        names = ru.roster_aa_names(live)
+        expected = {
+            "Gemma 4 31B (Non-reasoning)": "gemma-4-31b@non-reasoning",
+            "Mistral Small 4 (Non-reasoning)": "mistral-small-4@non-reasoning",
+            "gpt-oss-120b (Low)": "gpt-oss-120b@low",
+        }
+        for name, key in expected.items():
+            self.assertEqual(names.get(name), key)
+        rows = [{"id": f"aa-{key}", "name": name, "release_date": "2025-08-05",
+                 "evaluations": {"gpqa_diamond": 0.5, "hle": 0.05}} for name, key in expected.items()]
+        result = self.run_plan(rows, roster=live)
+        self.assertEqual(result["report"]["conflicts"], [])
+        self.assertEqual(sorted(c["key"] for c in result["report"]["changed"] if c["score"] == "gpqa"), sorted(expected.values()))
+
     def test_split_name(self):
         self.assertEqual(ru.split_name("Claude Opus 5.5 (Max, Default Fallback)"), ("Claude Opus 5.5", "max", "Max"))
         self.assertEqual(ru.split_name("GPT-6 Luna (Non-reasoning)")[:2], ("GPT-6 Luna", "non-reasoning"))
