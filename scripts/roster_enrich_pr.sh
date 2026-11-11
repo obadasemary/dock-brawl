@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO=${REPO:-obadasemary/dock-brawl}
+BRANCH=${BRANCH:-bot/roster-update}
+ROOT=${ROOT:-/Users/obada/Developer/dock-brawl}
+
+pr=$(gh pr list --repo "$REPO" --state open --label needs-enrichment --head "$BRANCH" --json number -q '.[0].number')
+if [ -z "$pr" ]; then
+  echo "No open PR labelled needs-enrichment; nothing to do."
+  exit 0
+fi
+
+T=$(mktemp -d)
+WT="$T/wt"
+cleanup() { git -C "$ROOT" worktree remove --force "$WT" 2>/dev/null || true; rm -rf "$T"; }
+trap cleanup EXIT
+
+git -C "$ROOT" fetch -q origin main "$BRANCH"
+git -C "$ROOT" worktree add -q --detach "$WT" "origin/$BRANCH"
+cd "$WT"
+git show origin/main:public/roster.json > "$T/base.json"
+
+if [ -n "${AA_HTML:-}" ]; then
+  src=(--aa-html "$AA_HTML")
+else
+  src=(--fetch)
+fi
+python3 scripts/roster_enrich.py enrich --roster public/roster.json --base "$T/base.json" "${src[@]}" --write --section "$T/section.md"
+node tests/validate-roster.mjs
+
+if ! git diff --quiet -- public/roster.json; then
+  git add public/roster.json
+  git commit -q -F - <<'EOF'
+Add AA leaderboard scores to the new roster entries
+
+Fills aaHle and gpqa for the entries this pull request adds, read
+from the public Artificial Analysis leaderboard page by
+scripts/roster_enrich_pr.sh. Entries already on main and scores
+marked manual are left alone.
+
+Roster-Stage: enrich
+EOF
+  git push -q origin "HEAD:refs/heads/$BRANCH"
+fi
+
+gh pr view "$pr" --repo "$REPO" --json body -q .body > "$T/body.md"
+python3 scripts/roster_enrich.py splice --body "$T/body.md" --section "$T/section.md" > "$T/new-body.md"
+gh label create enriched --repo "$REPO" --color 0E8A16 --description "Page scores added by the Mac routine" --force
+gh pr edit "$pr" --repo "$REPO" --body-file "$T/new-body.md" --add-label enriched --remove-label needs-enrichment
+echo "Enriched PR #$pr"

@@ -41,6 +41,7 @@
   "eff.max": "maks",
   "foot1": "Puanlar, {date} tarihinde erişilen üretici model kartları ve herkese açık sıralamalardan alınmıştır. Kaynaklarıyla tam liste: {roster}.",
   "foot2": "Hayran parodisi. Gösterilen hiçbir şirketle bağlantılı değildir. Logolar sahiplerinin ticari markalarıdır; simge yolları {si} kaynağındandır.",
+  "foot3": "Benchmark verileri: {aa}.",
   "fan_note": "Hayran parodisi. {vendors} ile bağlantılı değildir. Logolar sahiplerinin ticari markalarıdır.",
   "or_sep": " veya ",
   "roster_err": "roster.json yüklenemedi.",

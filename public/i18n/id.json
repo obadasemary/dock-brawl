@@ -41,6 +41,7 @@
   "eff.max": "maks",
   "foot1": "Skor dari kartu model vendor dan leaderboard publik, diakses {date}. Daftar lengkap beserta sumbernya: {roster}.",
   "foot2": "Parodi buatan penggemar. Tidak berafiliasi dengan perusahaan mana pun yang ditampilkan. Logo adalah merek dagang pemiliknya; jalur ikon dari {si}.",
+  "foot3": "Data benchmark: {aa}.",
   "fan_note": "Parodi buatan penggemar. Tidak berafiliasi dengan {vendors}. Logo adalah merek dagang pemiliknya.",
   "or_sep": " atau ",
   "roster_err": "Tidak dapat memuat roster.json.",

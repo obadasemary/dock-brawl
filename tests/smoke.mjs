@@ -438,8 +438,10 @@ async function checkLanguages(page) {
     const o = await page.evaluate(() => {
       openSel(); cfgOpen($('selGear'));
       const out = [];
-      const sel = ['#sel .wrap', '.modes', '.modes button', '#go', '#sel .sub', '.pk .lbl', '#cfg', '#cfg .ln', '#cfg .hd', '#cfg .themes button', '#cfg .hint', '#spd'];
+      const sel = ['#sel .wrap', '.modes', '.modes button', '#go', '#sel .sub', '.pk .lbl', '#cfg', '#cfg .ln', '#cfg .hd', '#cfg .themes button', '#cfg .hint', '#spd', '#foot'];
       for (const q of sel) document.querySelectorAll(q).forEach(e => { if (e.scrollWidth > e.clientWidth + 1) out.push(`${q} "${e.textContent.trim().slice(0, 40)}" ${e.scrollWidth}>${e.clientWidth}`); });
+      const aa = document.querySelector('#foot a[href="https://artificialanalysis.ai/"]');
+      if (!aa || !aa.offsetParent || aa.textContent !== 'Artificial Analysis') out.push('footer has no visible Artificial Analysis credit');
       const r = $('cfg').getBoundingClientRect();
       if (r.left < 0 || r.right > innerWidth) out.push(`settings panel off screen ${Math.round(r.left)}..${Math.round(r.right)}`);
       const hsel = ['#cfg', '#hist .hd', '#hist .tabs button', '#hist .local', '#hist .acts button', '#hist .acts p', '.hm', '.hm small', '.vsx', '.vf', '.stt .lb', '.stt .v', '.rl', '.bdg span', '.kpi div', '.sec', '.fact', '.h2h', '.wr', '.wr small', '#hist .bk2'];

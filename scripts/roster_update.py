@@ -322,8 +322,10 @@ def plan(roster, sync, rows, meta, today, html):
             if aid and id_map.get(aid) != key:
                 id_map[aid] = key
                 report["idsLearned"] += 1
+            api = None
             for d in drift(by_key[key][1], row, bench):
-                report["changed"].append({"key": key, "name": name, **d})
+                api = api or score_entries(row, today, endpoint, version, bench)
+                report["changed"].append({"key": key, "name": name, **d, "scoreObj": api[d["score"]]})
             continue
         if ignored(row, sync):
             continue
@@ -397,6 +399,12 @@ def plan(roster, sync, rows, meta, today, html):
             insert_order(out, key, v["scores"]["aai"]["vRaw"])
     sync_out["ids"] = dict(sorted(sync_out["ids"].items(), key=lambda kv: kv[1]))
 
+    import roster_enrich
+    api_entries = {}
+    for c in report["changed"]:
+        api_entries.setdefault(c["key"], {})[c["score"]] = c["scoreObj"]
+    out, api_changes = roster_enrich.merge(out, [{"tier": "api", "entries": api_entries}], bench)
+
     review = []
     entries = []
     for m, v in added:
@@ -414,9 +422,11 @@ def plan(roster, sync, rows, meta, today, html):
         if not nm["vendorMapped"] or nm["vendor"] not in known_vendors:
             review.append(f"`{nm['id']}`: vendor `{nm['vendor']}` (AA creator \"{nm['creator']}\") has no icon in the page's `VENDOR` table, so it uses the generic initials placeholder. Add a free official mark (Simple Icons) or keep the placeholder.")
         review.append(f"`{nm['id']}`: no `documentedEfforts`; check the vendor's API docs for its effort levels.")
-    for c in report["changed"]:
-        if c["dPower"] is not None and abs(c["dPower"]) >= POWER_JUMP:
-            review.append(f"`{c['key']}`: AA now reports {c['score']} {c['new']} (was {c['old']}), a power change of {c['dPower']:+.2f}.")
+    for c in api_changes:
+        if c.get("large"):
+            review.append(f"`{c['key']}`: AA now reports {c['field']} {c['new']} (was {c['old']}), a power change of {c['dPower']:+.2f}.")
+        if c["status"] == "kept-manual":
+            review.append(f"`{c['key']}`: AA now reports {c['field']} {c['new']}, but the roster value {c['old']} is marked manual and was kept.")
     for c in report["conflicts"]:
         review.append(f"AA entry \"{cell(c['name'])}\" maps to `{c['key']}`, which already exists under another AA name (new snapshot or duplicate?). Not added.")
     if report["badEffort"]:
@@ -427,7 +437,7 @@ def plan(roster, sync, rows, meta, today, html):
         review.append(f"{len(report['overflow'])} more new model(s) were left out by `maxNewModels`: " + ", ".join(report["overflow"]) + ".")
 
     changed = dump_roster(out) != dump_roster(roster)
-    return {"roster": out, "sync": sync_out, "changed": changed, "entries": entries, "review": review, "report": report, "meta": meta, "bench": bench}
+    return {"roster": out, "sync": sync_out, "changed": changed, "entries": entries, "review": review, "report": report, "meta": meta, "bench": bench, "apiChanges": api_changes}
 
 
 def fmt(v):
@@ -451,15 +461,13 @@ def pr_body(result, today):
         lines += [f"Left `null` (not published by this source): {', '.join(f'`{k}`' for k in missing)}. Vendor cards and LMArena are not checked by this job.", ""]
     if r["idsLearned"]:
         lines += [f"Also records {r['idsLearned']} Artificial Analysis model id(s) for existing entries in `scripts/aa-sync.json`, so later runs match by id instead of name.", ""]
-    if r["changed"]:
-        lines += ["## Changed scores on existing entries (not applied)", "", "| Entry | AA name | Score | roster | AA now | HP | Δ power |", "| --- | --- | --- | --- | --- | --- | --- |"]
-        for c in r["changed"]:
-            hp = f"{c['hp'][0]} → {c['hp'][1]}" if c["hp"] else "—"
-            dp = f"{c['dPower']:+.3f}" if c["dPower"] is not None else "—"
-            lines.append(f"| `{c['key']}` | {cell(c['name'])} | `{c['score']}` | {fmt(c['old'])} | {fmt(c['new'])} | {hp} | {dp} |")
-        lines.append("")
+    if result["apiChanges"]:
+        import roster_enrich
+        lines += ["## Changed scores on existing entries", "", "Applied from the API unless the roster value is marked `manual`.", "", roster_enrich.diff_markdown(result["apiChanges"]), ""]
     if result["review"]:
         lines += ["## Needs human review", ""] + [f"- {x}" for x in result["review"]] + [""]
+    if result["entries"] or result["apiChanges"]:
+        lines += ["Label `needs-enrichment`: the Mac routine (`scripts/roster_enrich_pr.sh`) adds AA leaderboard-page scores for the new entries and swaps the label for `enriched`.", ""]
     lines += ["To stop a model from being proposed again, add its AA name or id to `ignore` in `scripts/aa-sync.json`.",
               "", "Data: [Artificial Analysis](https://artificialanalysis.ai/). This PR was opened by `.github/workflows/roster-update.yml`; review and merge it by hand."]
     return "\n".join(lines) + "\n"

@@ -41,6 +41,7 @@
   "eff.max": "maks.",
   "foot1": "Wyniki z kart modeli producentów i publicznych rankingów, stan na {date}. Pełna lista ze źródłami: {roster}.",
   "foot2": "Parodia fanowska. Niepowiązana z żadną z pokazanych firm. Logotypy są znakami towarowymi ich właścicieli; ścieżki ikon z {si}.",
+  "foot3": "Dane benchmarków: {aa}.",
   "fan_note": "Parodia fanowska. Niepowiązana z {vendors}. Logotypy są znakami towarowymi ich właścicieli.",
   "or_sep": " lub ",
   "roster_err": "Nie udało się wczytać roster.json.",

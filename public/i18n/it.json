@@ -41,6 +41,7 @@
   "eff.max": "max",
   "foot1": "Punteggi dalle schede dei modelli dei produttori e dalle classifiche pubbliche, consultati il {date}. Elenco completo con le fonti: {roster}.",
   "foot2": "Parodia amatoriale. Non affiliata ad alcuna azienda mostrata. I loghi sono marchi dei rispettivi proprietari; tracciati delle icone da {si}.",
+  "foot3": "Dati dei benchmark: {aa}.",
   "fan_note": "Parodia amatoriale. Non affiliata a {vendors}. I loghi sono marchi dei rispettivi proprietari.",
   "or_sep": " o ",
   "roster_err": "Impossibile caricare roster.json.",

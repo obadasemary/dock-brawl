@@ -41,6 +41,7 @@
   "eff.max": "max",
   "foot1": "Werte aus Modellkarten der Anbieter und öffentlichen Bestenlisten, abgerufen am {date}. Vollständige Liste mit Quellen: {roster}.",
   "foot2": "Fan-Parodie. Keine Verbindung zu den gezeigten Unternehmen. Logos sind Marken ihrer jeweiligen Inhaber; Icon-Pfade von {si}.",
+  "foot3": "Benchmark-Daten: {aa}.",
   "fan_note": "Fan-Parodie. Keine Verbindung zu {vendors}. Logos sind Marken ihrer jeweiligen Inhaber.",
   "or_sep": " oder ",
   "roster_err": "roster.json konnte nicht geladen werden.",

@@ -41,6 +41,7 @@
   "eff.max": "max",
   "foot1": "Resultat från leverantörernas modellkort och offentliga topplistor, hämtade {date}. Fullständig lista med källor: {roster}.",
   "foot2": "Fanparodi. Inte associerad med något av de visade företagen. Logotyperna är varumärken som tillhör sina ägare; ikonbanor från {si}.",
+  "foot3": "Benchmarkdata: {aa}.",
   "fan_note": "Fanparodi. Inte associerad med {vendors}. Logotyperna är varumärken som tillhör sina ägare.",
   "or_sep": " eller ",
   "roster_err": "Kunde inte läsa in roster.json.",
