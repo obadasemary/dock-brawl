@@ -29,6 +29,7 @@ const browser = await chromium.launch();
 let failed = false;
 try {
   const page = await browser.newPage();
+  await page.route('https://static.cloudflareinsights.com/**', r => { problems.push(`analytics beacon requested off the live host: ${r.request().url()}`); r.fulfill({ status: 204 }); });
   page.on('console', m => { if (m.type() === 'error') problems.push(`console error: ${m.text()}`); });
   page.on('pageerror', e => problems.push(`page error: ${e.message}`));
   page.on('requestfailed', r => problems.push(`request failed: ${r.url()} ${r.failure()?.errorText}`));
