@@ -213,6 +213,7 @@ async function checkRtlChevrons(page) {
 }
 
 async function checkHome(page) {
+  const h0 = await histCount(page);
   await page.evaluate(() => { window.__ab = []; addEventListener('matchabandoned', e => window.__ab.push(e.detail)); });
   await page.keyboard.press('h');
   const over = await page.evaluate(() => { const p = PAUSED; ff(60 * 4); return { p, phase, ab: matchAbandoned, sel: selEl.classList.contains('on') }; });
@@ -234,6 +235,8 @@ async function checkHome(page) {
   await page.evaluate(() => { setSpeed(1); goHome('select'); ff(60 * 4); });
   const ab = await page.evaluate(() => window.__ab.map(d => d.phase).join(','));
   if (ab !== 'fight,fight,ko,fight') throw new Error(`matchabandoned events were ${ab}`);
+  const h1 = await histCount(page);
+  if (h1 !== h0 + 1) throw new Error(`history went from ${h0} to ${h1} entries; only the one finished match should be recorded, not the 4 abandoned ones`);
   assertClean('home button');
   console.log('home button: pause freezes 1x, 8x and KO slow motion; resume, restart and quit are clean');
 }

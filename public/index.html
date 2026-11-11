@@ -1258,7 +1258,7 @@ function placeHome(){
 }
 function pauseOpen(){if(PAUSED||!inMatch())return;cfgClose();PAUSED=true;sndApply();pauseEl.hidden=false;homeBtn.setAttribute('aria-expanded','true');pauseBtns[0].focus();}
 function pauseClose(focus=true){if(!PAUSED)return;PAUSED=false;sndApply();pauseEl.hidden=true;homeBtn.setAttribute('aria-expanded','false');if(focus&&!homeBtn.hidden)homeBtn.focus();}
-function abandon(next){const d={phase,round,wins:[...wins]};pauseClose();window.matchAbandoned++;dispatchEvent(new CustomEvent('matchabandoned',{detail:d}));goHome(next);}
+function abandon(next){const d={phase,round,wins:[...wins]};pauseClose();MS=null;window.matchAbandoned++;dispatchEvent(new CustomEvent('matchabandoned',{detail:d}));goHome(next);}
 function homePress(){if(PAUSED)pauseClose();else if(phase==='match')goHome('select');else if(phase==='returning')afterReturn='select';else if(inMatch())pauseOpen();}
 homeBtn.onclick=homePress;
 homeBtn.onpointerenter=e=>{if(e.pointerType==='mouse')homeHov=true;};
