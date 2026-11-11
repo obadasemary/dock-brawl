@@ -126,6 +126,21 @@ canvas{display:block}
 .gear.muted::after,#selGear.muted::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:#ff453a;box-shadow:0 0 0 1.5px var(--ctl)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:620px){.picks{grid-template-columns:1fr}.vs{text-align:center}}
+button,select,input,.pk{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:not(:disabled),select:not(:disabled),.pk{cursor:pointer}
+button *{pointer-events:none}
+#selGear{z-index:3}
+#spd button{min-width:32px;min-height:32px}
+#spd .gear{justify-content:center}
+.eff button,.modes button{min-height:32px}
+#cfg .sw::before{content:"";position:absolute;inset:-8px 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.find input:focus-visible{outline:none}
+button:not(:disabled):active,.pk:active{filter:brightness(.85)}
+#spd button:not(.on):active,.modes button:not(.on):active,#cfg .x:active{background:var(--btn-hi)}
+#go:hover,#end button:hover{filter:brightness(1.06)}
+@media (pointer:coarse){#spd button{min-width:44px;min-height:44px}#selGear{width:44px;height:44px}.modes button,.eff button,#end button,#cfg select,#cfg .themes button{min-height:44px}.eff button{min-width:44px}#cfg .x{width:44px;height:44px}#cfg input[type=range]{height:44px}#cfg{top:132px;max-height:calc(100vh - 148px);max-height:calc(100dvh - 148px)}}
+@media (pointer:coarse) and (max-height:480px){#cfg{top:12px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}}
 </style>
 </head>
 <body>
@@ -154,7 +169,7 @@ canvas{display:block}
   <h1>DOCK BRAWL</h1><div class="sub" data-i18n="sub">Pick two fighters. Tap a slot to choose which one you're setting.</div>
   <div class="modes"><button data-m="fair" class="on" data-i18n="mode_fair">Fair fight</button><button data-m="bench" data-i18n="mode_bench">Benchmark mode</button></div>
   <div class="modeNote" id="modeNote"></div>
-  <div class="picks"><div class="pk act" id="pk0"></div><div class="vs" data-i18n="vs">VS</div><div class="pk" id="pk1"></div></div>
+  <div class="picks"><div class="pk act" id="pk0" role="button" tabindex="0" aria-pressed="true"></div><div class="vs" data-i18n="vs">VS</div><div class="pk" id="pk1" role="button" tabindex="0" aria-pressed="false"></div></div>
   <button id="go" data-i18n="go">FIGHT!</button>
   <div class="find"><input id="q" type="search" data-i18n-ph="search_ph" placeholder="Search models or labs" autocomplete="off" spellcheck="false" data-i18n-aria="search_aria" aria-label="Search fighters"><span id="qn" role="status" aria-live="polite" aria-atomic="true"></span></div>
   <div class="grid" id="grid"></div>
@@ -1050,7 +1065,7 @@ function statRows(st){
   return[[t('stat.hp'),st.maxHp,(st.maxHp-92)/16],[t('stat.dmg'),'×'+st.dmgM.toFixed(2),(st.dmgM-.92)/.16],[t('stat.def'),Math.round(st.skill*100)+'%',(st.skill-.44)/.14],[t('stat.aggr'),Math.round(st.aggr*100)+'%',(st.aggr-.58)/.18],[t('stat.spd'),(1/st.spd).toFixed(2)+'×',clamp((1.06-st.spd)/.12,0,1)],[t('stat.meter'),'×'+st.meterM.toFixed(2),(st.meterM-.9)/.2]];
 }
 function renderPick(i){
-  const el=$('pk'+i),pk=PICK[i];el.classList.toggle('act',selSlot===i);el.innerHTML='';
+  const el=$('pk'+i),pk=PICK[i];el.classList.toggle('act',selSlot===i);el.setAttribute('aria-pressed',String(selSlot===i));el.innerHTML='';
   if(!pk){el.innerHTML=`<div class="lbl">${esc(t('player',{n:i+1}))}</div><div class="nmx">${esc(t('pick_below'))}</div>`;return;}
   const who=document.createElement('div');who.className='who';who.append(headCanvas(pk.model.vendor,44));
   who.insertAdjacentHTML('beforeend',`<div style="min-width:0"><div class="lbl">${esc(t('player',{n:i+1}))} · <bdi>${esc(vendorOf(pk.model.vendor).label)}</bdi></div><div class="nmx" dir="auto">${esc(pk.model.name)}</div><div class="lbl" style="opacity:.8">${esc(t('effort',{e:effLbl(pk.e)}))}</div></div>`);
@@ -1092,7 +1107,7 @@ function vendorsNote(){const ls=[...new Set(PICK.filter(Boolean).map(p=>vendorOf
 function applyPicks(){setFighter(F[0],PICK[0]);setFighter(F[1],PICK[1]);vendorsNote();}
 document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{MODE=b.dataset.m;try{localStorage.setItem('dbMode',MODE);}catch(e){}openSel();});
 $('q').oninput=()=>renderGrid();
-[0,1].forEach(i=>$('pk'+i).onclick=e=>{if(e.target.closest('a'))return;selSlot=i;openSel();});
+[0,1].forEach(i=>{const p=$('pk'+i);p.onclick=e=>{if(e.target.closest('a'))return;selSlot=i;openSel();};p.onkeydown=e=>{if(e.target!==p||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();selSlot=i;openSel();p.focus();};});
 $('go').onclick=()=>{if(!(PICK[0]&&PICK[1]))return;try{localStorage.setItem('dbPick',PICK.map(p=>p.key).join('|'));}catch(e){}selEl.classList.remove('on');applyPicks();startIntro();};
 window.duel=(ka,kb,mode='bench',n=100)=>{
   const A=ENTRIES.find(x=>x.key===ka),B=ENTRIES.find(x=>x.key===kb);if(!A||!B)throw new Error('unknown fighter key');
