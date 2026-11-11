@@ -40,6 +40,8 @@
   "roster_err": "Kan roster.json niet laden.",
   "settings": "Instellingen",
   "settings_off": "Instellingen (geluid uit)",
+  "sound_on": "Geluid aan",
+  "sound_off": "Geluid uit",
   "close_settings": "Instellingen sluiten",
   "sound": "Geluid",
   "mute_hint": "Druk op M om te dempen",

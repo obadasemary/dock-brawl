@@ -40,6 +40,8 @@
   "roster_err": "roster.json を読み込めませんでした。",
   "settings": "設定",
   "settings_off": "設定（サウンドオフ）",
+  "sound_on": "サウンドオン",
+  "sound_off": "サウンドオフ",
   "close_settings": "設定を閉じる",
   "sound": "サウンド",
   "mute_hint": "M キーでミュート",

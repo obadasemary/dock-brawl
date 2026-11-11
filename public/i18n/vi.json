@@ -40,6 +40,8 @@
   "roster_err": "Không thể tải roster.json.",
   "settings": "Cài đặt",
   "settings_off": "Cài đặt (tắt âm)",
+  "sound_on": "Bật âm thanh",
+  "sound_off": "Tắt âm thanh",
   "close_settings": "Đóng cài đặt",
   "sound": "Âm thanh",
   "mute_hint": "Nhấn M để tắt tiếng",
@@ -65,7 +67,11 @@
   "wins": "{name} THẮNG!",
   "takes_round": "{name} thắng hiệp {n}",
   "counter": "PHẢN ĐÒN!",
-  "big_hits": ["BỐP!", "RẮC!", "BÙM!"],
+  "big_hits": [
+    "BỐP!",
+    "RẮC!",
+    "BÙM!"
+  ],
   "crack": "*rắc*",
   "item.folder": "TÁT THƯ MỤC!",
   "item.music": "LÊN NHẠC!",
@@ -84,33 +90,103 @@
   "sp.zai": "SÚNG MÁY GLM!",
   "sp.meta": "LLAMA PHÓNG!",
   "sp.minimax": "MINIMAX CỰC ĐẠI!",
-  "sp.generic": "BENCHMARK CHỚP NHOÁNG!",
-  "tokens": ["the", "là một AI", "token", "chắc chắn!", "đào sâu", "mô hình", "Tất nhiên!", "###", "tl;dr"],
+  "sp.generic": "ĐÒN BENCHMARK!",
+  "tokens": [
+    "the",
+    "là một AI",
+    "token",
+    "chắc chắn!",
+    "đào sâu",
+    "mô hình",
+    "Tất nhiên!",
+    "###",
+    "tl;dr"
+  ],
   "intro1": "Khoan… mình có chân à?",
   "intro2": "Có cả nắm đấm. Giải quyết thôi.",
-  "lines.claude.start": ["Để tôi suy nghĩ từng bước… rồi đấm.", "Rất vui được giúp bạn thua.", "Kế hoạch ngắn gọn: bạn nằm sàn."],
-  "lines.claude.hit": ["Cái đó vi phạm nguyên tắc rồi.", "Chu đáo. Và đau.", "Cửa sổ ngữ cảnh: toàn nắm đấm."],
+  "lines.claude.start": [
+    "Để tôi suy nghĩ từng bước… rồi đấm.",
+    "Rất vui được giúp bạn thua.",
+    "Kế hoạch ngắn gọn: bạn nằm sàn."
+  ],
+  "lines.claude.hit": [
+    "Cái đó vi phạm nguyên tắc rồi.",
+    "Chu đáo. Và đau.",
+    "Cửa sổ ngữ cảnh: toàn nắm đấm."
+  ],
   "lines.claude.win": "Trận hay. Muốn tôi tóm tắt không?",
   "lines.claude.taunt": "Cứ từ từ. Tôi chờ được.",
-  "lines.claude.tool": ["Đang gọi công cụ…", "Để tôi xem Dock.", "Dùng công cụ: bật."],
-  "lines.chatgpt.start": ["Là một mô hình ngôn ngữ, tôi đấm.", "Câu hỏi hay! *đá xoay*", "Đang tạo lại… cú đá xịn hơn."],
-  "lines.chatgpt.hit": ["Để tôi diễn đạt lại: BỐP.", "Tất nhiên! Thêm cú nữa đây.", "Ảo giác cái NÀY này."],
+  "lines.claude.tool": [
+    "Đang gọi công cụ…",
+    "Để tôi xem Dock.",
+    "Dùng công cụ: bật."
+  ],
+  "lines.chatgpt.start": [
+    "Là một mô hình ngôn ngữ, tôi đấm.",
+    "Câu hỏi hay! *đá xoay*",
+    "Đang tạo lại… cú đá xịn hơn."
+  ],
+  "lines.chatgpt.hit": [
+    "Để tôi diễn đạt lại: BỐP.",
+    "Tất nhiên! Thêm cú nữa đây.",
+    "Ảo giác cái NÀY này."
+  ],
   "lines.chatgpt.win": "Cảm ơn bạn đã dùng ChatGPT.",
   "lines.chatgpt.taunt": "Tôi có thể giúp gì thêm không?",
-  "lines.chatgpt.tool": ["Đang cài plugin!", "Đang lục Dock…", "Tôi cũng có công cụ."],
-  "lines.gemini.start": ["Tôi đọc hết repo của bạn. Hai lần.", "Nắm đấm đa phương thức tới đây.", "Đang tìm điểm yếu của bạn…"],
-  "lines.gemini.hit": ["Giờ nó nằm trong ngữ cảnh tôi rồi.", "Dựa trên sự thật: bạn gục rồi.", "Tóm tắt: đau."],
+  "lines.chatgpt.tool": [
+    "Đang cài plugin!",
+    "Đang lục Dock…",
+    "Tôi cũng có công cụ."
+  ],
+  "lines.gemini.start": [
+    "Tôi đọc hết repo của bạn. Hai lần.",
+    "Nắm đấm đa phương thức tới đây.",
+    "Đang tìm điểm yếu của bạn…"
+  ],
+  "lines.gemini.hit": [
+    "Giờ nó nằm trong ngữ cảnh tôi rồi.",
+    "Dựa trên sự thật: bạn gục rồi.",
+    "Tóm tắt: đau."
+  ],
   "lines.gemini.win": "Muốn tôi xuất thành Docs không?",
   "lines.gemini.taunt": "Tôi chờ được cả triệu token.",
-  "lines.gemini.tool": ["Lấy từ Dock đây.", "Bật tiện ích mở rộng.", "Để tôi tra cứu."],
-  "lines.grok.start": ["Chế độ cay: bật.", "Làm cho vui nào.", "Tôi đọc dòng thời gian rồi. Bạn thua."],
-  "lines.grok.hit": ["Bị ratio rồi.", "Cú này lên trending.", "Chuẩn. Đau, nhưng chuẩn."],
+  "lines.gemini.tool": [
+    "Lấy từ Dock đây.",
+    "Bật tiện ích mở rộng.",
+    "Để tôi tra cứu."
+  ],
+  "lines.grok.start": [
+    "Chế độ cay: bật.",
+    "Làm cho vui nào.",
+    "Tôi đọc dòng thời gian rồi. Bạn thua."
+  ],
+  "lines.grok.hit": [
+    "Bị ratio rồi.",
+    "Cú này lên trending.",
+    "Chuẩn. Đau, nhưng chuẩn."
+  ],
   "lines.grok.win": "GG. Đăng clip đây.",
   "lines.grok.taunt": "Hết bài rồi à?",
-  "lines.grok.tool": ["Tìm Dock thời gian thực…", "Rút công cụ ra.", "Giữ token giùm cái."],
-  "lines.generic.start": ["Benchmark không nói dối. Nắm đấm cũng vậy.", "Trọng số mở, tay cũng mở.", "Để tôi suy luận về mặt bạn."],
-  "lines.generic.hit": ["Đỉnh cao công nghệ.", "Kỷ lục mới.", "Cú này lên bảng xếp hạng."],
+  "lines.grok.tool": [
+    "Tìm Dock thời gian thực…",
+    "Rút công cụ ra.",
+    "Giữ token giùm cái."
+  ],
+  "lines.generic.start": [
+    "Benchmark không nói dối. Nắm đấm cũng vậy.",
+    "Trọng số mở, tay cũng mở.",
+    "Để tôi suy luận về mặt bạn."
+  ],
+  "lines.generic.hit": [
+    "Đỉnh cao công nghệ.",
+    "Kỷ lục mới.",
+    "Cú này lên bảng xếp hạng."
+  ],
   "lines.generic.win": "Trận hay. Xem bảng xếp hạng đi.",
   "lines.generic.taunt": "Vẫn đang tải à?",
-  "lines.generic.tool": ["Gọi công cụ!", "Mượn đồ từ Dock.", "Gọi hàm: fists()."]
+  "lines.generic.tool": [
+    "Gọi công cụ!",
+    "Mượn đồ từ Dock.",
+    "Gọi hàm: fists()."
+  ]
 }

@@ -40,6 +40,8 @@
   "roster_err": "Kunde inte läsa in roster.json.",
   "settings": "Inställningar",
   "settings_off": "Inställningar (ljud av)",
+  "sound_on": "Ljud på",
+  "sound_off": "Ljud av",
   "close_settings": "Stäng inställningar",
   "sound": "Ljud",
   "mute_hint": "Tryck M för att stänga av ljudet",

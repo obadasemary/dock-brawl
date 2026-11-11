@@ -40,6 +40,8 @@
   "roster_err": "Impossibile caricare roster.json.",
   "settings": "Impostazioni",
   "settings_off": "Impostazioni (audio disattivato)",
+  "sound_on": "Audio attivo",
+  "sound_off": "Audio disattivato",
   "close_settings": "Chiudi impostazioni",
   "sound": "Audio",
   "mute_hint": "Premi M per silenziare",

@@ -40,6 +40,8 @@
   "roster_err": "Tidak dapat memuat roster.json.",
   "settings": "Pengaturan",
   "settings_off": "Pengaturan (suara mati)",
+  "sound_on": "Suara aktif",
+  "sound_off": "Suara mati",
   "close_settings": "Tutup pengaturan",
   "sound": "Suara",
   "mute_hint": "Tekan M untuk membisukan",

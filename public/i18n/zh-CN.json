@@ -40,6 +40,8 @@
   "roster_err": "无法加载 roster.json。",
   "settings": "设置",
   "settings_off": "设置（已静音）",
+  "sound_on": "声音已开启",
+  "sound_off": "声音已关闭",
   "close_settings": "关闭设置",
   "sound": "声音",
   "mute_hint": "按 M 静音",

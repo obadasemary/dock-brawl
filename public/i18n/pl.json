@@ -40,6 +40,8 @@
   "roster_err": "Nie udało się wczytać roster.json.",
   "settings": "Ustawienia",
   "settings_off": "Ustawienia (dźwięk wyłączony)",
+  "sound_on": "Dźwięk włączony",
+  "sound_off": "Dźwięk wyłączony",
   "close_settings": "Zamknij ustawienia",
   "sound": "Dźwięk",
   "mute_hint": "Naciśnij M, aby wyciszyć",

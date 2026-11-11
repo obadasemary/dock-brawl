@@ -40,6 +40,8 @@
   "roster_err": "roster.json을 불러올 수 없습니다.",
   "settings": "설정",
   "settings_off": "설정 (소리 꺼짐)",
+  "sound_on": "소리 켬",
+  "sound_off": "소리 끔",
   "close_settings": "설정 닫기",
   "sound": "소리",
   "mute_hint": "M 키로 음소거",

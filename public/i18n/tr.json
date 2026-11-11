@@ -40,6 +40,8 @@
   "roster_err": "roster.json yüklenemedi.",
   "settings": "Ayarlar",
   "settings_off": "Ayarlar (ses kapalı)",
+  "sound_on": "Ses açık",
+  "sound_off": "Ses kapalı",
   "close_settings": "Ayarları kapat",
   "sound": "Ses",
   "mute_hint": "Sessize almak için M'ye bas",

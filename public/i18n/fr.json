@@ -40,6 +40,8 @@
   "roster_err": "Impossible de charger roster.json.",
   "settings": "Réglages",
   "settings_off": "Réglages (son coupé)",
+  "sound_on": "Son activé",
+  "sound_off": "Son coupé",
   "close_settings": "Fermer les réglages",
   "sound": "Son",
   "mute_hint": "Appuie sur M pour couper le son",

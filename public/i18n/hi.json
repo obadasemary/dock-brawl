@@ -40,6 +40,8 @@
   "roster_err": "roster.json लोड नहीं हो सका।",
   "settings": "सेटिंग्स",
   "settings_off": "सेटिंग्स (आवाज़ बंद)",
+  "sound_on": "आवाज़ चालू",
+  "sound_off": "आवाज़ बंद",
   "close_settings": "सेटिंग्स बंद करें",
   "sound": "आवाज़",
   "mute_hint": "म्यूट के लिए M दबाएँ",

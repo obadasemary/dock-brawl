@@ -40,6 +40,8 @@
   "roster_err": "No se pudo cargar roster.json.",
   "settings": "Ajustes",
   "settings_off": "Ajustes (sonido apagado)",
+  "sound_on": "Sonido activado",
+  "sound_off": "Sonido desactivado",
   "close_settings": "Cerrar ajustes",
   "sound": "Sonido",
   "mute_hint": "Pulsa M para silenciar",

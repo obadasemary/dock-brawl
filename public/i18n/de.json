@@ -40,6 +40,8 @@
   "roster_err": "roster.json konnte nicht geladen werden.",
   "settings": "Einstellungen",
   "settings_off": "Einstellungen (Ton aus)",
+  "sound_on": "Ton an",
+  "sound_off": "Ton aus",
   "close_settings": "Einstellungen schließen",
   "sound": "Ton",
   "mute_hint": "M drücken zum Stummschalten",

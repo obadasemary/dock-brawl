@@ -147,11 +147,12 @@ async function checkLanguages(page) {
       if (de.dir !== (rtl ? 'rtl' : 'ltr')) out.push(`html dir is ${de.dir}`);
       const g = document.createElement('canvas').getContext('2d'), wide = [];
       const fit = (k, size, max, font = `900 ${size}px ${FF}`) => { g.font = font; for (const s of [].concat(t(k))) { const w = g.measureText(s).width; if (w > max) wide.push(`${k} "${s}" is ${Math.round(w)}px (max ${max})`); } };
+      const shrink = (k, size) => { for (const s of [].concat(t(k))) { const k2 = popSize(s, size, POP_MAX) / size; if (k2 < 0.75) wide.push(`${k} "${s}" would shrink to ${Math.round(k2 * 100)}% to fit ${POP_MAX}px`); } };
       for (const k of Object.keys(en)) {
-        if (k.startsWith('sp.')) fit(k, 22, 340);
-        else if (k.startsWith('item.')) fit(k, 26, 340);
+        if (k.startsWith('sp.')) shrink(k, 22);
+        else if (k.startsWith('item.')) shrink(k, 26);
       }
-      fit('counter', 22, 300); fit('big_hits', 30, 260); fit('crack', 18, 200);
+      shrink('counter', 22); shrink('big_hits', 30); shrink('crack', 18);
       fit('tokens', 13, 120, `700 13px ui-monospace,Menlo,monospace,${FF}`);
       g.font = `600 14px ${FF}`;
       for (const k of Object.keys(en).filter(k => k.startsWith('lines.') || k.startsWith('intro')))

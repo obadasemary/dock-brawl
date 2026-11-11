@@ -40,6 +40,8 @@
   "roster_err": "تعذّر تحميل roster.json.",
   "settings": "الإعدادات",
   "settings_off": "الإعدادات (الصوت مكتوم)",
+  "sound_on": "الصوت مُفعّل",
+  "sound_off": "الصوت مكتوم",
   "close_settings": "إغلاق الإعدادات",
   "sound": "الصوت",
   "mute_hint": "اضغط M لكتم الصوت",

@@ -778,7 +778,9 @@ function projUpd(dt){
 function sparks(x,y,n,c){for(let i=0;i<n;i++){const a=rnd()*6.28,v=150+rnd()*420;fx.push({t:'sp',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,life:.3+rnd()*.3,L:.6,c:rnd()<.5?THM.spark:c,r:1.5+rnd()*2.5});}}
 function impact(x,y,pow,c){fx.push({t:'ring',x,y,r:8,R:26+pow*3.2,life:.22,L:.22});fx.push({t:'burst',x,y,len:18+pow*3,life:.14,L:.14,a:rnd()*6});sparks(x,y,8+pow*1.5|0,c);}
 function dust(x,y,n,dir){for(let i=0;i<n;i++)fx.push({t:'dust',x:x+(rnd()-.5)*30,y:y-2,vx:dir*(40+rnd()*120)+(rnd()-.5)*80,vy:-20-rnd()*60,r:4+rnd()*5,life:.45+rnd()*.35,L:.8});}
-function pop(x,y,text,c,size){fx.push({t:'txt',x,y,text,c,size,life:.9,L:.9});}
+const POP_MAX=320;
+function popSize(text,size,max=Math.min(POP_MAX,W-24)){ctx.save();ctx.font=`900 ${size}px ${FF}`;const w=ctx.measureText(text).width*1.12;ctx.restore();return w>max?size*max/w:size;}
+function pop(x,y,text,c,size){fx.push({t:'txt',x,y,text,c,size:popSize(text,size),life:.9,L:.9});}
 function fxUpd(dt){
   for(let i=fx.length-1;i>=0;i--){const e=fx[i];e.life-=dt;
     if(e.t==='sp'){e.vy+=900*dt;e.x+=e.vx*dt;e.y+=e.vy*dt;}
