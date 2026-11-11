@@ -40,6 +40,11 @@ class RosterUpdateTest(unittest.TestCase):
         self.roster = json.loads(self.raw)
         self.sync = {"newModelsSince": "2026-11-10", "maxNewModels": 8, "ignore": {"ids": [], "names": []}, "ids": {}}
 
+    def test_every_creator_mapping_has_a_vendor_tile(self):
+        vendors = ru.page_tables(self.html)[2]
+        missing = sorted(set(ru.VENDOR_BY_CREATOR.values()) - vendors)
+        self.assertEqual(missing, [])
+
     def run_plan(self, rows, roster=None, sync=None):
         return ru.plan(roster or self.roster, sync or self.sync, rows, self.meta, TODAY, self.html)
 
