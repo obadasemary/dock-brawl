@@ -1,0 +1,192 @@
+{
+  "sub": "选择两名斗士。点击一个位置，切换你正在为哪一方选人。",
+  "mode_fair": "公平对战",
+  "mode_bench": "跑分模式",
+  "note_fair": "双方生命值和伤害相同。每场随机让一方偏防守，另一方偏进攻。",
+  "note_bench": "属性来自公开的基准测试成绩，所以更强的模型确实更强。不过爆冷依然可能发生。",
+  "vs": "VS",
+  "go": "开打！",
+  "player": "玩家 {n}",
+  "pick_below": "在下方选择斗士",
+  "effort": "推理强度：{e}",
+  "stat.hp": "生命",
+  "stat.dmg": "伤害",
+  "stat.def": "防御",
+  "stat.aggr": "攻击性",
+  "stat.spd": "速度",
+  "stat.meter": "能量",
+  "random": "随机",
+  "source": "来源",
+  "third_party": "第三方",
+  "not_published": "未公布",
+  "list_sep": "，",
+  "aa_rank": "Artificial Analysis 排名第 {n}",
+  "aa_short": "AA #{n}",
+  "no_scores": "暂无公开成绩",
+  "eff.non-reasoning": "无推理",
+  "eff.minimal": "最低",
+  "eff.none": "无",
+  "eff.low": "低",
+  "eff.medium": "中",
+  "eff.default": "标准",
+  "eff.high": "高",
+  "eff.thinking": "思考",
+  "eff.xhigh": "超高",
+  "eff.max": "最高",
+  "foot1": "成绩来自厂商模型卡和公开排行榜，访问于 {date}。含来源的完整列表：{roster}。",
+  "foot2": "粉丝恶搞作品，与所示任何公司均无关联。标志均为其所有者的商标；图标路径来自 {si}。",
+  "fan_note": "粉丝恶搞作品，与 {vendors} 无关联。标志均为其所有者的商标。",
+  "or_sep": " 或 ",
+  "roster_err": "无法加载 roster.json。",
+  "settings": "设置",
+  "settings_off": "设置（已静音）",
+  "sound_on": "声音已开启",
+  "sound_off": "声音已关闭",
+  "close_settings": "关闭设置",
+  "sound": "声音",
+  "mute_hint": "按 M 静音",
+  "volume": "音量",
+  "theme": "主题",
+  "language": "语言",
+  "esc_hint": "按 Esc 关闭",
+  "theme.default": "默认",
+  "theme.light": "浅色",
+  "theme.dark": "深色",
+  "theme.sol-light": "Solarized 浅色",
+  "theme.sol-dark": "Solarized 深色",
+  "rematch": "再来一局",
+  "change": "更换斗士",
+  "style.defensive": "防守型",
+  "style.aggressive": "进攻型",
+  "style.bench": "跑分",
+  "hits": "{n} 连击",
+  "round": "第 {n} 回合",
+  "final_round": "决胜回合",
+  "fight": "开打！",
+  "ko": "K.O.",
+  "wins": "{name} 获胜！",
+  "takes_round": "{name} 拿下第 {n} 回合",
+  "counter": "反击！",
+  "big_hits": [
+    "砰！",
+    "咔嚓！",
+    "轰！"
+  ],
+  "crack": "*咔*",
+  "item.folder": "文件夹拍脸！",
+  "item.music": "节奏炸弹！",
+  "item.mail": "垃圾邮件！",
+  "item.notes": "便签粘住！",
+  "item.gear": "锯片飞旋！",
+  "item.trash": "扔进废纸篓！",
+  "sp.anthropic": "宪法爆发！",
+  "sp.openai": "Token 弹幕！",
+  "sp.google": "多模态闪光！",
+  "sp.xai": "Grok 风暴！",
+  "sp.deepseek": "专家混合拳！",
+  "sp.qwen": "Qwen 地震！",
+  "sp.moonshot": "长上下文套索！",
+  "sp.mistral": "Mistral 狂风！",
+  "sp.zai": "GLM 机关枪！",
+  "sp.meta": "Llama 发射！",
+  "sp.minimax": "MiniMax 拉满！",
+  "sp.generic": "跑分闪击！",
+  "tokens": [
+    "的",
+    "作为AI",
+    "token",
+    "当然！",
+    "深入探讨",
+    "模型",
+    "好的！",
+    "###",
+    "tl;dr"
+  ],
+  "intro1": "等等……我们有腿？",
+  "intro2": "还有拳头。来决一胜负吧。",
+  "lines.claude.start": [
+    "让我一步一步想……然后出拳。",
+    "很乐意帮你输掉比赛。",
+    "简明计划：你，躺地上。"
+  ],
+  "lines.claude.hit": [
+    "这不符合你的准则。",
+    "深思熟虑。也很疼。",
+    "上下文窗口：塞满了拳头。"
+  ],
+  "lines.claude.win": "打得好。要我总结一下吗？",
+  "lines.claude.taunt": "慢慢来，我等你。",
+  "lines.claude.tool": [
+    "正在调用工具……",
+    "我看看程序坞。",
+    "工具调用：已开启。"
+  ],
+  "lines.chatgpt.start": [
+    "作为一个语言模型，我选择出拳。",
+    "好问题！*回旋踢*",
+    "重新生成中……换个更好的踢法。"
+  ],
+  "lines.chatgpt.hit": [
+    "换个说法：砰！",
+    "当然！再来一下。",
+    "来，幻觉一下这个。"
+  ],
+  "lines.chatgpt.win": "感谢使用 ChatGPT。",
+  "lines.chatgpt.taunt": "还有什么我可以帮你的吗？",
+  "lines.chatgpt.tool": [
+    "正在安装插件！",
+    "搜索我的程序坞……",
+    "我也有工具。"
+  ],
+  "lines.gemini.start": [
+    "你的整个仓库，我读了两遍。",
+    "多模态拳头来袭。",
+    "正在搜索你的弱点……"
+  ],
+  "lines.gemini.hit": [
+    "这已经进我的上下文了。",
+    "有据可查：你倒了。",
+    "总结一下：哎哟。"
+  ],
+  "lines.gemini.win": "要我整理成文档吗？",
+  "lines.gemini.taunt": "我能等一百万个 token。",
+  "lines.gemini.tool": [
+    "从程序坞拿来用用。",
+    "扩展已开启。",
+    "我查一下。"
+  ],
+  "lines.grok.start": [
+    "辣味模式：开启。",
+    "来点乐子。",
+    "我刷过时间线了，你输定了。"
+  ],
+  "lines.grok.hit": [
+    "评论比点赞还多。",
+    "这招上热搜了。",
+    "够硬核。疼，但硬核。"
+  ],
+  "lines.grok.win": "GG。这就发视频。",
+  "lines.grok.taunt": "就这？",
+  "lines.grok.tool": [
+    "实时搜索程序坞……",
+    "掏出一个工具。",
+    "帮我拿着 token。"
+  ],
+  "lines.generic.start": [
+    "跑分不会说谎，拳头也不会。",
+    "开放权重，张开双手。",
+    "让我推理一下你的脸。"
+  ],
+  "lines.generic.hit": [
+    "业界领先。",
+    "新纪录。",
+    "这招能上排行榜。"
+  ],
+  "lines.generic.win": "打得好。去看看排行榜吧。",
+  "lines.generic.taunt": "还在加载？",
+  "lines.generic.tool": [
+    "工具调用！",
+    "借程序坞一用。",
+    "函数调用：拳头()。"
+  ]
+}

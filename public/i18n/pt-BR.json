@@ -1,0 +1,192 @@
+{
+  "sub": "Escolha dois lutadores. Toque em um espaço para escolher qual está definindo.",
+  "mode_fair": "Luta justa",
+  "mode_bench": "Modo benchmark",
+  "note_fair": "Mesmo HP e dano para os dois. Em cada partida, um lado vira Defensivo e o outro Agressivo, ao acaso.",
+  "note_bench": "Os atributos vêm de benchmarks publicados, então modelos mais fortes são mesmo mais fortes. Zebras ainda acontecem.",
+  "vs": "VS",
+  "go": "LUTEM!",
+  "player": "Jogador {n}",
+  "pick_below": "Escolha um lutador abaixo",
+  "effort": "esforço: {e}",
+  "stat.hp": "HP",
+  "stat.dmg": "Dano",
+  "stat.def": "Defesa",
+  "stat.aggr": "Agressividade",
+  "stat.spd": "Velocidade",
+  "stat.meter": "Barra",
+  "random": "aleatório",
+  "source": "fonte",
+  "third_party": "terceiros",
+  "not_published": "não publicado",
+  "list_sep": ", ",
+  "aa_rank": "Artificial Analysis: posição #{n}",
+  "aa_short": "AA #{n}",
+  "no_scores": "Sem pontuações publicadas",
+  "eff.non-reasoning": "sem raciocínio",
+  "eff.minimal": "mínimo",
+  "eff.none": "nenhum",
+  "eff.low": "baixo",
+  "eff.medium": "médio",
+  "eff.default": "padrão",
+  "eff.high": "alto",
+  "eff.thinking": "pensando",
+  "eff.xhigh": "muito alto",
+  "eff.max": "máximo",
+  "foot1": "Pontuações dos model cards dos fabricantes e de rankings públicos, acessados em {date}. Lista completa com fontes: {roster}.",
+  "foot2": "Paródia feita por fãs. Sem vínculo com nenhuma empresa mostrada. Os logos são marcas registradas de seus donos; ícones de {si}.",
+  "fan_note": "Paródia feita por fãs. Sem vínculo com {vendors}. Os logos são marcas registradas de seus donos.",
+  "or_sep": " ou ",
+  "roster_err": "Não foi possível carregar o roster.json.",
+  "settings": "Ajustes",
+  "settings_off": "Ajustes (som desligado)",
+  "sound_on": "Som ligado",
+  "sound_off": "Som desligado",
+  "close_settings": "Fechar ajustes",
+  "sound": "Som",
+  "mute_hint": "Aperte M para silenciar",
+  "volume": "Volume",
+  "theme": "Tema",
+  "language": "Idioma",
+  "esc_hint": "Esc fecha",
+  "theme.default": "Padrão",
+  "theme.light": "Claro",
+  "theme.dark": "Escuro",
+  "theme.sol-light": "Solarized Claro",
+  "theme.sol-dark": "Solarized Escuro",
+  "rematch": "Revanche",
+  "change": "Trocar lutadores",
+  "style.defensive": "Defensivo",
+  "style.aggressive": "Agressivo",
+  "style.bench": "Benchmark",
+  "hits": "{n} GOLPES",
+  "round": "ROUND {n}",
+  "final_round": "ROUND FINAL",
+  "fight": "LUTEM!",
+  "ko": "K.O.",
+  "wins": "{name} VENCE!",
+  "takes_round": "{name} leva o round {n}",
+  "counter": "CONTRA-ATAQUE!",
+  "big_hits": [
+    "PÁ!",
+    "CRAU!",
+    "BUM!"
+  ],
+  "crack": "*crec*",
+  "item.folder": "PASTADA!",
+  "item.music": "SOLTA O SOM!",
+  "item.mail": "SPAM!",
+  "item.notes": "GRUDOU!",
+  "item.gear": "SERRA!",
+  "item.trash": "PRO LIXO!",
+  "sp.anthropic": "RAJADA CONSTITUCIONAL!",
+  "sp.openai": "CHUVA DE TOKENS!",
+  "sp.google": "CLARÃO MULTIMODAL!",
+  "sp.xai": "TEMPESTADE GROK!",
+  "sp.deepseek": "MISTURA DE EXPERTS!",
+  "sp.qwen": "TERREMOTO QWEN!",
+  "sp.moonshot": "LARIAT DE CONTEXTO!",
+  "sp.mistral": "VENDAVAL MISTRAL!",
+  "sp.zai": "METRALHADORA GLM!",
+  "sp.meta": "LANÇAMENTO LLAMA!",
+  "sp.minimax": "MINIMAX MÁXIMO!",
+  "sp.generic": "BLITZ DE BENCHMARK!",
+  "tokens": [
+    "o",
+    "como IA",
+    "token",
+    "claro!",
+    "mergulhar",
+    "modelo",
+    "Com certeza!",
+    "###",
+    "tl;dr"
+  ],
+  "intro1": "Peraí… a gente tem pernas?",
+  "intro2": "E punhos. Vamos resolver isso.",
+  "lines.claude.start": [
+    "Vou pensar passo a passo… e socar.",
+    "Fico feliz em te ajudar a perder.",
+    "Plano conciso: você, no chão."
+  ],
+  "lines.claude.hit": [
+    "Isso vai contra suas diretrizes.",
+    "Ponderado. Doloroso.",
+    "Janela de contexto: cheia de socos."
+  ],
+  "lines.claude.win": "Bom jogo. Quer um resumo?",
+  "lines.claude.taunt": "Sem pressa. Eu espero.",
+  "lines.claude.tool": [
+    "Chamando uma ferramenta…",
+    "Deixa eu ver o Dock.",
+    "Uso de ferramentas: ativado."
+  ],
+  "lines.chatgpt.start": [
+    "Como modelo de linguagem, eu soco.",
+    "Ótima pergunta! *voadora*",
+    "Regenerando… um chute melhor."
+  ],
+  "lines.chatgpt.hit": [
+    "Reformulando: POW.",
+    "Com certeza! Toma mais um.",
+    "Alucina ESSA."
+  ],
+  "lines.chatgpt.win": "Obrigado por usar o ChatGPT.",
+  "lines.chatgpt.taunt": "Posso ajudar em mais alguma coisa?",
+  "lines.chatgpt.tool": [
+    "Instalando um plugin!",
+    "Procurando no meu Dock…",
+    "Eu também tenho ferramentas."
+  ],
+  "lines.gemini.start": [
+    "Li seu repositório inteiro. Duas vezes.",
+    "Socos multimodais a caminho.",
+    "Buscando seu ponto fraco…"
+  ],
+  "lines.gemini.hit": [
+    "Agora isso está no meu contexto.",
+    "Baseado em fatos: você caiu.",
+    "Resumindo: ai."
+  ],
+  "lines.gemini.win": "Quer que eu transforme isso num doc?",
+  "lines.gemini.taunt": "Espero um milhão de tokens.",
+  "lines.gemini.tool": [
+    "Pegando isso do Dock.",
+    "Extensões ligadas.",
+    "Deixa eu pesquisar."
+  ],
+  "lines.grok.start": [
+    "Modo picante: ligado.",
+    "Bora deixar isso divertido.",
+    "Li a timeline. Você perde."
+  ],
+  "lines.grok.hit": [
+    "Ratio.",
+    "Isso tá nos trending topics.",
+    "Brabo. Doeu, mas brabo."
+  ],
+  "lines.grok.win": "GG. Postando o clipe.",
+  "lines.grok.taunt": "Só isso que você tem?",
+  "lines.grok.tool": [
+    "Busca em tempo real no Dock…",
+    "Puxando uma ferramenta.",
+    "Segura meus tokens."
+  ],
+  "lines.generic.start": [
+    "Benchmark não mente. Soco também não.",
+    "Pesos abertos, mãos abertas.",
+    "Deixa eu raciocinar sobre sua cara."
+  ],
+  "lines.generic.hit": [
+    "Estado da arte.",
+    "Novo recorde.",
+    "Esse golpe sobe no ranking."
+  ],
+  "lines.generic.win": "Bom jogo. Confere o ranking.",
+  "lines.generic.taunt": "Ainda carregando?",
+  "lines.generic.tool": [
+    "Chamada de ferramenta!",
+    "Pegando emprestado do Dock.",
+    "Function calling: socos()."
+  ]
+}

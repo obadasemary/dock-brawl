@@ -1,0 +1,192 @@
+{
+  "sub": "Scegli due lottatori. Tocca uno slot per decidere quale stai impostando.",
+  "mode_fair": "Scontro alla pari",
+  "mode_bench": "Modalità benchmark",
+  "note_fair": "Stessi HP e danni per entrambi. In ogni incontro un lato diventa a caso Difensivo e l'altro Aggressivo.",
+  "note_bench": "Le statistiche vengono dai punteggi benchmark pubblicati, quindi i modelli più forti sono davvero più forti. Le sorprese capitano comunque.",
+  "vs": "VS",
+  "go": "LOTTA!",
+  "player": "Giocatore {n}",
+  "pick_below": "Scegli un lottatore qui sotto",
+  "effort": "impegno: {e}",
+  "stat.hp": "HP",
+  "stat.dmg": "Danno",
+  "stat.def": "Difesa",
+  "stat.aggr": "Aggressività",
+  "stat.spd": "Velocità",
+  "stat.meter": "Barra",
+  "random": "casuale",
+  "source": "fonte",
+  "third_party": "di terze parti",
+  "not_published": "non pubblicato",
+  "list_sep": ", ",
+  "aa_rank": "Artificial Analysis: posizione #{n}",
+  "aa_short": "AA #{n}",
+  "no_scores": "Nessun punteggio pubblicato",
+  "eff.non-reasoning": "senza ragionamento",
+  "eff.minimal": "minimo",
+  "eff.none": "nessuno",
+  "eff.low": "basso",
+  "eff.medium": "medio",
+  "eff.default": "standard",
+  "eff.high": "alto",
+  "eff.thinking": "pensante",
+  "eff.xhigh": "altissimo",
+  "eff.max": "max",
+  "foot1": "Punteggi dalle schede dei modelli dei produttori e dalle classifiche pubbliche, consultati il {date}. Elenco completo con le fonti: {roster}.",
+  "foot2": "Parodia amatoriale. Non affiliata ad alcuna azienda mostrata. I loghi sono marchi dei rispettivi proprietari; tracciati delle icone da {si}.",
+  "fan_note": "Parodia amatoriale. Non affiliata a {vendors}. I loghi sono marchi dei rispettivi proprietari.",
+  "or_sep": " o ",
+  "roster_err": "Impossibile caricare roster.json.",
+  "settings": "Impostazioni",
+  "settings_off": "Impostazioni (audio disattivato)",
+  "sound_on": "Audio attivo",
+  "sound_off": "Audio disattivato",
+  "close_settings": "Chiudi impostazioni",
+  "sound": "Audio",
+  "mute_hint": "Premi M per silenziare",
+  "volume": "Volume",
+  "theme": "Tema",
+  "language": "Lingua",
+  "esc_hint": "Esc per chiudere",
+  "theme.default": "Predefinito",
+  "theme.light": "Chiaro",
+  "theme.dark": "Scuro",
+  "theme.sol-light": "Solarized chiaro",
+  "theme.sol-dark": "Solarized scuro",
+  "rematch": "Rivincita",
+  "change": "Cambia lottatori",
+  "style.defensive": "Difensivo",
+  "style.aggressive": "Aggressivo",
+  "style.bench": "Benchmark",
+  "hits": "{n} COLPI",
+  "round": "ROUND {n}",
+  "final_round": "ROUND FINALE",
+  "fight": "LOTTA!",
+  "ko": "K.O.",
+  "wins": "VINCE {name}!",
+  "takes_round": "{name} vince il round {n}",
+  "counter": "COUNTER!",
+  "big_hits": [
+    "SBAM!",
+    "CRAC!",
+    "BUM!"
+  ],
+  "crack": "*crac*",
+  "item.folder": "CARTELLATA!",
+  "item.music": "PARTE IL BEAT!",
+  "item.mail": "SPAM!",
+  "item.notes": "APPICCICATO!",
+  "item.gear": "SEGA CIRCOLARE!",
+  "item.trash": "CESTINATO!",
+  "sp.anthropic": "ESPLOSIONE ETICA!",
+  "sp.openai": "PIOGGIA DI TOKEN!",
+  "sp.google": "LAMPO MULTIMODALE!",
+  "sp.xai": "TEMPESTA GROK!",
+  "sp.deepseek": "MISCELA DI ESPERTI!",
+  "sp.qwen": "TERREMOTO QWEN!",
+  "sp.moonshot": "LAZO CONTESTO LUNGO!",
+  "sp.mistral": "RAFFICA DI MISTRAL!",
+  "sp.zai": "GATLING GLM!",
+  "sp.meta": "LANCIO DEL LLAMA!",
+  "sp.minimax": "MINIMAX MASSIMO!",
+  "sp.generic": "BLITZ BENCHMARK!",
+  "tokens": [
+    "il",
+    "come IA",
+    "token",
+    "ottimo!",
+    "inoltre",
+    "modello",
+    "Certo!",
+    "###",
+    "tl;dr"
+  ],
+  "intro1": "Aspetta… abbiamo le gambe?",
+  "intro2": "E i pugni. Chiudiamola qui.",
+  "lines.claude.start": [
+    "Ragioniamo passo passo… poi pugno.",
+    "Sarò felice di aiutarti a perdere.",
+    "Piano sintetico: tu, a terra."
+  ],
+  "lines.claude.hit": [
+    "Questo va contro le tue linee guida.",
+    "Ponderato. Doloroso.",
+    "Finestra di contesto: piena di pugni."
+  ],
+  "lines.claude.win": "Bella partita. Vuoi un riassunto?",
+  "lines.claude.taunt": "Fai con calma. Aspetto.",
+  "lines.claude.tool": [
+    "Chiamo uno strumento…",
+    "Fammi controllare il Dock.",
+    "Uso strumenti: attivo."
+  ],
+  "lines.chatgpt.start": [
+    "In quanto modello linguistico, picchio.",
+    "Ottima domanda! *calcio rotante*",
+    "Rigenero… un calcio migliore."
+  ],
+  "lines.chatgpt.hit": [
+    "Riformulo: PAM.",
+    "Certamente! Eccone un altro.",
+    "Allucina QUESTO."
+  ],
+  "lines.chatgpt.win": "Grazie per aver usato ChatGPT.",
+  "lines.chatgpt.taunt": "Posso aiutarti in qualcos'altro?",
+  "lines.chatgpt.tool": [
+    "Installo un plugin!",
+    "Cerco nel mio Dock…",
+    "Anch'io ho gli strumenti."
+  ],
+  "lines.gemini.start": [
+    "Ho letto tutto il tuo repo. Due volte.",
+    "Pugni multimodali in arrivo.",
+    "Cerco il tuo punto debole…"
+  ],
+  "lines.gemini.hit": [
+    "Ora è nella mia finestra di contesto.",
+    "Fonti verificate: sei a terra.",
+    "In sintesi: ahia."
+  ],
+  "lines.gemini.win": "Vuoi che ne faccia un documento?",
+  "lines.gemini.taunt": "Posso aspettare un milione di token.",
+  "lines.gemini.tool": [
+    "Lo prendo dal Dock.",
+    "Estensioni attive.",
+    "Faccio una ricerca."
+  ],
+  "lines.grok.start": [
+    "Modalità piccante: attiva.",
+    "Rendiamola divertente.",
+    "Ho letto la timeline. Perdi."
+  ],
+  "lines.grok.hit": [
+    "Ratio.",
+    "Questa è in tendenza.",
+    "Based. Doloroso, ma based."
+  ],
+  "lines.grok.win": "GG. Posto la clip.",
+  "lines.grok.taunt": "Tutto qui?",
+  "lines.grok.tool": [
+    "Cerco nel Dock in tempo reale…",
+    "Tiro fuori un tool.",
+    "Tienimi i token."
+  ],
+  "lines.generic.start": [
+    "I benchmark non mentono. I pugni neanche.",
+    "Pesi aperti, mani aperte.",
+    "Fammi ragionare sulla tua faccia."
+  ],
+  "lines.generic.hit": [
+    "Stato dell'arte.",
+    "Nuovo record.",
+    "Mossa da classifica."
+  ],
+  "lines.generic.win": "Bella partita. Guarda la classifica.",
+  "lines.generic.taunt": "Ancora in caricamento?",
+  "lines.generic.tool": [
+    "Chiamata a strumento!",
+    "Prendo in prestito dal Dock.",
+    "Chiamata di funzione: pugni()."
+  ]
+}

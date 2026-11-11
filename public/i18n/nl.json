@@ -1,0 +1,192 @@
+{
+  "sub": "Kies twee vechters. Tik op een vak om te kiezen welke je instelt.",
+  "mode_fair": "Eerlijk gevecht",
+  "mode_bench": "Benchmarkmodus",
+  "note_fair": "Evenveel HP en schade voor allebei. Elke wedstrijd wordt de ene kant willekeurig Verdedigend en de andere Aanvallend.",
+  "note_bench": "Statistieken komen uit gepubliceerde benchmarkscores, dus sterkere modellen zijn echt sterker. Verrassingen blijven mogelijk.",
+  "vs": "VS",
+  "go": "VECHTEN!",
+  "player": "Speler {n}",
+  "pick_below": "Kies hieronder een vechter",
+  "effort": "inspanning: {e}",
+  "stat.hp": "HP",
+  "stat.dmg": "Schade",
+  "stat.def": "Verdediging",
+  "stat.aggr": "Agressie",
+  "stat.spd": "Snelheid",
+  "stat.meter": "Meter",
+  "random": "willekeurig",
+  "source": "bron",
+  "third_party": "derde partij",
+  "not_published": "niet gepubliceerd",
+  "list_sep": ", ",
+  "aa_rank": "Artificial Analysis-positie #{n}",
+  "aa_short": "AA #{n}",
+  "no_scores": "Geen gepubliceerde scores",
+  "eff.non-reasoning": "zonder redeneren",
+  "eff.minimal": "minimaal",
+  "eff.none": "geen",
+  "eff.low": "laag",
+  "eff.medium": "gemiddeld",
+  "eff.default": "standaard",
+  "eff.high": "hoog",
+  "eff.thinking": "denkend",
+  "eff.xhigh": "extra hoog",
+  "eff.max": "max",
+  "foot1": "Scores uit modelkaarten van leveranciers en openbare ranglijsten, geraadpleegd op {date}. Volledige lijst met bronnen: {roster}.",
+  "foot2": "Fanparodie. Niet verbonden aan een van de getoonde bedrijven. Logo's zijn handelsmerken van hun eigenaars; icoonpaden van {si}.",
+  "fan_note": "Fanparodie. Niet verbonden aan {vendors}. Logo's zijn handelsmerken van hun eigenaars.",
+  "or_sep": " of ",
+  "roster_err": "Kan roster.json niet laden.",
+  "settings": "Instellingen",
+  "settings_off": "Instellingen (geluid uit)",
+  "sound_on": "Geluid aan",
+  "sound_off": "Geluid uit",
+  "close_settings": "Instellingen sluiten",
+  "sound": "Geluid",
+  "mute_hint": "Druk op M om te dempen",
+  "volume": "Volume",
+  "theme": "Thema",
+  "language": "Taal",
+  "esc_hint": "Esc sluit",
+  "theme.default": "Standaard",
+  "theme.light": "Licht",
+  "theme.dark": "Donker",
+  "theme.sol-light": "Solarized licht",
+  "theme.sol-dark": "Solarized donker",
+  "rematch": "Revanche",
+  "change": "Andere vechters",
+  "style.defensive": "Verdedigend",
+  "style.aggressive": "Aanvallend",
+  "style.bench": "Benchmark",
+  "hits": "{n} TREFFERS",
+  "round": "RONDE {n}",
+  "final_round": "LAATSTE RONDE",
+  "fight": "VECHTEN!",
+  "ko": "K.O.",
+  "wins": "{name} WINT!",
+  "takes_round": "{name} wint ronde {n}",
+  "counter": "COUNTER!",
+  "big_hits": [
+    "BAM!",
+    "KRAK!",
+    "BOEM!"
+  ],
+  "crack": "*krak*",
+  "item.folder": "MAPPENMEP!",
+  "item.music": "DROP DE BEAT!",
+  "item.mail": "SPAM!",
+  "item.notes": "PLAKKERIG!",
+  "item.gear": "ZAAGBLAD!",
+  "item.trash": "WEGGEGOOID!",
+  "sp.anthropic": "GRONDWETKNAL!",
+  "sp.openai": "TOKENSPERVUUR!",
+  "sp.google": "MULTIMODALE FLITS!",
+  "sp.xai": "GROK-STORM!",
+  "sp.deepseek": "MIXTURE OF EXPERTS!",
+  "sp.qwen": "QWEN-BEVING!",
+  "sp.moonshot": "LANGE-CONTEXTLARIAT!",
+  "sp.mistral": "MISTRAL-WINDSTOOT!",
+  "sp.zai": "GLM-GATLING!",
+  "sp.meta": "LLAMA-LANCERING!",
+  "sp.minimax": "MINIMAX MAXIMUM!",
+  "sp.generic": "BENCHMARKBLITZ!",
+  "tokens": [
+    "de",
+    "als AI",
+    "token",
+    "zeker!",
+    "duiken",
+    "model",
+    "Uiteraard!",
+    "###",
+    "tl;dr"
+  ],
+  "intro1": "Wacht… hebben wij benen?",
+  "intro2": "En vuisten. Tijd om dit te beslechten.",
+  "lines.claude.start": [
+    "Even stap voor stap denken… dan meppen.",
+    "Ik help je graag met verliezen.",
+    "Beknopt plan: jij, op de grond."
+  ],
+  "lines.claude.hit": [
+    "Dat valt buiten je richtlijnen.",
+    "Doordacht. Pijnlijk.",
+    "Contextvenster: vol vuisten."
+  ],
+  "lines.claude.win": "Goed gespeeld. Wil je een samenvatting?",
+  "lines.claude.taunt": "Neem je tijd. Ik wacht wel.",
+  "lines.claude.tool": [
+    "Tool aanroepen…",
+    "Even in het Dock kijken.",
+    "Toolgebruik: aan."
+  ],
+  "lines.chatgpt.start": [
+    "Als taalmodel deel ik klappen uit.",
+    "Goede vraag! *draaitrap*",
+    "Opnieuw genereren… betere trap."
+  ],
+  "lines.chatgpt.hit": [
+    "Anders geformuleerd: POW.",
+    "Uiteraard! Hier is er nog een.",
+    "Hallucineer DIT maar."
+  ],
+  "lines.chatgpt.win": "Bedankt voor het gebruiken van ChatGPT.",
+  "lines.chatgpt.taunt": "Kan ik je ergens anders mee helpen?",
+  "lines.chatgpt.tool": [
+    "Plug-in installeren!",
+    "Even zoeken in mijn Dock…",
+    "Ik heb ook tools."
+  ],
+  "lines.gemini.start": [
+    "Ik heb je hele repo gelezen. Twee keer.",
+    "Multimodale vuisten, daar komen ze.",
+    "Op zoek naar je zwakke plek…"
+  ],
+  "lines.gemini.hit": [
+    "Dat zit nu in mijn contextvenster.",
+    "Op feiten gebaseerd: je ligt.",
+    "Samenvatting: au."
+  ],
+  "lines.gemini.win": "Zal ik er een document van maken?",
+  "lines.gemini.taunt": "Ik kan een miljoen tokens wachten.",
+  "lines.gemini.tool": [
+    "Even uit het Dock pakken.",
+    "Extensies aan.",
+    "Even opzoeken."
+  ],
+  "lines.grok.start": [
+    "Pittige modus: aan.",
+    "Laten we het leuk maken.",
+    "Ik las de tijdlijn. Jij verliest."
+  ],
+  "lines.grok.hit": [
+    "Geratiood.",
+    "Die is trending.",
+    "Based. Pijnlijk, maar based."
+  ],
+  "lines.grok.win": "GG. Ik post de clip.",
+  "lines.grok.taunt": "Is dat alles?",
+  "lines.grok.tool": [
+    "Realtime Dock-zoektocht…",
+    "Tool tevoorschijn halen.",
+    "Hou mijn tokens even vast."
+  ],
+  "lines.generic.start": [
+    "Benchmarks liegen niet. Vuisten ook niet.",
+    "Open gewichten, open handen.",
+    "Even redeneren over je gezicht."
+  ],
+  "lines.generic.hit": [
+    "Het neusje van de zalm.",
+    "Nieuwe highscore.",
+    "Dat is een ranglijstmove."
+  ],
+  "lines.generic.win": "Goed gespeeld. Check de ranglijst.",
+  "lines.generic.taunt": "Nog aan het laden?",
+  "lines.generic.tool": [
+    "Toolaanroep!",
+    "Even lenen uit het Dock.",
+    "Functieaanroep: vuisten()."
+  ]
+}

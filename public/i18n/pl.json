@@ -1,0 +1,192 @@
+{
+  "sub": "Wybierz dwóch zawodników. Stuknij miejsce, aby wybrać, którego ustawiasz.",
+  "mode_fair": "Uczciwa walka",
+  "mode_bench": "Tryb benchmarków",
+  "note_fair": "Te same HP i obrażenia dla obu. W każdym meczu losowo jedna strona jest Defensywna, a druga Agresywna.",
+  "note_bench": "Statystyki pochodzą z opublikowanych wyników benchmarków, więc mocniejsze modele naprawdę są mocniejsze. Niespodzianki i tak się zdarzają.",
+  "vs": "VS",
+  "go": "WALKA!",
+  "player": "Gracz {n}",
+  "pick_below": "Wybierz zawodnika poniżej",
+  "effort": "wysiłek: {e}",
+  "stat.hp": "HP",
+  "stat.dmg": "Obrażenia",
+  "stat.def": "Obrona",
+  "stat.aggr": "Agresja",
+  "stat.spd": "Szybkość",
+  "stat.meter": "Pasek mocy",
+  "random": "losowo",
+  "source": "źródło",
+  "third_party": "zewnętrzne",
+  "not_published": "nie opublikowano",
+  "list_sep": ", ",
+  "aa_rank": "Ranking Artificial Analysis #{n}",
+  "aa_short": "AA #{n}",
+  "no_scores": "Brak opublikowanych wyników",
+  "eff.non-reasoning": "bez rozumowania",
+  "eff.minimal": "minimalny",
+  "eff.none": "brak",
+  "eff.low": "niski",
+  "eff.medium": "średni",
+  "eff.default": "standardowy",
+  "eff.high": "wysoki",
+  "eff.thinking": "myślący",
+  "eff.xhigh": "bardzo wysoki",
+  "eff.max": "maks.",
+  "foot1": "Wyniki z kart modeli producentów i publicznych rankingów, stan na {date}. Pełna lista ze źródłami: {roster}.",
+  "foot2": "Parodia fanowska. Niepowiązana z żadną z pokazanych firm. Logotypy są znakami towarowymi ich właścicieli; ścieżki ikon z {si}.",
+  "fan_note": "Parodia fanowska. Niepowiązana z {vendors}. Logotypy są znakami towarowymi ich właścicieli.",
+  "or_sep": " lub ",
+  "roster_err": "Nie udało się wczytać roster.json.",
+  "settings": "Ustawienia",
+  "settings_off": "Ustawienia (dźwięk wyłączony)",
+  "sound_on": "Dźwięk włączony",
+  "sound_off": "Dźwięk wyłączony",
+  "close_settings": "Zamknij ustawienia",
+  "sound": "Dźwięk",
+  "mute_hint": "Naciśnij M, aby wyciszyć",
+  "volume": "Głośność",
+  "theme": "Motyw",
+  "language": "Język",
+  "esc_hint": "Esc zamyka",
+  "theme.default": "Domyślny",
+  "theme.light": "Jasny",
+  "theme.dark": "Ciemny",
+  "theme.sol-light": "Solarized jasny",
+  "theme.sol-dark": "Solarized ciemny",
+  "rematch": "Rewanż",
+  "change": "Zmień zawodników",
+  "style.defensive": "Defensywny",
+  "style.aggressive": "Agresywny",
+  "style.bench": "Benchmark",
+  "hits": "{n} CIOSÓW",
+  "round": "RUNDA {n}",
+  "final_round": "OSTATNIA RUNDA",
+  "fight": "WALKA!",
+  "ko": "K.O.",
+  "wins": "{name} WYGRYWA!",
+  "takes_round": "{name} wygrywa rundę {n}",
+  "counter": "KONTRA!",
+  "big_hits": [
+    "ŁUP!",
+    "TRZASK!",
+    "BUM!"
+  ],
+  "crack": "*chrup*",
+  "item.folder": "FOLDEREM!",
+  "item.music": "PUSZCZAJ BIT!",
+  "item.mail": "SPAM!",
+  "item.notes": "PRZYKLEJONY!",
+  "item.gear": "PIŁA TARCZOWA!",
+  "item.trash": "DO KOSZA!",
+  "sp.anthropic": "WYBUCH KONSTYTUCJI!",
+  "sp.openai": "ZAPORA TOKENÓW!",
+  "sp.google": "BŁYSK MULTIMODALNY!",
+  "sp.xai": "BURZA GROKA!",
+  "sp.deepseek": "MIESZANKA EKSPERTÓW!",
+  "sp.qwen": "TRZĘSIENIE QWEN!",
+  "sp.moonshot": "LASSO KONTEKSTU!",
+  "sp.mistral": "PODMUCH MISTRALA!",
+  "sp.zai": "GATLING GLM!",
+  "sp.meta": "START LLAMY!",
+  "sp.minimax": "MINIMAX MAKSIMUM!",
+  "sp.generic": "BLITZ BENCHMARKÓW!",
+  "tokens": [
+    "i",
+    "jako AI",
+    "token",
+    "pewnie!",
+    "zgłębmy",
+    "model",
+    "Jasne!",
+    "###",
+    "tl;dr"
+  ],
+  "intro1": "Chwila… my mamy nogi?",
+  "intro2": "I pięści. Rozstrzygnijmy to.",
+  "lines.claude.start": [
+    "Pomyślę krok po kroku… potem cios.",
+    "Chętnie pomogę ci przegrać.",
+    "Zwięzły plan: ty, na podłodze."
+  ],
+  "lines.claude.hit": [
+    "To wykracza poza twoje wytyczne.",
+    "Przemyślane. Bolesne.",
+    "Okno kontekstu: pełne pięści."
+  ],
+  "lines.claude.win": "Dobra gra. Chcesz podsumowanie?",
+  "lines.claude.taunt": "Nie spiesz się. Poczekam.",
+  "lines.claude.tool": [
+    "Wywołuję narzędzie…",
+    "Zajrzę do Docka.",
+    "Narzędzia: włączone."
+  ],
+  "lines.chatgpt.start": [
+    "Jako model językowy, biję.",
+    "Świetne pytanie! *kopnięcie z obrotu*",
+    "Generuję ponownie… lepszego kopniaka."
+  ],
+  "lines.chatgpt.hit": [
+    "Ujmę to inaczej: BUM.",
+    "Oczywiście! Oto kolejny.",
+    "Zhalucynuj TO."
+  ],
+  "lines.chatgpt.win": "Dziękujemy za korzystanie z ChatGPT.",
+  "lines.chatgpt.taunt": "Czy mogę pomóc w czymś jeszcze?",
+  "lines.chatgpt.tool": [
+    "Instaluję wtyczkę!",
+    "Szukam w moim Docku…",
+    "Ja też mam narzędzia."
+  ],
+  "lines.gemini.start": [
+    "Przeczytałem całe twoje repo. Dwa razy.",
+    "Multimodalne pięści w drodze.",
+    "Szukam twojego słabego punktu…"
+  ],
+  "lines.gemini.hit": [
+    "To już jest w moim oknie kontekstu.",
+    "Oparte na faktach: leżysz.",
+    "Podsumowanie: auć."
+  ],
+  "lines.gemini.win": "Zrobić z tego dokument?",
+  "lines.gemini.taunt": "Mogę czekać milion tokenów.",
+  "lines.gemini.tool": [
+    "Biorę to z Docka.",
+    "Rozszerzenia włączone.",
+    "Sprawdzę to."
+  ],
+  "lines.grok.start": [
+    "Tryb pikantny: włączony.",
+    "Zróbmy z tego zabawę.",
+    "Czytałem oś czasu. Przegrywasz."
+  ],
+  "lines.grok.hit": [
+    "Ratio.",
+    "To już jest w trendach.",
+    "Based. Bolesne, ale based."
+  ],
+  "lines.grok.win": "GG. Wrzucam klip.",
+  "lines.grok.taunt": "To wszystko, na co cię stać?",
+  "lines.grok.tool": [
+    "Szukam w Docku na żywo…",
+    "Wyciągam narzędzie.",
+    "Potrzymaj mi tokeny."
+  ],
+  "lines.generic.start": [
+    "Benchmarki nie kłamią. Pięści też nie.",
+    "Otwarte wagi, otwarte dłonie.",
+    "Porozumuję nad twoją twarzą."
+  ],
+  "lines.generic.hit": [
+    "Najwyższa półka.",
+    "Nowy rekord.",
+    "Ruch na szczyt rankingu."
+  ],
+  "lines.generic.win": "Dobra gra. Sprawdź ranking.",
+  "lines.generic.taunt": "Wciąż się ładuje?",
+  "lines.generic.tool": [
+    "Wywołanie narzędzia!",
+    "Pożyczam z Docka.",
+    "Wywołanie funkcji: pięści()."
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "sub": "İki dövüşçü seç. Hangisini ayarlayacağını seçmek için bir yuvaya dokun.",
+  "mode_fair": "Adil dövüş",
+  "mode_bench": "Benchmark modu",
+  "note_fair": "İkisinde de HP ve hasar aynı. Her maçta rastgele bir taraf Savunmacı, diğeri Saldırgan olur.",
+  "note_bench": "İstatistikler yayımlanmış benchmark puanlarından gelir; güçlü modeller gerçekten daha güçlüdür. Sürprizler yine de olur.",
+  "vs": "VS",
+  "go": "DÖVÜŞ!",
+  "player": "Oyuncu {n}",
+  "pick_below": "Aşağıdan bir dövüşçü seç",
+  "effort": "efor: {e}",
+  "stat.hp": "HP",
+  "stat.dmg": "Hasar",
+  "stat.def": "Savunma",
+  "stat.aggr": "Saldırganlık",
+  "stat.spd": "Hız",
+  "stat.meter": "Güç",
+  "random": "rastgele",
+  "source": "kaynak",
+  "third_party": "üçüncü taraf",
+  "not_published": "yayımlanmadı",
+  "list_sep": ", ",
+  "aa_rank": "Artificial Analysis sırası #{n}",
+  "aa_short": "AA #{n}",
+  "no_scores": "Yayımlanmış puan yok",
+  "eff.non-reasoning": "akıl yürütmesiz",
+  "eff.minimal": "minimum",
+  "eff.none": "yok",
+  "eff.low": "düşük",
+  "eff.medium": "orta",
+  "eff.default": "standart",
+  "eff.high": "yüksek",
+  "eff.thinking": "düşünen",
+  "eff.xhigh": "çok yüksek",
+  "eff.max": "maks",
+  "foot1": "Puanlar, {date} tarihinde erişilen üretici model kartları ve herkese açık sıralamalardan alınmıştır. Kaynaklarıyla tam liste: {roster}.",
+  "foot2": "Hayran parodisi. Gösterilen hiçbir şirketle bağlantılı değildir. Logolar sahiplerinin ticari markalarıdır; simge yolları {si} kaynağındandır.",
+  "fan_note": "Hayran parodisi. {vendors} ile bağlantılı değildir. Logolar sahiplerinin ticari markalarıdır.",
+  "or_sep": " veya ",
+  "roster_err": "roster.json yüklenemedi.",
+  "settings": "Ayarlar",
+  "settings_off": "Ayarlar (ses kapalı)",
+  "sound_on": "Ses açık",
+  "sound_off": "Ses kapalı",
+  "close_settings": "Ayarları kapat",
+  "sound": "Ses",
+  "mute_hint": "Sessize almak için M'ye bas",
+  "volume": "Ses düzeyi",
+  "theme": "Tema",
+  "language": "Dil",
+  "esc_hint": "Esc ile kapat",
+  "theme.default": "Varsayılan",
+  "theme.light": "Açık",
+  "theme.dark": "Koyu",
+  "theme.sol-light": "Solarized Açık",
+  "theme.sol-dark": "Solarized Koyu",
+  "rematch": "Rövanş",
+  "change": "Dövüşçüleri değiştir",
+  "style.defensive": "Savunmacı",
+  "style.aggressive": "Saldırgan",
+  "style.bench": "Benchmark",
+  "hits": "{n} VURUŞ",
+  "round": "{n}. RAUNT",
+  "final_round": "SON RAUNT",
+  "fight": "DÖVÜŞ!",
+  "ko": "K.O.",
+  "wins": "{name} KAZANDI!",
+  "takes_round": "{name}, {n}. raundu aldı",
+  "counter": "KONTRA!",
+  "big_hits": [
+    "GÜM!",
+    "ÇAT!",
+    "BUM!"
+  ],
+  "crack": "*çatırt*",
+  "item.folder": "KLASÖR TOKADI!",
+  "item.music": "BEAT'İ BIRAK!",
+  "item.mail": "SPAM!",
+  "item.notes": "YAPIŞKAN!",
+  "item.gear": "TESTERE!",
+  "item.trash": "ÇÖPE GİTTİ!",
+  "sp.anthropic": "ANAYASAL PATLAMA!",
+  "sp.openai": "TOKEN YAĞMURU!",
+  "sp.google": "MULTİMODAL ALEV!",
+  "sp.xai": "GROK FIRTINASI!",
+  "sp.deepseek": "UZMANLAR KARIŞIMI!",
+  "sp.qwen": "QWEN DEPREMİ!",
+  "sp.moonshot": "UZUN BAĞLAM DARBESİ!",
+  "sp.mistral": "MISTRAL RÜZGÂRI!",
+  "sp.zai": "GLM GATLING!",
+  "sp.meta": "LLAMA FIRLATMA!",
+  "sp.minimax": "MINIMAX MAKSİMUM!",
+  "sp.generic": "BENCHMARK BASKINI!",
+  "tokens": [
+    "ve",
+    "bir YZ",
+    "token",
+    "tabii!",
+    "aslında",
+    "model",
+    "Elbette!",
+    "###",
+    "tl;dr"
+  ],
+  "intro1": "Dur… bizim bacağımız mı var?",
+  "intro2": "Yumruğumuz da. Hadi halledelim.",
+  "lines.claude.start": [
+    "Adım adım düşüneyim… sonra yumruk.",
+    "Kaybetmene seve seve yardım ederim.",
+    "Kısa bir plan: sen, yerde."
+  ],
+  "lines.claude.hit": [
+    "Bu, yönergelerinin dışında.",
+    "Düşünceli. Acı verici.",
+    "Bağlam penceresi: yumruk dolu."
+  ],
+  "lines.claude.win": "İyi oyundu. Özet ister misin?",
+  "lines.claude.taunt": "Acele etme. Beklerim.",
+  "lines.claude.tool": [
+    "Bir araç çağırıyorum…",
+    "Dock'a bir bakayım.",
+    "Araç kullanımı: açık."
+  ],
+  "lines.chatgpt.start": [
+    "Bir dil modeli olarak yumruk atarım.",
+    "Harika soru! *döner tekme*",
+    "Yeniden üretiliyor… daha iyi tekme."
+  ],
+  "lines.chatgpt.hit": [
+    "Şöyle ifade edeyim: PAT.",
+    "Elbette! İşte bir tane daha.",
+    "Al sana halüsinasyon."
+  ],
+  "lines.chatgpt.win": "ChatGPT'yi kullandığın için teşekkürler.",
+  "lines.chatgpt.taunt": "Yardımcı olabileceğim başka bir şey var mı?",
+  "lines.chatgpt.tool": [
+    "Eklenti yükleniyor!",
+    "Dock'umda arıyorum…",
+    "Benim de araçlarım var."
+  ],
+  "lines.gemini.start": [
+    "Tüm repo'nu okudum. İki kez.",
+    "Multimodal yumruklar geliyor.",
+    "Zayıf noktanı arıyorum…"
+  ],
+  "lines.gemini.hit": [
+    "Bu artık bağlam penceremde.",
+    "Kaynaklı bilgi: yere serildin.",
+    "Özetle: ahh."
+  ],
+  "lines.gemini.win": "Bunu bir dokümana çevireyim mi?",
+  "lines.gemini.taunt": "Bir milyon token beklerim.",
+  "lines.gemini.tool": [
+    "Dock'tan alıyorum.",
+    "Uzantılar açık.",
+    "Bir bakayım hemen."
+  ],
+  "lines.grok.start": [
+    "Acı mod: açık.",
+    "Hadi biraz eğlenelim.",
+    "Akışı okudum. Kaybediyorsun."
+  ],
+  "lines.grok.hit": [
+    "Ratio yedin.",
+    "Bu gündemde.",
+    "Based. Acı ama based."
+  ],
+  "lines.grok.win": "GG. Klibi paylaşıyorum.",
+  "lines.grok.taunt": "Tüm yapabileceğin bu mu?",
+  "lines.grok.tool": [
+    "Dock'ta canlı arama…",
+    "Bir araç çekiyorum.",
+    "Token'larımı tut."
+  ],
+  "lines.generic.start": [
+    "Benchmark yalan söylemez. Yumruk da.",
+    "Açık ağırlık, açık el.",
+    "Suratın üzerine akıl yürüteyim."
+  ],
+  "lines.generic.hit": [
+    "Son teknoloji.",
+    "Yeni rekor.",
+    "Sıralamalık hamle."
+  ],
+  "lines.generic.win": "İyi oyundu. Sıralamaya bak.",
+  "lines.generic.taunt": "Hâlâ yükleniyor mu?",
+  "lines.generic.tool": [
+    "Araç çağrısı!",
+    "Dock'tan ödünç alıyorum.",
+    "Fonksiyon çağrısı: yumruk()."
+  ]
+}

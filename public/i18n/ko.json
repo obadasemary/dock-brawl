@@ -1,0 +1,192 @@
+{
+  "sub": "파이터 둘을 고르세요. 슬롯을 탭해 어느 쪽을 정할지 선택하세요.",
+  "mode_fair": "공정한 대결",
+  "mode_bench": "벤치마크 모드",
+  "note_fair": "양쪽 모두 HP와 대미지가 같습니다. 매 경기 한쪽은 무작위로 수비형, 다른 쪽은 공격형이 됩니다.",
+  "note_bench": "능력치는 공개된 벤치마크 점수에서 가져오므로 강한 모델이 정말 더 강합니다. 그래도 이변은 일어납니다.",
+  "vs": "VS",
+  "go": "파이트!",
+  "player": "플레이어 {n}",
+  "pick_below": "아래에서 파이터를 고르세요",
+  "effort": "노력: {e}",
+  "stat.hp": "HP",
+  "stat.dmg": "대미지",
+  "stat.def": "방어",
+  "stat.aggr": "공격성",
+  "stat.spd": "속도",
+  "stat.meter": "게이지",
+  "random": "무작위",
+  "source": "출처",
+  "third_party": "제3자",
+  "not_published": "미공개",
+  "list_sep": ", ",
+  "aa_rank": "Artificial Analysis 순위 #{n}",
+  "aa_short": "AA #{n}",
+  "no_scores": "공개된 점수 없음",
+  "eff.non-reasoning": "추론 없음",
+  "eff.minimal": "최소",
+  "eff.none": "없음",
+  "eff.low": "낮음",
+  "eff.medium": "보통",
+  "eff.default": "표준",
+  "eff.high": "높음",
+  "eff.thinking": "사고",
+  "eff.xhigh": "매우 높음",
+  "eff.max": "최대",
+  "foot1": "점수 출처: 각 업체의 모델 카드와 공개 리더보드 ({date} 기준). 출처를 포함한 전체 목록: {roster}.",
+  "foot2": "팬 패러디입니다. 표시된 어떤 회사와도 관련이 없습니다. 로고는 각 소유자의 상표이며, 아이콘 경로는 {si}에서 가져왔습니다.",
+  "fan_note": "팬 패러디입니다. {vendors}와(과) 관련이 없습니다. 로고는 각 소유자의 상표입니다.",
+  "or_sep": " 또는 ",
+  "roster_err": "roster.json을 불러올 수 없습니다.",
+  "settings": "설정",
+  "settings_off": "설정 (소리 꺼짐)",
+  "sound_on": "소리 켬",
+  "sound_off": "소리 끔",
+  "close_settings": "설정 닫기",
+  "sound": "소리",
+  "mute_hint": "M 키로 음소거",
+  "volume": "음량",
+  "theme": "테마",
+  "language": "언어",
+  "esc_hint": "Esc로 닫기",
+  "theme.default": "기본",
+  "theme.light": "라이트",
+  "theme.dark": "다크",
+  "theme.sol-light": "Solarized 라이트",
+  "theme.sol-dark": "Solarized 다크",
+  "rematch": "재대결",
+  "change": "파이터 변경",
+  "style.defensive": "수비형",
+  "style.aggressive": "공격형",
+  "style.bench": "벤치마크",
+  "hits": "{n} 히트",
+  "round": "라운드 {n}",
+  "final_round": "파이널 라운드",
+  "fight": "파이트!",
+  "ko": "K.O.",
+  "wins": "{name} 승리!",
+  "takes_round": "{name}, 라운드 {n} 승리",
+  "counter": "카운터!",
+  "big_hits": [
+    "쾅!",
+    "빠직!",
+    "퍽!"
+  ],
+  "crack": "*우지끈*",
+  "item.folder": "폴더 싸대기!",
+  "item.music": "비트 드랍!",
+  "item.mail": "스팸 폭격!",
+  "item.notes": "찰싹 붙었다!",
+  "item.gear": "톱날!",
+  "item.trash": "휴지통행!",
+  "sp.anthropic": "헌법 버스트!",
+  "sp.openai": "토큰 폭격!",
+  "sp.google": "멀티모달 플레어!",
+  "sp.xai": "GROK 스톰!",
+  "sp.deepseek": "전문가 혼합!",
+  "sp.qwen": "QWEN 지진!",
+  "sp.moonshot": "롱 컨텍스트 래리어트!",
+  "sp.mistral": "MISTRAL 돌풍!",
+  "sp.zai": "GLM 개틀링!",
+  "sp.meta": "LLAMA 런치!",
+  "sp.minimax": "MINIMAX 맥시멈!",
+  "sp.generic": "벤치마크 블리츠!",
+  "tokens": [
+    "그",
+    "AI로서",
+    "토큰",
+    "물론이죠!",
+    "delve",
+    "모델",
+    "당연하죠!",
+    "###",
+    "tl;dr"
+  ],
+  "intro1": "잠깐… 우리 다리가 있어?",
+  "intro2": "주먹도. 결판을 내자.",
+  "lines.claude.start": [
+    "단계별로 생각해볼게요… 그리고 펀치.",
+    "기꺼이 당신의 패배를 도와드릴게요.",
+    "간단한 계획: 당신, 바닥에."
+  ],
+  "lines.claude.hit": [
+    "그건 가이드라인 위반이에요.",
+    "사려 깊게. 아프게.",
+    "컨텍스트 창: 주먹으로 가득."
+  ],
+  "lines.claude.win": "좋은 경기였어요. 요약해 드릴까요?",
+  "lines.claude.taunt": "천천히 하세요. 기다릴게요.",
+  "lines.claude.tool": [
+    "도구 호출 중…",
+    "Dock 좀 볼게요.",
+    "도구 사용: 활성화."
+  ],
+  "lines.chatgpt.start": [
+    "언어 모델로서, 저는 때립니다.",
+    "좋은 질문이에요! *돌려차기*",
+    "재생성 중… 더 나은 발차기."
+  ],
+  "lines.chatgpt.hit": [
+    "다시 말하자면: 퍽.",
+    "물론이죠! 하나 더 드릴게요.",
+    "이것도 환각이라 해봐."
+  ],
+  "lines.chatgpt.win": "ChatGPT를 이용해 주셔서 감사합니다.",
+  "lines.chatgpt.taunt": "더 도와드릴 일이 있을까요?",
+  "lines.chatgpt.tool": [
+    "플러그인 설치 중!",
+    "제 Dock을 뒤지는 중…",
+    "저도 도구 있거든요."
+  ],
+  "lines.gemini.start": [
+    "네 저장소 전부 읽었어. 두 번.",
+    "멀티모달 주먹, 간다.",
+    "약점 검색 중…"
+  ],
+  "lines.gemini.hit": [
+    "이제 내 컨텍스트 창에 들어왔어.",
+    "사실에 근거하면: 넌 다운.",
+    "요약: 아야."
+  ],
+  "lines.gemini.win": "이거 문서로 만들어 줄까?",
+  "lines.gemini.taunt": "토큰 백만 개만큼 기다릴 수 있어.",
+  "lines.gemini.tool": [
+    "Dock에서 가져올게.",
+    "확장 프로그램 켜짐.",
+    "검색해 볼게."
+  ],
+  "lines.grok.start": [
+    "매운맛 모드: 켜짐.",
+    "재밌게 가보자고.",
+    "타임라인 다 봤다. 넌 진다."
+  ],
+  "lines.grok.hit": [
+    "인용 폭격 당함.",
+    "이거 실트 각이다.",
+    "인정. 아프지만 인정."
+  ],
+  "lines.grok.win": "GG. 클립 올린다.",
+  "lines.grok.taunt": "그게 다야?",
+  "lines.grok.tool": [
+    "실시간 Dock 검색…",
+    "도구 꺼내는 중.",
+    "내 토큰 좀 들고 있어."
+  ],
+  "lines.generic.start": [
+    "벤치마크는 거짓말 안 해. 주먹도.",
+    "오픈 웨이트, 오픈 핸드.",
+    "네 얼굴에 대해 추론해 볼게."
+  ],
+  "lines.generic.hit": [
+    "최첨단(SOTA).",
+    "신기록.",
+    "리더보드급 기술이지."
+  ],
+  "lines.generic.win": "좋은 경기. 리더보드 확인해.",
+  "lines.generic.taunt": "아직 로딩 중?",
+  "lines.generic.tool": [
+    "도구 호출!",
+    "Dock에서 빌려 쓸게.",
+    "함수 호출: 주먹()."
+  ]
+}
