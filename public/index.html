@@ -688,7 +688,7 @@ function pickStyles(){
     E[i].sty.textContent=t(f.style);
   });
 }
-let PAUSED=false,phase='intro',phaseT=0,timeScale=1,freeze=0,shake=0,koFlash=0,msgT=0,round=1,wins=[0,0],koW=null,koL=null,GID=0,saidB=false;
+let PAUSED=false,phase='select',phaseT=0,timeScale=1,freeze=0,shake=0,koFlash=0,msgT=0,round=1,wins=[0,0],koW=null,koL=null,GID=0,saidB=false;
 const projs=[],fx=[],cam={x:0,z:1};
 const items=SLOTS.map((k,i)=>k.length>1?{slot:i,kind:k[1],def:ITEMS[k[1]],st:'dock',cd:0,x:0,y:0,vx:0,vy:0,rot:0,vr:0,t:0,from:null,holder:null,uses:0,ttl:0,landed:false,bump:0}:null).filter(Boolean);
 const slotC=it=>[slotX(it.slot)+ICON/2,dockY()+ICON/2];
@@ -1140,7 +1140,7 @@ function render(){
   ctx.setTransform(DPR*SCALE,0,0,DPR*SCALE,0,0);
   drawBG();
   ctx.save();
-  if(shake>.3)ctx.translate((rnd()-.5)*shake,(rnd()-.5)*shake);
+  if(shake>.3&&!PAUSED)ctx.translate((rnd()-.5)*shake,(rnd()-.5)*shake);
   ctx.translate(W/2,H);ctx.scale(cam.z,cam.z);ctx.translate(-cam.x,-H);
   drawDock();
   drawItems();
@@ -1173,7 +1173,7 @@ function startIntro(){
   setPhase('intro');wins=[0,0];round=1;saidB=false;msgEl.textContent='';endEl.style.display='none';hudEl.classList.remove('on');projs.length=0;
   items.forEach(it=>Object.assign(it,{st:'dock',cd:0,holder:null,rot:0,bump:0}));
   pickStyles();
-  F.forEach(f=>{Object.assign(f,{vel:{},ghosts:[],rib:null,bob:0,item:null,sticky:0,wcd:2,hp:f.maxHp,lag:f.maxHp,meter:0,g:0,rot:0,sayT:0,st:'docked',combo:0,comboN:0,chain:[],trail:[],vx:0,vy:0,cur:{...GUARD}});});
+  F.forEach(f=>{Object.assign(f,{after:null,vel:{},ghosts:[],rib:null,bob:0,item:null,sticky:0,wcd:2,hp:f.maxHp,lag:f.maxHp,meter:0,g:0,rot:0,sayT:0,st:'docked',combo:0,comboN:0,chain:[],trail:[],vx:0,vy:0,cur:{...GUARD}});});
   msStart();
 }
 function launch(){
@@ -1228,14 +1228,14 @@ function tick(rdt,draw=true){
   fxUpd(rdt*Math.max(timeScale,.35));
   camUpd(rdt);hud(rdt);if(draw){render();placeHome();}
 }
-function goHome(next){cfgClose();freeze=0;afterReturn=next;clearProjs();items.forEach(it=>{if(['held','ground','fly'].includes(it.st))itemReturn(it,it.x,it.y);});F.forEach(f=>f.item=null);endEl.style.display='none';msgEl.textContent='';hudEl.classList.remove('on');setPhase('returning');timeScale=1;F.forEach(f=>{f.sayT=0;f.rot=0;if(f.st!=='docked'){f.st='home';f.stT=0;}f.from=null;f.trail=[];});}
+function goHome(next){cfgClose();freeze=0;afterReturn=next;clearProjs();items.forEach(it=>{if(['held','ground','fly'].includes(it.st))itemReturn(it,it.x,it.y);});F.forEach(f=>f.item=null);endEl.style.display='none';msgEl.textContent='';hudEl.classList.remove('on');setPhase('returning');timeScale=1;F.forEach(f=>{f.sayT=0;f.rot=0;f.after=null;if(f.st!=='docked'){f.st='home';f.stT=0;}f.from=null;f.trail=[];});}
 btn.onclick=()=>goHome('intro');$('btn2').onclick=()=>goHome('select');
 window.ff=n=>{for(let i=0;i<n;i++)tick(1/60);};
 let last=performance.now();
 let speed=1;
 function setSpeed(v){speed=v;document.querySelectorAll('#spd button[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===v));try{localStorage.setItem('dbSpeed',v);}catch(e){}}
 document.querySelectorAll('#spd button[data-s]').forEach(b=>b.onclick=()=>setSpeed(+b.dataset.s));
-addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Escape'){if(PAUSED)pauseClose();else if(!cfg.hidden)cfgClose();else if(!e.repeat)homePress();return;}if(e.target.matches&&e.target.matches('input[type=search],input[type=text],textarea'))return;if(e.key==='h'||e.key==='H'){if(!e.repeat&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))homePress();return;}if(e.key==='m'||e.key==='M'){if(!e.repeat)setSound(!SND.on,true);return;}const v={'1':1,'2':2,'3':4,'4':8}[e.key];if(v)setSpeed(v);});
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Escape'){if(e.repeat)return;if(PAUSED)pauseClose();else if(!cfg.hidden)cfgClose();else if(!e.repeat)homePress();return;}if(e.target.matches&&e.target.matches('input[type=search],input[type=text],textarea'))return;if(e.key==='h'||e.key==='H'){if(!e.repeat&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))homePress();return;}if(e.key==='m'||e.key==='M'){if(!e.repeat)setSound(!SND.on,true);return;}const v={'1':1,'2':2,'3':4,'4':8}[e.key];if(v)setSpeed(v);});
 try{const v=+localStorage.getItem('dbSpeed');if([1,2,4,8].includes(v))setSpeed(v);}catch(e){}
 function loop(now){requestAnimationFrame(loop);const rdt=Math.min(.05,(now-last)/1000);last=now;try{for(let i=0;i<speed;i++)tick(rdt,i===speed-1);}catch(e){console.error(e);}}
 let selSlot=0,afterReturn='intro',ENTRIES=[];
@@ -1253,13 +1253,13 @@ function drawHome(){
 }
 function placeHome(){
   const sel=selEl.classList.contains('on'),r=homeRect(),S=SCALE,b=Math.max(44,r.s*S+8),k=sel?'':[clamp((r.x+r.s/2)*S-b/2,0,VW-b),clamp((r.y+r.s/2)*S-b/2,0,VH-b),b].map(Math.round).join();
-  if(k===homeKey)return;homeKey=k;homeBtn.hidden=sel;if(sel){homeHov=homeDn=false;return;}
+  if(k===homeKey)return;homeKey=k;if(sel&&document.activeElement===homeBtn)$('go').focus();homeBtn.hidden=sel;if(sel){homeHov=homeDn=false;return;}
   const[x,y,w]=k.split(',');homeBtn.classList.toggle('tipR',+x>VW/2);Object.assign(homeBtn.style,{left:x+'px',top:y+'px',width:w+'px',height:w+'px'});
 }
 function pauseOpen(){if(PAUSED||!inMatch())return;cfgClose();PAUSED=true;sndApply();pauseEl.hidden=false;homeBtn.setAttribute('aria-expanded','true');pauseBtns[0].focus();}
 function pauseClose(focus=true){if(!PAUSED)return;PAUSED=false;sndApply();pauseEl.hidden=true;homeBtn.setAttribute('aria-expanded','false');if(focus&&!homeBtn.hidden)homeBtn.focus();}
-function abandon(next){const d={phase,round,wins:[...wins]};pauseClose(false);window.matchAbandoned++;dispatchEvent(new CustomEvent('matchabandoned',{detail:d}));goHome(next);}
-function homePress(){if(PAUSED)pauseClose();else if(phase==='match')goHome('select');else if(inMatch())pauseOpen();}
+function abandon(next){const d={phase,round,wins:[...wins]};pauseClose();window.matchAbandoned++;dispatchEvent(new CustomEvent('matchabandoned',{detail:d}));goHome(next);}
+function homePress(){if(PAUSED)pauseClose();else if(phase==='match')goHome('select');else if(phase==='returning')afterReturn='select';else if(inMatch())pauseOpen();}
 homeBtn.onclick=homePress;
 homeBtn.onpointerenter=e=>{if(e.pointerType==='mouse')homeHov=true;};
 homeBtn.onpointerleave=()=>{homeHov=homeDn=false;};
