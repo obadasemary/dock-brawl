@@ -3,10 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "npm run test:roster && npm run test:updater && npm run test:smoke",
+    "test": "npm run test:roster && npm run test:updater && npm run test:smoke && npm run test:hit",
     "test:roster": "node tests/validate-roster.mjs",
     "test:updater": "python3 -m unittest discover -s tests -p 'test_*.py'",
-    "test:smoke": "node tests/smoke.mjs"
+    "test:smoke": "node tests/smoke.mjs",
+    "test:hit": "node tests/hit-areas.mjs"
   },
   "devDependencies": {
     "playwright": "1.65.0"
