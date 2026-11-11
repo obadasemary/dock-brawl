@@ -38,7 +38,7 @@ npx playwright install chromium
 npm test
 ```
 
-`npm run test:roster` checks that `public/roster.json` parses, that every model and effort has the fields the page reads, that each score is a number in a sane range with a source URL and date, and that `aaOrder` only names real entries. `npm run test:smoke` serves `public/` on a random port, opens the page in headless Chromium, checks every fighter's derived stats are in range, then fast-forwards three full matches with `ff()`: a fair fight, a rematch, and a new pick in Benchmark mode made through the character-select screen. It fails on any console or page error, or if a non-fight phase lasts more than 8 simulated seconds. It then cycles every language in the selector: each table in `public/i18n` must have every English key with the same placeholders, shouts and bubble lines must fit their size budgets, a match runs with no string falling back to English, and the select screen and settings must not overflow at 375px. GitHub Actions runs both on every pull request and on pushes to `main` (`.github/workflows/ci.yml`).
+`npm run test:roster` checks that `public/roster.json` parses, that every model and effort has the fields the page reads, that each score is a number in a sane range with a source URL and date, and that `aaOrder` only names real entries. `npm run test:smoke` serves `public/` on a random port, opens the page in headless Chromium, checks every fighter's derived stats are in range, then fast-forwards three full matches with `ff()`: a fair fight, a rematch, and a new pick in Benchmark mode made through the character-select screen. It fails on any console or page error, or if a non-fight phase lasts more than 8 simulated seconds. It then cycles every language in the selector: each table in `public/i18n` must have every English key with the same placeholders, shouts and bubble lines must fit their size budgets, a match runs with no string falling back to English, and the select screen and settings must not overflow at 375px. Last, it serves the page under the live hostname and checks that the analytics beacon is added once with the right token; any beacon request on the local host fails the test. GitHub Actions runs both on every pull request and on pushes to `main` (`.github/workflows/ci.yml`).
 
 ## Languages
 
@@ -78,3 +78,5 @@ CI also deploys on every push to `main` once the tests pass, but only when the r
 ## Notes
 
 Fan parody, not affiliated with any of the companies shown. Logos are trademarks of their owners; the logo paths come from [Simple Icons](https://simpleicons.org) (the OpenAI path from an older release, since it has been removed). xAI, Tencent, Thinking Machines, InclusionAI, StepFun, Sapiens AI, Nanbeige, Institute of Foundation Models, Reflection and Apodex are shown as text tiles.
+
+On the live site only, `public/analytics.js` loads Cloudflare Web Analytics, which counts page views without cookies or any per-visitor identifier.

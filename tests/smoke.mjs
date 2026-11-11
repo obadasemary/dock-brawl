@@ -29,6 +29,7 @@ const browser = await chromium.launch();
 let failed = false;
 try {
   const page = await browser.newPage();
+  await page.route('https://static.cloudflareinsights.com/**', r => { problems.push(`analytics beacon requested off the live host: ${r.request().url()}`); r.fulfill({ status: 204 }); });
   page.on('console', m => { if (m.type() === 'error') problems.push(`console error: ${m.text()}`); });
   page.on('pageerror', e => problems.push(`page error: ${e.message}`));
   page.on('requestfailed', r => problems.push(`request failed: ${r.url()} ${r.failure()?.errorText}`));
@@ -93,6 +94,7 @@ try {
   await runMatch(page, 'match 3: benchmark mode, new picks');
 
   await checkLanguages(page);
+  await checkAnalytics();
 } catch (e) {
   failed = true;
   console.error(`FAIL: ${e.message}`);
@@ -205,4 +207,32 @@ async function checkLanguages(page) {
   if (over.length) throw new Error(`text overflows at 375px:\n  ${over.join('\n  ')}`);
   assertClean('language cycle');
   console.log(`cycled ${langs.length} languages: matches ran, no fallbacks, no overflow at 375px`);
+}
+
+async function checkAnalytics() {
+  const ctx = await browser.newContext();
+  try {
+    const page = await ctx.newPage();
+    page.on('pageerror', e => problems.push(`page error on live host: ${e.message}`));
+    const beacons = [];
+    await page.route('https://static.cloudflareinsights.com/**', r => { beacons.push(r.request().url()); r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }); });
+    await page.route('https://dock-brawl.obadasemary.workers.dev/**', async r => {
+      const u = new URL(r.request().url());
+      r.fulfill({ response: await r.fetch({ url: new URL(u.pathname + u.search, url).href }) });
+    });
+    await page.goto('https://dock-brawl.obadasemary.workers.dev/', { waitUntil: 'load' });
+    await page.waitForFunction(() => phase === 'select', null, { timeout: 15000 });
+    const cfg = await page.evaluate(() => [...document.querySelectorAll('script[data-cf-beacon]')].map(s => [s.src, s.getAttribute('data-cf-beacon')]));
+    if (cfg.length !== 1) throw new Error(`expected one analytics beacon on the live host, found ${cfg.length}`);
+    const [src, attr] = cfg[0];
+    if (src !== 'https://static.cloudflareinsights.com/beacon.min.js') throw new Error(`analytics beacon src is ${src}`);
+    let token;
+    try { token = JSON.parse(attr).token; } catch { throw new Error(`data-cf-beacon is not JSON: ${attr}`); }
+    if (token !== '4db830d32d86455096c9feb2bd59da61') throw new Error(`analytics token is ${token}`);
+    if (beacons.length !== 1) throw new Error(`expected one beacon request, saw ${beacons.length}`);
+    assertClean('analytics on the live host');
+    console.log('analytics beacon loads once with the right token on the live host only');
+  } finally {
+    await ctx.close();
+  }
 }
