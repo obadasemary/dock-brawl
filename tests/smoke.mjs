@@ -80,6 +80,8 @@ try {
   if (chosen[0] !== 'bench' || !chosen[1][0] || !chosen[1][1]) throw new Error(`selection failed: ${JSON.stringify(chosen)}`);
   await page.click('#go');
   await runMatch(page, 'match 3: benchmark mode, new picks');
+
+  await checkLanguages(page);
 } catch (e) {
   failed = true;
   console.error(`FAIL: ${e.message}`);
@@ -121,4 +123,74 @@ async function runMatch(page, label) {
   if (!r.seen.includes('fight')) throw new Error(`${label}: never reached fight (${path})`);
   assertClean(label);
   console.log(`${label}: ${r.wins.join('-')} in ${(r.t / 60).toFixed(1)}s simulated`);
+}
+
+async function checkLanguages(page) {
+  const langs = await page.evaluate(() => LANGS.map(l => l[0]));
+  await page.evaluate(() => { cfgOpen($('gear')); });
+  const bad = [];
+  for (const code of langs) {
+    await page.selectOption('#lng', code);
+    await page.waitForFunction(c => LANG === c, code, { timeout: 10000 });
+    const r = await page.evaluate(code => {
+      const en = STR.en, tr = STR[code], out = [];
+      const ph = s => ((Array.isArray(s) ? s.join('|') : s).match(/\{\w+\}/g) || []).sort().join();
+      for (const k in en) {
+        if (!(k in tr)) { out.push(`missing key ${k}`); continue; }
+        const a = Array.isArray(en[k]), b = Array.isArray(tr[k]);
+        if (a !== b || (b ? !tr[k].length || tr[k].some(x => typeof x !== 'string' || !x.trim()) : typeof tr[k] !== 'string' || !tr[k].trim())) out.push(`wrong shape for ${k}`);
+        else if (ph(en[k]) !== ph(tr[k])) out.push(`placeholders differ in ${k}: ${ph(tr[k])} vs ${ph(en[k])}`);
+      }
+      for (const k in tr) if (!(k in en)) out.push(`unknown key ${k}`);
+      const de = document.documentElement, rtl = ['ar', 'fa', 'he', 'ur'].includes(code);
+      if (de.lang !== code) out.push(`html lang is ${de.lang}`);
+      if (de.dir !== (rtl ? 'rtl' : 'ltr')) out.push(`html dir is ${de.dir}`);
+      const g = document.createElement('canvas').getContext('2d'), wide = [];
+      const fit = (k, size, max, font = `900 ${size}px ${FF}`) => { g.font = font; for (const s of [].concat(t(k))) { const w = g.measureText(s).width; if (w > max) wide.push(`${k} "${s}" is ${Math.round(w)}px (max ${max})`); } };
+      for (const k of Object.keys(en)) {
+        if (k.startsWith('sp.')) fit(k, 22, 340);
+        else if (k.startsWith('item.')) fit(k, 26, 340);
+      }
+      fit('counter', 22, 300); fit('big_hits', 30, 260); fit('crack', 18, 200);
+      fit('tokens', 13, 120, `700 13px ui-monospace,Menlo,monospace,${FF}`);
+      g.font = `600 14px ${FF}`;
+      for (const k of Object.keys(en).filter(k => k.startsWith('lines.') || k.startsWith('intro')))
+        for (const s of [].concat(t(k))) { const n = wrapText(g, s, 300).length; if (n > 3) wide.push(`${k} "${s}" wraps to ${n} lines`); }
+      return { out: out.concat(wide) };
+    }, code);
+    if (r.out.length) bad.push(`${code}:\n    ${r.out.join('\n    ')}`);
+  }
+  if (bad.length) throw new Error(`language table problems:\n  ${bad.join('\n  ')}`);
+  console.log(`string tables OK for ${langs.length} languages`);
+
+  await page.evaluate(() => cfgClose());
+  for (const code of langs) {
+    await page.evaluate(c => setLang(c, false), code);
+    await page.waitForFunction(c => LANG === c, code);
+    await page.evaluate(() => { openSel(); renderFoot(); selEl.classList.remove('on'); goHome('intro'); });
+    await runMatch(page, `match in ${code}`);
+  }
+  const miss = await page.evaluate(() => [...window.__i18nMiss]);
+  if (miss.length) throw new Error(`strings fell back to English: ${miss.join(', ')}`);
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  const over = [];
+  for (const code of langs) {
+    await page.evaluate(c => setLang(c, false), code);
+    await page.waitForFunction(c => LANG === c, code);
+    const o = await page.evaluate(() => {
+      openSel(); cfgOpen($('selGear'));
+      const out = [];
+      const sel = ['#sel .wrap', '.modes', '.modes button', '#go', '#sel .sub', '.pk .lbl', '#cfg', '#cfg .ln', '#cfg .hd', '#cfg .themes button', '#cfg .hint', '#spd'];
+      for (const q of sel) document.querySelectorAll(q).forEach(e => { if (e.scrollWidth > e.clientWidth + 1) out.push(`${q} "${e.textContent.trim().slice(0, 40)}" ${e.scrollWidth}>${e.clientWidth}`); });
+      const r = $('cfg').getBoundingClientRect();
+      if (r.left < 0 || r.right > innerWidth) out.push(`settings panel off screen ${Math.round(r.left)}..${Math.round(r.right)}`);
+      cfgClose(); selEl.classList.remove('on');
+      return out;
+    });
+    if (o.length) over.push(`${code}: ${o.join('; ')}`);
+  }
+  if (over.length) throw new Error(`text overflows at 375px:\n  ${over.join('\n  ')}`);
+  assertClean('language cycle');
+  console.log(`cycled ${langs.length} languages: matches ran, no fallbacks, no overflow at 375px`);
 }
