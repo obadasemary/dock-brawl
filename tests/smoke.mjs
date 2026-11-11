@@ -99,6 +99,8 @@ try {
   const top = await page.evaluate(() => { const m = histLoad()[0]; return [m.mode, m.f.map(f => f.key)]; });
   if (top[0] !== 'bench' || top[1].join() !== chosen[1].join()) throw new Error(`latest history entry is ${JSON.stringify(top)}, expected bench ${chosen[1]}`);
 
+  await checkHome(page);
+
   await checkLanguages(page);
   await checkHistoryCapAndClear(page);
   await checkHistoryRobustness(page);
@@ -207,6 +209,86 @@ async function checkRtlChevrons(page) {
   if (r.some(v => v !== 'none')) throw new Error(`history chevrons are transformed in RTL (${r.join(', ')}); bidi mirroring already flips them`);
 }
 
+async function checkHome(page) {
+  await page.evaluate(() => { window.__ab = []; addEventListener('matchabandoned', e => window.__ab.push(e.detail)); });
+  await page.keyboard.press('h');
+  const over = await page.evaluate(() => { const p = PAUSED; ff(60 * 4); return { p, phase, ab: matchAbandoned, sel: selEl.classList.contains('on') }; });
+  if (over.p || over.phase !== 'select' || !over.sel || over.ab !== 0) throw new Error(`Home on the match-over screen should go straight to select: ${JSON.stringify(over)}`);
+  await page.keyboard.press('Escape');
+  if (await page.evaluate(() => PAUSED || phase !== 'select')) throw new Error('Esc on the select screen should do nothing');
+
+  await pauseCase(page, 'pause mid-fight at 1x', { speed: 1, until: 'fight', open: 'click', resume: 'click' });
+  await pauseCase(page, 'pause mid-fight at 8x', { speed: 8, until: 'fight', open: 'h', resume: 'Escape' });
+  await pauseCase(page, 'pause during KO slow motion', { speed: 1, until: 'ko', open: 'Escape', resume: 'click' });
+
+  await page.click('#go');
+  await advance(page, 'fight');
+  await page.click('#home');
+  await page.click('#pRst');
+  const rs = await page.evaluate(() => { let n = 0; while (phase !== 'intro' && n++ < 600) ff(1); return { phase, PAUSED, wins: [...wins], projs: projs.length, items: items.every(i => i.st === 'dock'), ab: matchAbandoned }; });
+  if (rs.phase !== 'intro' || rs.PAUSED || rs.wins.join() !== '0,0' || rs.projs || !rs.items || rs.ab !== 4) throw new Error(`Restart match did not reset cleanly: ${JSON.stringify(rs)}`);
+  await runMatch(page, 'match after Restart match');
+  await page.evaluate(() => { setSpeed(1); goHome('select'); ff(60 * 4); });
+  const ab = await page.evaluate(() => window.__ab.map(d => d.phase).join(','));
+  if (ab !== 'fight,fight,ko,fight') throw new Error(`matchabandoned events were ${ab}`);
+  assertClean('home button');
+  console.log('home button: pause freezes 1x, 8x and KO slow motion; resume, restart and quit are clean');
+}
+
+async function advance(page, until) {
+  const ok = await page.evaluate(until => {
+    for (let n = 0; n < 60 * 300; n++) {
+      ff(1);
+      if (until === 'ko' && phase === 'ko' && timeScale < 1) return true;
+      if (until === 'fight' && phase === 'fight' && phaseT > 2 && (projs.length || items.some(i => i.st !== 'dock'))) return true;
+    }
+    return phase === until;
+  }, until);
+  if (!ok) throw new Error(`never reached ${until}`);
+}
+
+async function pauseCase(page, label, { speed, until, open, resume }) {
+  await page.click('#go');
+  await advance(page, until);
+  await page.evaluate(s => setSpeed(s), speed);
+  if (open === 'click') await page.click('#home'); else await page.keyboard.press(open);
+  const snap = () => JSON.stringify([phase, phaseT, timeScale, msgT, F.map(f => [f.x, f.y, f.hp, f.st, f.meter, f.T]), projs.map(p => [p.x, p.y]), items.map(i => [i.st, i.x, i.y])]);
+  const fr = await page.evaluate(snap => {
+    const s = new Function(`return (${snap})()`);
+    const before = s(), out = { paused: PAUSED, shown: !pauseEl.hidden, focus: document.activeElement.id, cfg: cfg.hidden };
+    ff(120);
+    for (let i = 0; i < 10; i++) loop(last + 1000 / 60);
+    out.frozen = s() === before;
+    return out;
+  }, snap.toString());
+  if (!fr.paused || !fr.shown || fr.focus !== 'pRes' || !fr.cfg) throw new Error(`${label}: dialog did not open properly ${JSON.stringify(fr)}`);
+  if (!fr.frozen) throw new Error(`${label}: simulation advanced while paused`);
+  if (resume === 'click') await page.click('#pRes'); else await page.keyboard.press(resume);
+  const rs = await page.evaluate(sp => {
+    const out = { paused: PAUSED, shown: !pauseEl.hidden, focus: document.activeElement.id };
+    const p0 = phase, t0 = phaseT;
+    loop(last + 1000 / 60);
+    out.step = phase === p0 ? (phaseT - t0) / (1 / 60) : sp;
+    return out;
+  }, speed);
+  if (rs.paused || rs.shown || rs.focus !== 'home') throw new Error(`${label}: resume failed ${JSON.stringify(rs)}`);
+  if (Math.abs(rs.step - speed) > 0.01) throw new Error(`${label}: one frame after resume advanced ${rs.step.toFixed(2)} ticks, expected ${speed}`);
+  await page.keyboard.press('h');
+  await page.click('#pQuit');
+  const q = await page.evaluate(() => {
+    const out = { paused: PAUSED, ts: timeScale, ab: matchAbandoned };
+    let n = 0;
+    while (phase !== 'select' && n++ < 60 * 6) ff(1);
+    return Object.assign(out, { phase, sel: selEl.classList.contains('on'), shown: !pauseEl.hidden, home: homeBtn.hidden, projs: projs.length,
+      items: items.filter(i => i.st !== 'dock').map(i => `${i.kind}:${i.st}`), fighters: F.filter(f => f.st !== 'docked' || f.item).map(f => f.st) });
+  });
+  if (q.paused || q.ts !== 1 || q.phase !== 'select' || !q.sel || q.shown || !q.home || q.projs || q.items.length || q.fighters.length)
+    throw new Error(`${label}: quit left a bad state ${JSON.stringify(q)}`);
+  await page.evaluate(() => setSpeed(1));
+  assertClean(label);
+  console.log(`${label}: frozen while paused, resumed at ${speed}x, quit to select cleanly`);
+}
+
 function assertClean(stage) {
   if (problems.length) throw new Error(`${stage}: ${problems.join('; ')}`);
 }
@@ -293,6 +375,7 @@ async function checkLanguages(page) {
   if (miss.length) throw new Error(`strings fell back to English: ${miss.join(', ')}`);
 
   await page.setViewportSize({ width: 375, height: 812 });
+  await page.waitForFunction(() => W === 375 && H === 812);
   const over = [];
   for (const code of langs) {
     await page.evaluate(c => setLang(c, false), code);
@@ -311,6 +394,13 @@ async function checkLanguages(page) {
       $('tabS').click(); chk('history stats');
       $('tabR').click(); $('histClear').click(); chk('clear confirm');
       cfgClose(); selEl.classList.remove('on');
+      camUpd(9); placeHome(); homeBtn.classList.add('tipOn'); pauseEl.hidden = false;
+      for (const q of ['#pause .box', '#pause h2', '#pause button', '#pause .hint']) document.querySelectorAll(q).forEach(e => { if (e.scrollWidth > e.clientWidth + 1) out.push(`${q} "${e.textContent.trim().slice(0, 40)}" ${e.scrollWidth}>${e.clientWidth}`); });
+      const hb = homeBtn.getBoundingClientRect(), tip = homeBtn.querySelector('.tip').getBoundingClientRect();
+      if (hb.width < 44 || hb.height < 44) out.push(`home button is ${Math.round(hb.width)}x${Math.round(hb.height)}, under 44px`);
+      if (hb.left < 0 || hb.right > innerWidth || hb.bottom > innerHeight) out.push(`home button off screen ${Math.round(hb.left)}..${Math.round(hb.right)}`);
+      if (tip.left < 0 || tip.right > innerWidth) out.push(`home tooltip off screen ${Math.round(tip.left)}..${Math.round(tip.right)}`);
+      pauseEl.hidden = true; homeBtn.classList.remove('tipOn');
       return out;
     });
     if (o.length) over.push(`${code}: ${o.join('; ')}`);
