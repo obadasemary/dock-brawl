@@ -64,7 +64,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Fable 5.2 (Max, Default Fallback)\",\"artificial_analysis_intelligence_index\":62",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 3
       },
       "aaHle": {
        "v": 74.3,
@@ -84,7 +85,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Fable 5.2 (Xhigh, Default Fallback)\",\"artificial_analysis_intelligence_index\":59",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 8
       },
       "aaHle": {
        "v": 68.9,
@@ -110,7 +112,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Fable 5.2 (High, Default Fallback)\",\"artificial_analysis_intelligence_index\":58",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 12
       },
       "aaHle": {
        "v": 66.2,
@@ -136,7 +139,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Fable 5.2 (Medium, Default Fallback)\",\"artificial_analysis_intelligence_index\":54",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 21
       },
       "aaHle": {
        "v": 61.9,
@@ -162,7 +166,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Fable 5.2 (Low, Default Fallback)\",\"artificial_analysis_intelligence_index\":51",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 25
       },
       "aaHle": {
        "v": 59.7,
@@ -204,7 +209,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Haiku 5.5 (Max)\",\"artificial_analysis_intelligence_index\":34",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 58
       },
       "aaHle": {
        "v": 44.4,
@@ -230,7 +236,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Haiku 5.5 (Xhigh)\",\"artificial_analysis_intelligence_index\":31",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 65
       },
       "aaHle": {
        "v": 42.7,
@@ -256,7 +263,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Haiku 5.5 (High)\",\"artificial_analysis_intelligence_index\":26",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 74
       },
       "aaHle": {
        "v": 37.3,
@@ -288,7 +296,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Haiku 5.5 (Medium)\",\"artificial_analysis_intelligence_index\":22",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 83
       },
       "aaHle": {
        "v": 33.8,
@@ -314,7 +323,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Haiku 5.5 (Low)\",\"artificial_analysis_intelligence_index\":17",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 89
       },
       "aaHle": {
        "v": 27.0,
@@ -954,7 +964,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Gemini 4 Carbon (High)\",\"artificial_analysis_intelligence_index\":55",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 16
       },
       "aaHle": null
      }
@@ -968,7 +979,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Gemini 4 Carbon (Medium)\",\"artificial_analysis_intelligence_index\":53",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 22
       },
       "arena": null,
       "gpqa": null,
@@ -988,7 +1000,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Gemini 4 Carbon (Low)\",\"artificial_analysis_intelligence_index\":50",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 27
       },
       "arena": null,
       "gpqa": null,
@@ -1257,7 +1270,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6.1 Terra (Max)\",\"artificial_analysis_intelligence_index\":47",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 32
       },
       "aaHle": {
        "v": 46.2,
@@ -1283,7 +1297,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6.1 Terra (Xhigh)\",\"artificial_analysis_intelligence_index\":41",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 38
       },
       "aaHle": {
        "v": 43.7,
@@ -1309,7 +1324,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6.1 Terra (High)\",\"artificial_analysis_intelligence_index\":38",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 44
       },
       "aaHle": {
        "v": 43.3,
@@ -1335,7 +1351,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6.1 Terra (Medium)\",\"artificial_analysis_intelligence_index\":34",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 60
       },
       "aaHle": {
        "v": 40.2,
@@ -1361,7 +1378,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6.1 Terra (Non-reasoning)\",\"artificial_analysis_intelligence_index\":28",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 69
       },
       "aaHle": {
        "v": 21.1,
@@ -1387,7 +1405,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6.1 Terra (Low)\",\"artificial_analysis_intelligence_index\":25",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 77
       },
       "aaHle": {
        "v": 35.8,
@@ -1606,7 +1625,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6 Luna (Max)\",\"artificial_analysis_intelligence_index\":24",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 79
       },
       "aaHle": {
        "v": 38.5,
@@ -1638,7 +1658,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6 Luna (Xhigh)\",\"artificial_analysis_intelligence_index\":21",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 86
       },
       "aaHle": {
        "v": 34.3,
@@ -1664,7 +1685,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6 Luna (High)\",\"artificial_analysis_intelligence_index\":19",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 88
       },
       "aaHle": {
        "v": 32.9,
@@ -1690,7 +1712,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6 Luna (Medium)\",\"artificial_analysis_intelligence_index\":16",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 90
       },
       "aaHle": {
        "v": 28.3,
@@ -1716,7 +1739,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6 Luna (Low)\",\"artificial_analysis_intelligence_index\":9",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 95
       },
       "aaHle": {
        "v": 20.3,
@@ -1742,7 +1766,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6 Luna (Non-reasoning)\",\"artificial_analysis_intelligence_index\":9",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 94
       },
       "aaHle": {
        "v": 8.6,
@@ -1788,7 +1813,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Grok 4.7 (Xhigh)\",\"artificial_analysis_intelligence_index\":34",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 59
       },
       "aaHle": {
        "v": 43.1,
@@ -1808,7 +1834,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Grok 4.7 (High)\",\"artificial_analysis_intelligence_index\":33",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 62
       },
       "aaHle": {
        "v": 42.3,
@@ -1834,7 +1861,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Grok 4.7 (Low)\",\"artificial_analysis_intelligence_index\":28",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 70
       },
       "aaHle": {
        "v": 39.2,
@@ -1899,7 +1927,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Kimi K3.1 Pro\",\"artificial_analysis_intelligence_index\":43",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 36
       },
       "aaHle": {
        "v": 52.5,
@@ -2005,7 +2034,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Mistral Large 4 (High)\",\"artificial_analysis_intelligence_index\":24",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 78
       },
       "arena": null,
       "gpqa": null,
@@ -2122,7 +2152,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Muse Wonder (Max)\",\"artificial_analysis_intelligence_index\":40",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 40
       },
       "aaHle": {
        "v": 50.1,
@@ -2142,7 +2173,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Muse Wonder (High)\",\"artificial_analysis_intelligence_index\":36",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 52
       },
       "arena": null,
       "gpqa": null,
@@ -2170,7 +2202,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Muse Wonder Full (Max)\",\"artificial_analysis_intelligence_index\":46",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 34
       },
       "aaHle": {
        "v": 53.6,
@@ -2257,7 +2290,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Tencent Hy4\",\"artificial_analysis_intelligence_index\":32",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 64
       },
       "arena": null,
       "gpqa": null,
@@ -2285,7 +2319,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Inkling 2 Small\",\"artificial_analysis_intelligence_index\":28",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 71
       },
       "arena": {
        "v": 1412,
@@ -2325,7 +2360,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"MiMo-V2.6-Pro\",\"artificial_analysis_intelligence_index\":27",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 72
       },
       "arena": {
        "v": 1480,
@@ -2515,14 +2551,27 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GLM-5.3-Flash (Max)\",\"artificial_analysis_intelligence_index\":26",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 75
       },
       "arena": null,
-      "gpqa": null,
+      "gpqa": {
+       "v": 91.2,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-12-22",
+       "quote": "Leaderboard page data (full precision) for \"GLM-5.3-Flash (Max)\": \"gpqa-diamond\":0.912121212121212; v rounded to 1 dp as AA's evaluation pages display it; same values back the GPQA Diamond chart at https://artificialanalysis.ai/evaluations/gpqa-diamond",
+       "thirdParty": true
+      },
       "swe": null,
       "hle": null,
       "hleT": null,
-      "aaHle": null,
+      "aaHle": {
+       "v": 39.9,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-12-22",
+       "quote": "Leaderboard page data (full precision) for \"GLM-5.3-Flash (Max)\": \"humanitys-last-exam\":0.398517145505097; v rounded to 1 dp as AA's evaluation pages display it; same values back the Humanity's Last Exam chart at https://artificialanalysis.ai/evaluations/humanitys-last-exam",
+       "thirdParty": true
+      },
       "aime": null
      }
     }
@@ -2938,7 +2987,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Beam 1.0\",\"artificial_analysis_intelligence_index\":15",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 91
       },
       "arena": {
        "v": 1435,
@@ -3019,7 +3069,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Nemotron 3.5 Super VL\",\"artificial_analysis_intelligence_index\":13",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 93
       },
       "arena": null,
       "gpqa": null,
@@ -3310,7 +3361,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Command A+\",\"artificial_analysis_intelligence_index\":6",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 96
       },
       "arena": null,
       "gpqa": {
@@ -3671,7 +3723,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Opus 5.6 (Max, Default Fallback)\",\"artificial_analysis_intelligence_index\":65",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 1
       },
       "arena": null,
       "gpqa": null,
@@ -3691,7 +3744,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Opus 5.6 (Xhigh, Default Fallback)\",\"artificial_analysis_intelligence_index\":62",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 2
       },
       "arena": null,
       "gpqa": null,
@@ -3711,7 +3765,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Opus 5.6 (High, Default Fallback)\",\"artificial_analysis_intelligence_index\":61",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 5
       },
       "arena": null,
       "gpqa": null,
@@ -3731,7 +3786,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Opus 5.6 (Medium, Default Fallback)\",\"artificial_analysis_intelligence_index\":59",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 10
       },
       "arena": null,
       "gpqa": null,
@@ -3751,7 +3807,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Opus 5.6 (Low, Default Fallback)\",\"artificial_analysis_intelligence_index\":59",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 11
       },
       "arena": null,
       "gpqa": null,
@@ -3779,7 +3836,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6.3 Astra (Max)\",\"artificial_analysis_intelligence_index\":61",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 4
       },
       "arena": null,
       "gpqa": null,
@@ -3799,7 +3857,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6.3 Astra (Xhigh)\",\"artificial_analysis_intelligence_index\":59",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 9
       },
       "arena": null,
       "gpqa": null,
@@ -3819,7 +3878,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6.3 Astra (High)\",\"artificial_analysis_intelligence_index\":58",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 13
       },
       "arena": null,
       "gpqa": null,
@@ -3839,7 +3899,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6.3 Astra (Medium)\",\"artificial_analysis_intelligence_index\":54",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 20
       },
       "arena": null,
       "gpqa": null,
@@ -3859,7 +3920,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6.3 Astra (Low)\",\"artificial_analysis_intelligence_index\":39",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 43
       },
       "arena": null,
       "gpqa": null,
@@ -3887,7 +3949,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Gemini 4 Neon (Xhigh)\",\"artificial_analysis_intelligence_index\":59",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 7
       },
       "arena": null,
       "gpqa": null,
@@ -3907,7 +3970,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Gemini 4 Neon (High)\",\"artificial_analysis_intelligence_index\":57",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 15
       },
       "arena": null,
       "gpqa": null,
@@ -3927,7 +3991,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Gemini 4 Neon (Medium)\",\"artificial_analysis_intelligence_index\":51",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 26
       },
       "arena": null,
       "gpqa": null,
@@ -3947,7 +4012,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Gemini 4 Neon (Low)\",\"artificial_analysis_intelligence_index\":39",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 42
       },
       "arena": null,
       "gpqa": null,
@@ -3975,7 +4041,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Sonnet 5.6 (Max, Default Fallback)\",\"artificial_analysis_intelligence_index\":59",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 6
       },
       "arena": null,
       "gpqa": null,
@@ -3995,7 +4062,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Sonnet 5.6 (Xhigh, Default Fallback)\",\"artificial_analysis_intelligence_index\":57",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 14
       },
       "arena": null,
       "gpqa": null,
@@ -4015,7 +4083,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Sonnet 5.6 (High, Default Fallback)\",\"artificial_analysis_intelligence_index\":54",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 18
       },
       "arena": null,
       "gpqa": null,
@@ -4035,7 +4104,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Sonnet 5.6 (Medium, Default Fallback)\",\"artificial_analysis_intelligence_index\":49",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 30
       },
       "arena": null,
       "gpqa": null,
@@ -4055,7 +4125,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Claude Sonnet 5.6 (Low, Default Fallback)\",\"artificial_analysis_intelligence_index\":46",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 35
       },
       "arena": null,
       "gpqa": null,
@@ -4083,7 +4154,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Gemini Helium (Xhigh)\",\"artificial_analysis_intelligence_index\":55",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 17
       },
       "arena": null,
       "gpqa": null,
@@ -4103,7 +4175,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Gemini Helium (High)\",\"artificial_analysis_intelligence_index\":50",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 29
       },
       "arena": null,
       "gpqa": null,
@@ -4123,7 +4196,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Gemini Helium (Medium)\",\"artificial_analysis_intelligence_index\":40",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 39
       },
       "arena": null,
       "gpqa": null,
@@ -4143,7 +4217,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Gemini Helium (Low)\",\"artificial_analysis_intelligence_index\":25",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 76
       },
       "arena": null,
       "gpqa": null,
@@ -4163,7 +4238,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Gemini Helium (Minimal)\",\"artificial_analysis_intelligence_index\":21",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 85
       },
       "arena": null,
       "gpqa": null,
@@ -4191,7 +4267,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6.2 Sol (Max)\",\"artificial_analysis_intelligence_index\":54",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 19
       },
       "arena": null,
       "gpqa": null,
@@ -4211,7 +4288,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6.2 Sol (Xhigh)\",\"artificial_analysis_intelligence_index\":52",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 23
       },
       "arena": null,
       "gpqa": null,
@@ -4231,7 +4309,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6.2 Sol (High)\",\"artificial_analysis_intelligence_index\":51",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 24
       },
       "arena": null,
       "gpqa": null,
@@ -4251,7 +4330,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6.2 Sol (Medium)\",\"artificial_analysis_intelligence_index\":48",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 31
       },
       "arena": null,
       "gpqa": null,
@@ -4271,7 +4351,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GPT-6.2 Sol (Low)\",\"artificial_analysis_intelligence_index\":36",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 54
       },
       "arena": null,
       "gpqa": null,
@@ -4299,7 +4380,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Gemini 4 Hydrogen (Xhigh)\",\"artificial_analysis_intelligence_index\":50",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 28
       },
       "arena": null,
       "gpqa": null,
@@ -4319,7 +4401,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Gemini 4 Hydrogen (High)\",\"artificial_analysis_intelligence_index\":47",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 33
       },
       "arena": null,
       "gpqa": null,
@@ -4339,7 +4422,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Gemini 4 Hydrogen (Medium)\",\"artificial_analysis_intelligence_index\":36",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 53
       },
       "arena": null,
       "gpqa": null,
@@ -4359,7 +4443,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Gemini 4 Hydrogen (Low)\",\"artificial_analysis_intelligence_index\":22",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 84
       },
       "arena": null,
       "gpqa": null,
@@ -4387,7 +4472,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"MiniMax-M4 (Max)\",\"artificial_analysis_intelligence_index\":43",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 37
       },
       "arena": null,
       "gpqa": null,
@@ -4407,7 +4493,8 @@
        "src": "https://artificialanalysis.ai/leaderboards/models",
        "date": "2026-12-21",
        "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"MiniMax-M4 (Low)\",\"artificial_analysis_intelligence_index\":37",
-       "thirdParty": true
+       "thirdParty": true,
+       "rank": 49
       },
       "arena": null,
       "gpqa": null,
