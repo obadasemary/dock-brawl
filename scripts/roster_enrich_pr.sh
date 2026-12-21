@@ -42,8 +42,18 @@ scores sourced from vendor pages are left alone.
 
 Roster-Stage: enrich
 EOF
-  git push -q origin "HEAD:refs/heads/$BRANCH"
+else
+  git commit -q --allow-empty -F - <<'EOF'
+Record that the AA leaderboard had no new scores
+
+scripts/roster_enrich_pr.sh found nothing to add for the entries in
+this pull request. The commit marks stage 2 as done and starts the
+pull request checks and the Claude review.
+
+Roster-Stage: enrich
+EOF
 fi
+git push -q origin "HEAD:refs/heads/$BRANCH"
 
 gh pr view "$pr" --repo "$REPO" --json body -q .body > "$T/body.md"
 python3 scripts/roster_enrich.py splice --body "$T/body.md" --section "$T/section.md" > "$T/new-body.md"
