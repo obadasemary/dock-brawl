@@ -80,3 +80,7 @@ CI also deploys on every push to `main` once the tests pass, but only when the r
 Fan parody, not affiliated with any of the companies shown. Logos are trademarks of their owners; the logo paths come from [Simple Icons](https://simpleicons.org) (the OpenAI path from an older release, since it has been removed). xAI, Tencent, Thinking Machines, InclusionAI, StepFun, Sapiens AI, Nanbeige, Institute of Foundation Models, Reflection, Apodex, Cohere and IBM are shown as text tiles.
 
 On the live site only, `public/analytics.js` loads Cloudflare Web Analytics, which counts page views without cookies or any per-visitor identifier.
+
+## License
+
+The code is under the [MIT License](LICENSE). Logos and model names stay with their owners, and benchmark data belongs to its sources, such as [Artificial Analysis](https://artificialanalysis.ai).

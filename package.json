@@ -1,6 +1,7 @@
 {
   "name": "dock-brawl",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "test": "npm run test:roster && npm run test:updater && npm run test:smoke && npm run test:hit",
