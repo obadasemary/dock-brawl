@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO=${REPO:-obadasemary/dock-brawl}
 BRANCH=${BRANCH:-bot/roster-update}
-ROOT=${ROOT:-/Users/obada/Developer/dock-brawl}
+ROOT=${ROOT:-$(git -C "$(dirname "$0")" rev-parse --show-toplevel)}
 
 pr=$(gh pr list --repo "$REPO" --state open --label needs-enrichment --head "$BRANCH" --json number -q '.[0].number')
 if [ -z "$pr" ]; then
@@ -34,10 +34,11 @@ if ! git diff --quiet -- public/roster.json; then
   git commit -q -F - <<'EOF'
 Add AA leaderboard scores to the new roster entries
 
-Fills aaHle and gpqa for the entries this pull request adds, read
-from the public Artificial Analysis leaderboard page by
-scripts/roster_enrich_pr.sh. Entries already on main and scores
-marked manual are left alone.
+Fills aaHle, gpqa and the card rank for the entries this pull
+request adds and for entries whose index the API changed, read from
+the public Artificial Analysis leaderboard page by
+scripts/roster_enrich_pr.sh. Scores marked manual or verified and
+scores sourced from vendor pages are left alone.
 
 Roster-Stage: enrich
 EOF

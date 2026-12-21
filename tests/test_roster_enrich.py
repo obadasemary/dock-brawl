@@ -64,10 +64,18 @@ class MergeTest(unittest.TestCase):
         self.assertEqual(changes[0]["status"], "kept-higher")
 
     def test_routine_replaces_a_hand_set_value(self):
-        entry(self.roster, self.key)["scores"]["gpqa"] = score(50.0)
+        entry(self.roster, self.key)["scores"]["gpqa"] = score(50.0, "https://artificialanalysis.ai/evaluations/gpqa-diamond")
         out, changes = re_.merge(self.roster, [{"tier": "routine", "entries": {self.key: {"gpqa": score(55.0)}}}], self.bench)
         self.assertEqual(entry(out, self.key)["scores"]["gpqa"]["v"], 55.0)
         self.assertEqual((changes[0]["status"], changes[0]["old"], changes[0]["new"]), ("changed", 50.0, 55.0))
+
+    def test_routine_never_replaces_a_vendor_value(self):
+        entry(self.roster, self.key)["scores"]["gpqa"] = score(50.0, "https://openai.com/index/x")
+        out, changes = re_.merge(self.roster, [{"tier": "routine", "entries": {self.key: {"gpqa": score(55.0, "https://artificialanalysis.ai/x")}}}], self.bench)
+        self.assertEqual(entry(out, self.key)["scores"]["gpqa"]["v"], 50.0)
+        self.assertEqual(changes[0]["status"], "kept-higher")
+        out, changes = re_.merge(self.roster, [{"tier": "api", "entries": {self.key: {"gpqa": score(55.0)}}}], self.bench)
+        self.assertEqual(entry(out, self.key)["scores"]["gpqa"]["v"], 55.0)
 
     def test_manual_and_verified_values_are_protected(self):
         for flag in ("manual", "verified"):
@@ -99,7 +107,7 @@ class MergeTest(unittest.TestCase):
         self.assertEqual(changes2, [])
 
     def test_changed_value_keeps_src_and_date_and_flags_large_jumps(self):
-        entry(self.roster, self.key)["scores"]["gpqa"] = score(20.0)
+        entry(self.roster, self.key)["scores"]["gpqa"] = score(20.0, "https://artificialanalysis.ai/evaluations/gpqa-diamond")
         out, changes = re_.merge(self.roster, [{"tier": "routine", "entries": {self.key: {"gpqa": score(95.0, "https://new", date="2026-12-01")}}}], self.bench)
         s = entry(out, self.key)["scores"]["gpqa"]
         self.assertEqual((s["src"], s["date"]), ("https://new", "2026-12-01"))

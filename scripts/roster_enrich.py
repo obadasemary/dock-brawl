@@ -6,7 +6,8 @@ Usage:
   python3 scripts/roster_enrich.py enrich --keys model@effort[,..] --aa-html FILE
   python3 scripts/roster_enrich.py splice --body FILE --section FILE
 
-Priority per field: api > routine > existing values. A score marked
+Priority per field: api > vendor-sourced existing values > routine >
+other existing values. A score marked
 "manual": true or "verified": true is never replaced. A source that has no
 value for a field leaves it as it is.
 """
@@ -19,6 +20,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import urllib.robotparser
 
@@ -26,7 +28,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import roster_update as ru
 
-PRIORITY = {"api": 3, "routine": 2, "existing": 1}
+PRIORITY = {"api": 4, "vendor": 3, "routine": 2, "existing": 1}
+AA_HOST = "artificialanalysis.ai"
 LEADERBOARD = ru.LEADERBOARD
 ROBOTS = "https://artificialanalysis.ai/robots.txt"
 USER_AGENT = "dock-brawl-roster-enrich (+https://github.com/obadasemary/dock-brawl)"
@@ -50,7 +53,12 @@ def protected(score):
 
 
 def existing_tier(score):
-    return "api" if score.get("quote", "").startswith("Artificial Analysis API") else "existing"
+    if score.get("quote", "").startswith("Artificial Analysis API"):
+        return "api"
+    host = urllib.parse.urlparse(score.get("src", "")).hostname or ""
+    if host and host != AA_HOST and not host.endswith("." + AA_HOST):
+        return "vendor"
+    return "existing"
 
 
 def entry_map(roster):
