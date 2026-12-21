@@ -41,6 +41,7 @@
   "eff.max": "máximo",
   "foot1": "Resultados de las fichas de los modelos y de clasificaciones públicas, consultados el {date}. Lista completa con fuentes: {roster}.",
   "foot2": "Parodia hecha por fans. Sin afiliación con ninguna de las empresas mostradas. Los logotipos son marcas de sus respectivos dueños; trazados de iconos de {si}.",
+  "foot3": "Datos de benchmarks: {aa}.",
   "fan_note": "Parodia hecha por fans. Sin afiliación con {vendors}. Los logotipos son marcas de sus respectivos dueños.",
   "or_sep": " o ",
   "roster_err": "No se pudo cargar roster.json.",

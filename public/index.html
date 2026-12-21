@@ -316,6 +316,7 @@ const STR={en:{
   "eff.non-reasoning":"non-reasoning","eff.minimal":"minimal","eff.none":"none","eff.low":"low","eff.medium":"medium","eff.default":"standard","eff.high":"high","eff.thinking":"thinking","eff.reasoning":"reasoning","eff.xhigh":"xhigh","eff.max":"max",
   "foot1":"Scores from vendor model cards and public leaderboards, accessed {date}. Full list with sources: {roster}.",
   "foot2":"Fan parody. Not affiliated with any company shown. Logos are trademarks of their owners; icon paths from {si}.",
+  "foot3":"Benchmark data: {aa}.",
   "fan_note":"Fan parody. Not affiliated with {vendors}. Logos are trademarks of their owners.","or_sep":" or ",
   "roster_err":"Could not load roster.json.",
   "settings":"Settings","settings_off":"Settings (sound off)","sound_on":"Sound on","sound_off":"Sound off","close_settings":"Close settings","sound":"Sound","mute_hint":"Press M to mute","volume":"Volume","theme":"Theme","language":"Language","esc_hint":"Esc closes",
@@ -414,7 +415,7 @@ function applyLang(){
 function fighterName(f){const nm=f.name+(f.effort!=='default'?' · '+effLbl({effort:f.effort}):'');E[f.i].nm.textContent=nm;f.tag=nm;}
 function gearTitles(){gears.forEach(g=>{g.title=t(SND.on?'settings':'settings_off');g.setAttribute('aria-label',g.title);});}
 function renderFoot(){
-  $('foot').innerHTML=tHtml('foot1',{date:`<bdi dir="ltr">${esc(ROSTER.accessed)}</bdi>`,roster:'<a href="roster.json" target="_blank">roster.json</a>'})+'<br>'+tHtml('foot2',{si:'<a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a>'});
+  $('foot').innerHTML=tHtml('foot1',{date:`<bdi dir="ltr">${esc(ROSTER.accessed)}</bdi>`,roster:'<a href="roster.json" target="_blank">roster.json</a>'})+'<br>'+tHtml('foot2',{si:'<a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a>'})+'<br>'+tHtml('foot3',{aa:'<bdi><a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis</a></bdi>'});
 }
 const cv=$('c'),ctx=cv.getContext('2d'),mainCtx=ctx,msgEl=$('msg'),btn=$('btn'),endEl=$('end'),hudEl=$('hud');
 const E=[0,1].map(i=>{const s=$('s'+i);return{nm:s.querySelector('.nm'),cur:s.querySelector('.cur'),lag:s.querySelector('.lag'),mt:s.querySelector('.mt b'),mtw:s.querySelector('.mt'),combo:s.querySelector('.combo'),dots:s.querySelectorAll('.dots i'),sty:s.querySelector('.sty')};});

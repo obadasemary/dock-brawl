@@ -151,16 +151,36 @@ class RosterUpdateTest(unittest.TestCase):
         again = self.run_plan(self.all_rows, sync=sync)
         self.assertNotIn("fixture-nova-2", {m["id"] for m in again["roster"]["models"]})
 
-    def test_changed_score_is_reported_not_applied(self):
+    def test_changed_index_is_applied_and_reordered(self):
         rows = copy.deepcopy(self.real_rows())
         row = next(r for r in rows if r["name"] == "Grok 4.7 (Low)")
         row["evaluations"]["artificial_analysis_intelligence_index"] = 41.0
         result = self.run_plan(rows)
+        self.assertTrue(result["changed"])
         self.assertEqual([c["key"] for c in result["report"]["changed"]], ["grok-4-7@low"])
         grok = next(m for m in result["roster"]["models"] if m["id"] == "grok-4-7")
         low = next(e for e in grok["efforts"] if e["effort"] == "low")
-        self.assertEqual(low["scores"]["aai"]["v"], 31)
-        self.assertIn("Changed scores", ru.pr_body(result, TODAY))
+        self.assertEqual((low["scores"]["aai"]["v"], low["scores"]["aai"]["vRaw"], low["scores"]["aai"]["date"]), (41, 41.0, TODAY))
+        self.assertNotIn("rank", low["scores"]["aai"])
+        out = result["roster"]
+        vals = {f"{m['id']}@{e['effort']}": ru.aa_vraw(e) for m in out["models"] for e in m["efforts"]}
+        seq = [vals[k] for k in out["aaOrder"]]
+        self.assertEqual(seq, sorted(seq, reverse=True))
+        body = ru.pr_body(result, TODAY)
+        self.assertIn("| `grok-4-7@low` | `aai` | 31 | 41 |", body)
+        self.assertIn("needs-enrichment", body)
+
+    def test_changed_index_on_a_manual_score_is_kept(self):
+        roster = json.loads(self.raw)
+        grok = next(m for m in roster["models"] if m["id"] == "grok-4-7")
+        low = next(e for e in grok["efforts"] if e["effort"] == "low")
+        low["scores"]["aai"]["manual"] = True
+        rows = copy.deepcopy(self.real_rows())
+        next(r for r in rows if r["name"] == "Grok 4.7 (Low)")["evaluations"]["artificial_analysis_intelligence_index"] = 41.0
+        result = self.run_plan(rows, roster=roster)
+        self.assertFalse(result["changed"])
+        self.assertEqual(result["apiChanges"][0]["status"], "kept-manual")
+        self.assertIn("marked manual and was kept", ru.pr_body(result, TODAY))
 
     def test_ids_are_learned_and_second_run_is_a_no_op(self):
         tmp = tempfile.mkdtemp()

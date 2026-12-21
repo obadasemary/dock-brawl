@@ -41,6 +41,7 @@
   "eff.max": "máximo",
   "foot1": "Pontuações dos model cards dos fabricantes e de rankings públicos, acessados em {date}. Lista completa com fontes: {roster}.",
   "foot2": "Paródia feita por fãs. Sem vínculo com nenhuma empresa mostrada. Os logos são marcas registradas de seus donos; ícones de {si}.",
+  "foot3": "Dados de benchmarks: {aa}.",
   "fan_note": "Paródia feita por fãs. Sem vínculo com {vendors}. Os logos são marcas registradas de seus donos.",
   "or_sep": " ou ",
   "roster_err": "Não foi possível carregar o roster.json.",

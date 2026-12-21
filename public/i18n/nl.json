@@ -41,6 +41,7 @@
   "eff.max": "max",
   "foot1": "Scores uit modelkaarten van leveranciers en openbare ranglijsten, geraadpleegd op {date}. Volledige lijst met bronnen: {roster}.",
   "foot2": "Fanparodie. Niet verbonden aan een van de getoonde bedrijven. Logo's zijn handelsmerken van hun eigenaars; icoonpaden van {si}.",
+  "foot3": "Benchmarkgegevens: {aa}.",
   "fan_note": "Fanparodie. Niet verbonden aan {vendors}. Logo's zijn handelsmerken van hun eigenaars.",
   "or_sep": " of ",
   "roster_err": "Kan roster.json niet laden.",

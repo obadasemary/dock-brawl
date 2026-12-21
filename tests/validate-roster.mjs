@@ -62,6 +62,7 @@ for (const [mi, m] of (roster.models || []).entries()) {
       if (!isUrl(s.src)) fail(sw, `"src" must be an http(s) URL, got ${JSON.stringify(s.src)}`);
       if (!isDate(s.date)) fail(sw, `"date" must be YYYY-MM-DD, got ${JSON.stringify(s.date)}`);
       if ('thirdParty' in s && typeof s.thirdParty !== 'boolean') fail(sw, '"thirdParty" must be a boolean');
+      for (const f of ['manual', 'verified']) if (f in s && typeof s[f] !== 'boolean') fail(sw, `"${f}" must be a boolean`);
       if ('rank' in s && !(Number.isInteger(s.rank) && s.rank > 0)) fail(sw, '"rank" must be a positive integer');
       scored++;
     }

@@ -41,6 +41,7 @@
   "eff.max": "tối đa",
   "foot1": "Điểm số lấy từ thẻ mô hình của nhà cung cấp và bảng xếp hạng công khai, truy cập {date}. Danh sách đầy đủ kèm nguồn: {roster}.",
   "foot2": "Tác phẩm nhại của người hâm mộ. Không liên kết với bất kỳ công ty nào được hiển thị. Logo là nhãn hiệu của chủ sở hữu tương ứng; đường dẫn biểu tượng từ {si}.",
+  "foot3": "Dữ liệu benchmark: {aa}.",
   "fan_note": "Tác phẩm nhại của người hâm mộ. Không liên kết với {vendors}. Logo là nhãn hiệu của chủ sở hữu tương ứng.",
   "or_sep": " hoặc ",
   "roster_err": "Không thể tải roster.json.",
