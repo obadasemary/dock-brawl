@@ -7,6 +7,7 @@ import { chromium } from 'playwright';
 const PUBLIC = fileURLToPath(new URL('../public/', import.meta.url));
 const OUT = process.env.OG_OUT || fileURLToPath(new URL('../public/og.jpg', import.meta.url));
 const SEED = Number(process.env.OG_SEED || 42);
+if (!Number.isInteger(SEED) || SEED < 1 || SEED >= 2147483647) throw new Error('OG_SEED must be an integer from 1 to 2147483646');
 const MOMENT = process.env.OG_MOMENT || 'clash';
 const TYPES = { '.html': 'text/html', '.json': 'application/json', '.js': 'text/javascript', '.png': 'image/png' };
 const [A, B] = (process.argv[2] || 'claude-opus-5-6@max,gpt-6-3-astra@max').split(',');
