@@ -32,11 +32,12 @@ try {
     document.getElementById('go').click();
   }, [A, B]);
   const MOMENTS = {
-    clash: () => phase === 'fight' && phaseT > 3 && F.every(f => f.hp > f.maxHp * 0.35) && Math.abs(F[0].x - F[1].x) < 260 && (projs.length || F.some(f => f.item)),
+    clash: () => phase === 'fight' && phaseT > 3 && F.every(f => f.hp > f.maxHp * 0.35) && Math.abs(F[0].x - F[1].x) < 260 && (projs.length || F.some(f => f.item)) && Math.abs((F[0].x + F[1].x) / 2 - W / 2) < 110,
     special: () => phase === 'fight' && phaseT > 2 && projs.length >= 3 && Math.abs(F[0].x - F[1].x) < 420 && Math.abs((F[0].x + F[1].x) / 2 - W / 2) < 110,
     air: () => phase === 'fight' && phaseT > 2 && F.some(f => f.y < GROUND() - 140) && Math.abs(F[0].x - F[1].x) < 300 && Math.abs((F[0].x + F[1].x) / 2 - W / 2) < 110,
     ko: () => phase === 'ko' && timeScale < 1 && phaseT > 0.25 && Math.abs((F[0].x + F[1].x) / 2 - W / 2) < 110,
   };
+  if (!MOMENTS[MOMENT]) throw new Error(`OG_MOMENT must be one of ${Object.keys(MOMENTS).join(', ')}`);
   await page.waitForFunction(MOMENTS[MOMENT], null, { timeout: 120000, polling: 30 });
   await page.evaluate(() => {
     PAUSED = true;
