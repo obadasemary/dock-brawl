@@ -1829,13 +1829,12 @@
      "effort": "high",
      "scores": {
       "aai": {
-       "v": 33,
-       "vRaw": 33,
+       "v": 34,
+       "vRaw": 34,
        "src": "https://artificialanalysis.ai/leaderboards/models",
-       "date": "2026-12-21",
-       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Grok 4.7 (High)\",\"artificial_analysis_intelligence_index\":33",
-       "thirdParty": true,
-       "rank": 62
+       "date": "2026-12-26",
+       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Grok 4.7 (High)\",\"artificial_analysis_intelligence_index\":34",
+       "thirdParty": true
       },
       "aaHle": {
        "v": 42.3,
@@ -2168,13 +2167,12 @@
      "effort": "high",
      "scores": {
       "aai": {
-       "v": 36,
-       "vRaw": 36,
+       "v": 37,
+       "vRaw": 37,
        "src": "https://artificialanalysis.ai/leaderboards/models",
-       "date": "2026-12-21",
-       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Muse Wonder (High)\",\"artificial_analysis_intelligence_index\":36",
-       "thirdParty": true,
-       "rank": 52
+       "date": "2026-12-26",
+       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Muse Wonder (High)\",\"artificial_analysis_intelligence_index\":37",
+       "thirdParty": true
       },
       "arena": null,
       "gpqa": null,
@@ -4375,13 +4373,12 @@
      "effort": "xhigh",
      "scores": {
       "aai": {
-       "v": 50,
-       "vRaw": 50,
+       "v": 51,
+       "vRaw": 51,
        "src": "https://artificialanalysis.ai/leaderboards/models",
-       "date": "2026-12-21",
-       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Gemini 4 Hydrogen (Xhigh)\",\"artificial_analysis_intelligence_index\":50",
-       "thirdParty": true,
-       "rank": 28
+       "date": "2026-12-26",
+       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Gemini 4 Hydrogen (Xhigh)\",\"artificial_analysis_intelligence_index\":51",
+       "thirdParty": true
       },
       "arena": null,
       "gpqa": null,
@@ -4488,13 +4485,316 @@
      "effort": "low",
      "scores": {
       "aai": {
+       "v": 38,
+       "vRaw": 38,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-12-26",
+       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"MiniMax-M4 (Low)\",\"artificial_analysis_intelligence_index\":38",
+       "thirdParty": true
+      },
+      "arena": null,
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": null,
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "kimi-k3-2-flash",
+   "name": "Kimi K3.2 Flash",
+   "vendor": "moonshot",
+   "released": "2026-12-21",
+   "efforts": [
+    {
+     "effort": "max",
+     "scores": {
+      "aai": {
+       "v": 44,
+       "vRaw": 44,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-12-26",
+       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Kimi K3.2 Flash (Max)\",\"artificial_analysis_intelligence_index\":44",
+       "thirdParty": true
+      },
+      "arena": null,
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": null,
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "ling-3-3-flash",
+   "name": "Ling 3.3 Flash",
+   "vendor": "inclusionai",
+   "released": "2026-12-25",
+   "efforts": [
+    {
+     "effort": "default",
+     "scores": {
+      "aai": {
+       "v": 41,
+       "vRaw": 41,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-12-26",
+       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Ling 3.3 Flash\",\"artificial_analysis_intelligence_index\":41",
+       "thirdParty": true
+      },
+      "arena": null,
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": null,
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "deepseek-v4-1-flash-1214",
+   "name": "DeepSeek V4.1 Flash 1214",
+   "vendor": "deepseek",
+   "released": "2026-12-14",
+   "efforts": [
+    {
+     "effort": "max",
+     "scores": {
+      "aai": {
+       "v": 40,
+       "vRaw": 40,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-12-26",
+       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"DeepSeek V4.1 Flash 1214 (Max)\",\"artificial_analysis_intelligence_index\":40",
+       "thirdParty": true
+      },
+      "arena": null,
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": null,
+      "aime": null
+     }
+    },
+    {
+     "effort": "high",
+     "scores": {
+      "aai": {
        "v": 37,
        "vRaw": 37,
        "src": "https://artificialanalysis.ai/leaderboards/models",
-       "date": "2026-12-21",
-       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"MiniMax-M4 (Low)\",\"artificial_analysis_intelligence_index\":37",
-       "thirdParty": true,
-       "rank": 49
+       "date": "2026-12-26",
+       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"DeepSeek V4.1 Flash 1214 (High)\",\"artificial_analysis_intelligence_index\":37",
+       "thirdParty": true
+      },
+      "arena": null,
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": null,
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "qwen4-max",
+   "name": "Qwen4 Max",
+   "vendor": "qwen",
+   "released": "2026-11-16",
+   "efforts": [
+    {
+     "effort": "default",
+     "scores": {
+      "aai": {
+       "v": 39,
+       "vRaw": 39,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-12-26",
+       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Qwen4 Max\",\"artificial_analysis_intelligence_index\":39",
+       "thirdParty": true
+      },
+      "arena": null,
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": null,
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "subq-savant-1-5",
+   "name": "SubQ Savant 1.5",
+   "vendor": "subquadratic",
+   "released": "2026-12-21",
+   "efforts": [
+    {
+     "effort": "default",
+     "scores": {
+      "aai": {
+       "v": 38,
+       "vRaw": 38,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-12-26",
+       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"SubQ Savant 1.5\",\"artificial_analysis_intelligence_index\":38",
+       "thirdParty": true
+      },
+      "arena": null,
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": null,
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "muse-ember-1-1",
+   "name": "Muse Ember 1.1",
+   "vendor": "meta",
+   "released": "2026-12-08",
+   "efforts": [
+    {
+     "effort": "max",
+     "scores": {
+      "aai": {
+       "v": 37,
+       "vRaw": 37,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-12-26",
+       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Muse Ember 1.1 (Max)\",\"artificial_analysis_intelligence_index\":37",
+       "thirdParty": true
+      },
+      "arena": null,
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": null,
+      "aime": null
+     }
+    },
+    {
+     "effort": "xhigh",
+     "scores": {
+      "aai": {
+       "v": 36,
+       "vRaw": 36,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-12-26",
+       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Muse Ember 1.1 (Xhigh)\",\"artificial_analysis_intelligence_index\":36",
+       "thirdParty": true
+      },
+      "arena": null,
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": null,
+      "aime": null
+     }
+    },
+    {
+     "effort": "high",
+     "scores": {
+      "aai": {
+       "v": 34,
+       "vRaw": 34,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-12-26",
+       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Muse Ember 1.1 (High)\",\"artificial_analysis_intelligence_index\":34",
+       "thirdParty": true
+      },
+      "arena": null,
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": null,
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "step-5",
+   "name": "Step 5",
+   "vendor": "stepfun",
+   "released": "2026-11-30",
+   "efforts": [
+    {
+     "effort": "default",
+     "scores": {
+      "aai": {
+       "v": 37,
+       "vRaw": 37,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-12-26",
+       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"Step 5\",\"artificial_analysis_intelligence_index\":37",
+       "thirdParty": true
+      },
+      "arena": null,
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": null,
+      "aime": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "glm-5-4",
+   "name": "GLM-5.4",
+   "vendor": "zai",
+   "released": "2026-12-02",
+   "efforts": [
+    {
+     "effort": "max",
+     "scores": {
+      "aai": {
+       "v": 37,
+       "vRaw": 37,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-12-26",
+       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GLM-5.4 (Max)\",\"artificial_analysis_intelligence_index\":37",
+       "thirdParty": true
+      },
+      "arena": null,
+      "gpqa": null,
+      "swe": null,
+      "hle": null,
+      "hleT": null,
+      "aaHle": null,
+      "aime": null
+     }
+    },
+    {
+     "effort": "low",
+     "scores": {
+      "aai": {
+       "v": 27,
+       "vRaw": 27,
+       "src": "https://artificialanalysis.ai/leaderboards/models",
+       "date": "2026-12-26",
+       "quote": "Artificial Analysis API /api/v2/language/models/free (intelligence_index_version 5.1): \"name\":\"GLM-5.4 (Low)\",\"artificial_analysis_intelligence_index\":27",
+       "thirdParty": true
       },
       "arena": null,
       "gpqa": null,
@@ -4542,6 +4842,7 @@
   "gpt-6-1-sol@xhigh",
   "gpt-6-2-sol@xhigh",
   "gpt-6-astra@medium",
+  "gemini-4-hydrogen@xhigh",
   "gemini-4-carbon@low",
   "claude-opus-5-5@high",
   "gemini-4-neon@medium",
@@ -4550,7 +4851,6 @@
   "gpt-6-1-sol@high",
   "gpt-6-1-terra@max",
   "gemini-helium@high",
-  "gemini-4-hydrogen@xhigh",
   "claude-sonnet-5-6@medium",
   "gpt-6-2-sol@medium",
   "gemini-4-hydrogen@high",
@@ -4559,27 +4859,38 @@
   "claude-opus-5-5@medium",
   "gpt-6-1-sol@medium",
   "claude-sonnet-5-6@low",
+  "kimi-k3-2-flash@max",
   "kimi-k3-1-pro@max",
   "gpt-6-1-terra@xhigh",
   "gpt-6-astra@low",
   "minimax-m4@max",
+  "ling-3-3-flash@default",
   "muse-wonder@max",
+  "deepseek-v4-1-flash-1214@max",
+  "qwen4-max@default",
   "claude-sonnet-5-5@high",
   "gpt-6-1-terra@high",
   "gemini-helium@medium",
   "gpt-6-3-astra@low",
   "gemini-4-neon@low",
+  "subq-savant-1-5@default",
   "minimax-m4@low",
+  "deepseek-v4-1-flash-1214@high",
+  "muse-ember-1-1@max",
+  "step-5@default",
+  "glm-5-4@max",
+  "muse-wonder@high",
   "muse-ember@max",
   "gpt-6-2-sol@low",
   "gemini-4-hydrogen@medium",
-  "muse-wonder@high",
+  "muse-ember-1-1@xhigh",
   "claude-haiku-5-5@max",
   "gpt-6-1-terra@medium",
   "gpt-6-1-sol@low",
   "grok-4-7@xhigh",
-  "grok-4-7@high",
+  "muse-ember-1-1@high",
   "muse-ember@xhigh",
+  "grok-4-7@high",
   "qwen3-8-max@default",
   "claude-opus-5-5@low",
   "tencent-hy4@default",
@@ -4594,6 +4905,7 @@
   "inkling-2-small@default",
   "ling-3-1-flash-1019@default",
   "mimo-v2-6-pro@default",
+  "glm-5-4@low",
   "claude-haiku-5-5@high",
   "minimax-m3-1-flash@default",
   "deepseek-v4-1-flash@high",
